@@ -25,7 +25,7 @@ a=[label(14,18,'观察点 O'),r'\put(20,25){\circle*{1.5}}',line(20,25,107,43),l
 ang1=math.atan2(18,87);ang2=math.atan2(41,97)
 a += [curve([(20+48*math.cos(ang1+(ang2-ang1)*j/30),25+48*math.sin(ang1+(ang2-ang1)*j/30)) for j in range(31)],'CourseGreen'),label(75,62,'球面截取面积 $dA_{\rm sphere}$')]
 a += [line(97.17,59.06,102.83,40.94,'CourseGreen','1pt'),line(107,43,102.83,40.94,'CourseGray','.3pt'),line(117,66,97.17,59.06,'CourseGray','.3pt')]
-save('solid',a,'立体角把一个斑块看成一束方向范围。定义使用以O为球心的球面面积；平面斑块需先投影，才可使用远距离小斑块近似。真实斑块和球面截面不是同一面积，图中用不同线段区分。')
+save('solid',a,'立体角把一个斑块看成一束方向范围。定义使用以O为球心的球面面积；平面斑块需先投影，才可使用远距离小斑块近似。真实斑块和球面截面的面积不同，图中用不同线段画出。')
 
 def xy(x,y):return 20+115*x/2,16+46*y
 a=[line(20,16,135,16,'black','.4pt'),line(20,16,20,62,'black','.4pt'),label(20,71,'直接透过率（无量纲）','l'),label(78,4,r'垂直光学厚度 $\mathcal D_v$')]
@@ -55,5 +55,5 @@ a += [line(15,60,47,22,'CourseOrange'),arrow(33,39,1,-1,13,'CourseOrange'),label
 a += [r'\put(78,49){\circle{5}}',line(25,64,76,49,'CourseOrange'),arrow(80,50,3,1,29,'CourseGreen'),label(88,59,'路径辐射')]
 a += [arrow(58,55,0,-1,30,'CourseGreen'),label(50,46,'天空漫射','r'),label(89,25,'目标出射','r')]
 a += [label(78,4,'非按比例；多次散射、邻近效应与环境反射可形成更多路径')]
-save('chain',a,'太阳--大气--地表--卫星的入门观测链。直射光受吸收与出散射，天空漫射参与地表照明；大气也可将非目标路径辐射加入传感器。上行目标项不是传感器全部信号。热红外需用自身发射与环境长波项替代相应太阳反射链，不能把两种模型重复相加。')
+save('chain',a,'太阳--大气--地表--卫星的入门观测链。直射光受吸收与出散射，天空漫射参与地表照明；大气也可将非目标路径辐射加入传感器。传感器收到的信号除了上行目标项还有路径项。热红外波段把太阳反射链换成自身发射和环境长波项，两种模型各用各的。')
 print('Generated six vector figures with explicit model captions.')

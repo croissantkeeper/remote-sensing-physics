@@ -1,6 +1,6 @@
 \section{Connections to Remote Sensing｜与遥感观测的联系}
 \subsection{从机制到观测：一张连接全书的对照表}
-前面各节反复使用同一逻辑：物理机制决定哪个波段或观测方式敏感，敏感性决定能估计什么变量，尺度与采样决定能回答什么问题。下表把这一逻辑压缩为对照，供选择传感器时检查。它不是推荐清单，每行都要求回到对应机制判断是否适用于具体情境。
+前面各节一直在用同一个思路：物理机制决定哪个波段或观测方式敏感，敏感性决定能估计什么变量，尺度和采样决定能回答什么问题。下表把这个思路压成一张对照表，挑传感器时拿来对一对。每一行用之前，都要回到对应的机制，看它放到具体情境里还成不成立。
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}}
 \toprule 目标性质 & 物理机制（章节） & 敏感观测 & 主要干扰与限制 \\\midrule\endhead
@@ -16,16 +16,16 @@
 \end{longtable}
 
 \subsection{空间与时间尺度的权衡}
-对照表回答哪种机制对哪个变量敏感；能否用于具体问题，还取决于空间与时间尺度。
+对照表说的是哪种机制对哪个变量敏感；能不能用到具体问题上，还要看空间和时间尺度。
 % FIG_SCALES
-传感器设计在空间分辨率、幅宽、重访与信噪比之间存在权衡。幅宽宽（MODIS、VIIRS约2300--3000 km）带来每日覆盖，但像元大；像元小（Sentinel-2 10 m）需要较窄幅宽与多颗卫星组网才能缩短重访；高光谱为保证每个窄波段的信噪比，常牺牲幅宽或空间分辨率；星载LiDAR为保证回波信号，只能沿轨迹离散采样。选择时应先确定研究对象的尺度，再在图中找到覆盖该尺度的传感器，而不是反过来。
+传感器设计要在空间分辨率、幅宽、重访和信噪比之间做权衡。幅宽宽（MODIS、VIIRS约2300--3000 km）能每天覆盖，但像元大；像元小（Sentinel-2 10 m）幅宽就窄，要多颗卫星组网才能缩短重访；高光谱为了保住每个窄波段的信噪比，常要牺牲幅宽或空间分辨率；星载LiDAR为了保住回波信号，只能沿轨迹离散采样。挑的时候先定研究对象的尺度，再到图里找覆盖这个尺度的传感器。
 
 \subsection{观测变量、产品层次与研究变量}
-尺度决定能看多细、多频。同一观测还可处于不同处理层次，层次直接影响结论的含义。
-同一传感器可以提供处于不同层次的产品。以Landsat为例：Level-1提供定标的DN（可换算为TOA辐亮度/反射率与亮温），Level-2提供地表反射率与地表温度，再往后才是由研究者推导的NDVI、分类图和热岛强度。研究应在\emph{能满足需要的最低层次}起步，以便了解每一步的假设；若使用高层产品，则必须阅读其算法文档与质量说明。产品等级名称在不同任务间不统一（第6章），不能把某任务的Level-2与另一任务的Level-2视为同等处理。
+尺度决定能看多细、多勤。同一观测还分不同的处理层次，层次直接影响结论的含义。
+同一个传感器可以提供不同层次的产品。以Landsat为例：Level-1提供定标的DN（可换算为TOA辐亮度/反射率与亮温），Level-2提供地表反射率与地表温度，再往后才是研究者自己推出来的NDVI、分类图和热岛强度。研究最好从\emph{够用的最低层次}起步，这样每一步的假设都心里有数；用高层产品的话，就得读它的算法文档和质量说明。不同任务的产品等级名称并不统一（第6章），两个任务都叫Level-2，处理内容可能差得很远。
 
 \subsection{传感器参考指南（Sensor Reference Guide）}
-机制、尺度与产品层次三项标准确定后，可以用它们逐一比对具体任务。以下信息来自官方任务网站、数据中心文档和任务机构公告，运行状态截至2026年12月。标“约”的参数为名义设计值，实际产品以元数据为准。
+有了机制、尺度和产品层次这三把尺子，就可以拿具体任务一个个去量。下面的信息来自官方任务网站、数据中心文档和任务机构公告，运行状态截至2026年12月。标“约”的参数是名义设计值，实际产品以元数据为准。
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}}
 \toprule 传感器 & 机制 & 空间尺度 & 光谱/方式 & 时间 \\\midrule\endhead
@@ -47,8 +47,8 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{观测机制：}OLI（Operational Land Imager）推扫式测量反射太阳辐射；TIRS（Thermal Infrared Sensor）测量地表与大气热发射。
 \item \textbf{波段与方式：}OLI含海岸/气溶胶、蓝、绿、红、NIR、SWIR1（约1.57--1.65 $\mu$m）、SWIR2（约2.11--2.29 $\mu$m）、全色和卷云波段；TIRS有约10.6--11.2与11.5--12.5 $\mu$m两个热波段。
 \item \textbf{空间、光谱与时间：}多光谱30 m，全色15 m；TIRS原始采样100 m，产品重采样至30 m。幅宽约185 km；太阳同步轨道，降交点地方时约10:00；每颗卫星16天重访，Landsat 8与9错相运行合成8天。
-\item \textbf{典型应用：}土地覆盖与变化、森林扰动、地表水、城市扩张、地表温度；自1972年起的Landsat系列提供最长的中分辨率地表档案，Landsat 8/9与早期仪器需协调后比较。
-\item \textbf{主要限制：}光学受云影响；8天重访对快速过程不足；热红外100 m对城市内部细节不足；上午过境不代表日最高温。Landsat 8 TIRS曾受杂散光影响，Collection 2地表温度采用单通道算法。
+\item \textbf{典型应用：}土地覆盖与变化、森林扰动、地表水、城市扩张、地表温度；自1972年起的Landsat系列提供最长的中分辨率地表档案，Landsat 8/9和早期仪器要协调后才能比较。
+\item \textbf{主要限制：}光学受云影响；8天重访跟不上快速过程；热红外100 m看不清城市内部细节；上午过境，碰不上日最高温。Landsat 8 TIRS曾受杂散光影响，Collection 2地表温度采用单通道算法。
 \item \textbf{代表产品：}Collection 2 Level-1（定标DN、TOA）；Level-2地表反射率（SR）与地表温度（ST）；美国区域ARD。
 \item \textbf{状态：}Landsat 8（2013年发射）与Landsat 9（2021年发射）运行中；Landsat 7已于2025年6月4日正式退役。
 \item \textbf{官方来源：}\href{https://www.usgs.gov/landsat-missions/landsat-8}{USGS Landsat 8}、\href{https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products}{Collection 2 Level-2}、\href{https://www.usgs.gov/news/national-news-release/end-era-landsat-7-decommissioned-after-25-years-earth-observation}{Landsat 7退役公告}。
@@ -60,8 +60,8 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}13个波段：10 m的蓝、绿、红、NIR（B2--B4、B8）；20 m的三个红边波段（B5--B7）、窄NIR（B8A）和两个SWIR（B11约1610 nm、B12约2190 nm）；60 m的气溶胶、水汽与卷云波段（B1、B9、B10）。
 \item \textbf{空间、光谱与时间：}幅宽约290 km；单星10天重访，两星组网时赤道约5天，中高纬更短。
 \item \textbf{典型应用：}作物分类与长势、红边叶绿素估计、土地覆盖、水体、火烧迹地、森林扰动。
-\item \textbf{主要限制：}受云影响；不同波段空间分辨率不同，融合需重采样；无热红外；2015年起档案较Landsat短。
-\item \textbf{代表产品：}Level-1C（正射TOA反射率）、Level-2A（地表反射率、场景分类图SCL）；HLS协调产品将其与Landsat统一。
+\item \textbf{主要限制：}受云影响；各波段空间分辨率不同，融合要重采样；没有热红外；档案从2015年开始，比Landsat短。
+\item \textbf{代表产品：}Level-1C（正射TOA反射率）、Level-2A（地表反射率、场景分类图SCL）；HLS协调产品把它和Landsat统一起来。
 \item \textbf{状态：}Sentinel-2B与2C组成业务星座；Sentinel-2A在2025年3月起的“延伸观测”中继续获取数据，ESA于2026年10月宣布该延伸持续至2027年底。
 \item \textbf{官方来源：}\href{https://sentiwiki.copernicus.eu/web/s2-mission}{SentiWiki S2 Mission}、\href{https://sentiwiki.copernicus.eu/web/s2-products}{S2 Products}、\href{https://dataspace.copernicus.eu/news/2026-10-9-sentinel-2a-extension-campaign-continue-until-end-2027}{Sentinel-2A延伸公告}。
 \end{itemize}
@@ -72,8 +72,8 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}中心频率5.405 GHz（$\lambda\approx5.55$ cm）。陆地主要使用干涉宽幅（IW）模式，双极化VV+VH或HH+HV；另有条带（SM）、超宽幅（EW）和波（WV）模式。
 \item \textbf{空间、光谱与时间：}IW幅宽约250 km，单视分辨率约5 m（距离向）$\times$20 m（方位向）；单星12天重复轨道，两星组网6天。
 \item \textbf{典型应用：}洪水制图、土壤水分变化、作物监测、海冰与溢油、InSAR地表形变。
-\item \textbf{主要限制：}C波段在密集植被中穿透有限，难以感知森林生物量与冠下土壤；山区几何畸变；斑点噪声；常规模式非全极化。
-\item \textbf{代表产品：}Level-1 SLC（复数，用于干涉）与GRD（检测后的地距强度）；Level-2 OCN海洋产品；用户常在此基础上做辐射定标、地形校正，形成分析就绪的$\sigma^0$或$\gamma^0$。
+\item \textbf{主要限制：}C波段在密集植被里穿透有限，很难感知森林生物量和冠下土壤；山区有几何畸变；有斑点噪声；常规模式只有单/双极化。
+\item \textbf{代表产品：}Level-1 SLC（复数，用于干涉）与GRD（检测后的地距强度）；Level-2 OCN海洋产品；用户通常在此基础上做辐射定标和地形校正，得到分析就绪的$\sigma^0$或$\gamma^0$。
 \item \textbf{状态：}Sentinel-1B于2022年结束任务；Sentinel-1A于2026年6月29日结束运行；Sentinel-1C（2025年5月起业务运行）与2025年11月发射的Sentinel-1D组成当前星座。
 \item \textbf{官方来源：}\href{https://sentiwiki.copernicus.eu/web/s1-mission}{SentiWiki S1 Mission}、\href{https://sentiwiki.copernicus.eu/web/s1-products}{S1 Products}、\href{https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Time_to_say_goodbye_to_Sentinel-1A}{ESA：Sentinel-1A结束任务}。
 \end{itemize}
@@ -84,9 +84,9 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}36个波段，0.41--14.4 $\mu$m；波段1--2（红、NIR）250 m，波段3--7为500 m，其余1 km。含中波红外火点探测与多个热红外波段。
 \item \textbf{空间、光谱与时间：}幅宽约2330 km，单星近每日覆盖；Terra上午（设计约10:30降轨）、Aqua下午（设计约13:30升轨）过境，任务后期轨道漂移使过境时刻改变。
 \item \textbf{典型应用：}全球植被指数、LST、火点与火烧迹地、积雪、BRDF/反照率、气溶胶与云。
-\item \textbf{主要限制：}像元大，混合严重；大观测角时像元扩大；后期轨道漂移影响长期趋势分析。
+\item \textbf{主要限制：}像元大，混合严重；观测角大时像元变大；后期轨道漂移会干扰长期趋势分析。
 \item \textbf{代表产品（Collection 6.1）：}MOD/MYD09（地表反射率）、MOD/MYD11与21（LST）、MOD/MYD13（植被指数）、MCD43（BRDF/反照率）、MCD64（火烧迹地）、MOD/MYD14（火点）。
-\item \textbf{状态：}Terra MODIS已于2026年12月1日按计划停止科学数据采集，历史档案继续开放；Aqua MODIS截至核对日仍在采集，但已进入任务末期，VIIRS被视为其延续。
+\item \textbf{状态：}Terra MODIS已于2026年12月1日按计划停止科学数据采集，历史档案继续开放；Aqua MODIS截至2026年12月仍在采集，但已进入任务末期，VIIRS被视为它的延续。
 \item \textbf{官方来源：}\href{https://modis.gsfc.nasa.gov/about/}{NASA MODIS}、\href{https://mcst.gsfc.nasa.gov/news/terra-modis-end-science}{MCST：Terra MODIS End of Science}、\href{https://www.earthdata.nasa.gov/data/alerts-outages/aqua-modis-acquisition-plan-through-august-2026}{Aqua MODIS采集计划公告}。
 \end{itemize}
 
@@ -94,9 +94,9 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \begin{itemize}
 \item \textbf{观测机制：}跨轨扫描辐射计，测量反射与热发射，另有对极弱光敏感的昼夜波段（DNB）。
 \item \textbf{波段与方式：}22个波段：5个375 m的成像（I）波段、16个750 m的中分辨率（M）波段和DNB。
-\item \textbf{空间、光谱与时间：}幅宽约3000 km，每日覆盖；下午约13:30升轨过境；扫描设计限制了像元在幅宽边缘的增长。
+\item \textbf{空间、光谱与时间：}幅宽约3000 km，每日覆盖；下午约13:30升轨过境；扫描设计让像元在幅宽边缘不至于涨得太大。
 \item \textbf{典型应用：}MODIS产品的延续（植被指数、LST、地表反射率）、375 m活跃火点、夜间灯光（Black Marble）、海洋水色。
-\item \textbf{主要限制：}空间分辨率粗；与MODIS波段并不完全相同，跨传感器时间序列需要交叉定标与协调。
+\item \textbf{主要限制：}空间分辨率粗；波段和MODIS有差别，跨传感器时间序列要做交叉定标和协调。
 \item \textbf{代表产品：}VNP（Suomi NPP）、VJ1（NOAA-20）、VJ2（NOAA-21）系列，如VNP09地表反射率、VNP21 LST、VNP14IMG火点、VNP46夜间灯光。
 \item \textbf{状态：}NOAA-21（主）与NOAA-20（备）提供业务观测；Suomi NPP的数据产品于2026年11月初停止交付。
 \item \textbf{官方来源：}\href{https://ospo.noaa.gov/Operations/JPSS/status.html}{NOAA JPSS状态}、\href{https://www.earthdata.nasa.gov/data/alerts-outages/suomi-npp-data-product-delivery-cease-november-1-2026}{NASA：Suomi NPP数据交付停止公告}。
@@ -108,7 +108,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}AVIRIS-Classic约224个通道覆盖约400--2500 nm，通道间隔约10 nm；AVIRIS-NG、AVIRIS-3等新一代仪器光谱采样更细。
 \item \textbf{空间、光谱与时间：}空间分辨率取决于飞行高度，高空飞行约20 m量级，低空可达数米；时间覆盖取决于飞行任务。
 \item \textbf{典型应用：}矿物制图、植被生化参数、甲烷等点源排放、水色、星载高光谱算法的检验。
-\item \textbf{主要限制：}覆盖有限且不连续；不同航次的观测几何、大气与仪器不同，时间比较需谨慎。
+\item \textbf{主要限制：}覆盖有限且不连续；不同航次的观测几何、大气和仪器都不一样，做时间比较要小心。
 \item \textbf{代表产品：}L1B定标辐亮度、L2地表反射率，按航次在JPL与NASA数据中心发布。
 \item \textbf{状态：}NASA的AVIRIS设施仪器目前包括AVIRIS-Classic、AVIRIS-NG、AVIRIS-3与AVIRIS-5；具体仪器参数与航次以数据说明为准。
 \item \textbf{官方来源：}\href{https://aviris.jpl.nasa.gov/aviris/}{JPL AVIRIS}、\href{https://www.earthdata.nasa.gov/data/projects/aviris-facility-instruments}{NASA AVIRIS Facility Instruments}。
@@ -120,7 +120,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}285个通道，约381--2493 nm，光谱分辨率约7.5 nm。
 \item \textbf{空间、光谱与时间：}约60 m空间分辨率，幅宽约75 km；空间站轨道倾角约51.6$^\circ$，过境时刻与重访不规则。
 \item \textbf{典型应用：}干旱区表土矿物组成（用于沙尘辐射效应研究）、甲烷与二氧化碳点源羽流、植被与水体光谱研究。
-\item \textbf{主要限制：}采样不规则；植被覆盖遮挡矿物信号；60 m混合像元使吸收变浅。
+\item \textbf{主要限制：}采样不规则；植被覆盖会挡住矿物信号；60 m混合像元让吸收变浅。
 \item \textbf{代表产品：}L1B辐亮度、L2A地表反射率、L2B矿物识别、L2B甲烷增强与羽流产品。
 \item \textbf{状态：}2022年开始观测；扩展任务中采集范围扩大到空间站可观测的全部区域；NASA 2026年地球科学高级评审建议继续运行。
 \item \textbf{官方来源：}\href{https://earth.jpl.nasa.gov/emit/}{JPL EMIT}、\href{https://lpdaac.usgs.gov/documents/1568/EMITL1BRAD_User_Guide_v1.pdf}{EMIT L1B用户指南}。
@@ -132,7 +132,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}VNIR约420--1000 nm、采样约6.5 nm；SWIR约900--2450 nm、采样约10 nm。
 \item \textbf{空间、光谱与时间：}约30 m地面采样，幅宽约30 km；太阳同步轨道；按用户请求规划观测，近天底重访约27天，侧摆观测可缩短至约4天。
 \item \textbf{典型应用：}矿物与地质制图、土壤性质、植被生化参数、内陆与近岸水质。
-\item \textbf{主要限制：}幅宽窄，需提前申请观测；不提供系统性全球连续覆盖。
+\item \textbf{主要限制：}幅宽窄，要提前申请观测；没有系统性的全球连续覆盖。
 \item \textbf{代表产品：}L1B（辐亮度）、L1C（正射辐亮度）、L2A（陆地或水体大气校正产品）。
 \item \textbf{状态：}2022年4月发射，运行中；名义任务至2027年，DLR正在准备延长申请。
 \item \textbf{官方来源：}\href{https://www.enmap.org/mission/spacesegment/}{EnMAP Space Segment}、\href{https://www.enmap.org/data/doc/EnMAP_Specs.pdf}{EnMAP技术规格}。
@@ -144,7 +144,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}5个热红外波段（约8--12.5 $\mu$m）与1个约1.6 $\mu$m辅助波段。2019年5月至2023年4月期间多数时段只下传3个热波段，相应时段产品中其余波段为填充值。
 \item \textbf{空间、光谱与时间：}产品网格约70 m；空间站轨道使同一地点在不同日期的不同地方时被观测，可研究日内变化。
 \item \textbf{典型应用：}植物水分胁迫、蒸散发、城市热环境、火山与火灾。
-\item \textbf{主要限制：}采样不规则；不同时刻观测的比较须考虑日变化；云遮挡；与太阳同步卫星不同，难以建立固定时刻的长期序列。
+\item \textbf{主要限制：}采样不规则；比较不同时刻的观测要考虑日变化；有云遮挡；不像太阳同步卫星那样能建立固定时刻的长期序列。
 \item \textbf{代表产品（V002）：}L1B辐亮度、L2 LST与发射率（LSTE）、L3蒸散发、L4蒸发胁迫指数（ESI）与水分利用效率。
 \item \textbf{状态：}2018年起运行；NASA 2026年地球科学高级评审建议继续运行。
 \item \textbf{官方来源：}\href{https://ecostress.jpl.nasa.gov/mission}{ECOSTRESS Mission \& Instrument}、\href{https://www.earthdata.nasa.gov/data/catalog/lpcloud-eco-l2t-lste-002}{ECO\_L2T\_LSTE V002说明}。
@@ -156,7 +156,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}三台1064 nm激光器，形成8条地面轨迹，记录每个足迹的完整回波波形。
 \item \textbf{空间、光谱与时间：}足迹直径约25 m，沿轨间隔约60 m，轨迹间距约600 m；覆盖约51.6$^\circ$N至51.6$^\circ$S。
 \item \textbf{典型应用：}冠层高度、垂直结构、冠层覆盖度、足迹与网格生物量，作为光学/SAR外推的训练与参考数据。
-\item \textbf{主要限制：}离散采样，非连续覆盖；不覆盖高纬北方森林；陡坡与茂密冠层下地面回波识别困难；云阻挡激光。
+\item \textbf{主要限制：}离散采样，覆盖不连续；高纬北方森林不在覆盖范围内；陡坡和茂密冠层下地面回波难识别；云会挡住激光。
 \item \textbf{代表产品：}L1B波形、L2A高程与相对高度（RH）指标、L2B冠层覆盖度与植被面积指数剖面、L4A足迹生物量、L4B 1 km网格生物量。
 \item \textbf{状态：}2018年底开始观测；2023年3月至2024年4月曾在空间站上临时存放，之后恢复科学观测；2026年11月宣布获第三次延长，计划运行至2029年。
 \item \textbf{官方来源：}\href{https://gedi.umd.edu/instrument/specifications/}{GEDI Specifications}、\href{https://gedi.umd.edu/data/products/}{GEDI Data Products}、\href{https://gedi.umd.edu/mission/timeline/}{GEDI Timeline}。
@@ -168,11 +168,11 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \item \textbf{波段与方式：}532 nm激光，脉冲重复频率10 kHz；分为3对强/弱光束共6束。
 \item \textbf{空间、光谱与时间：}足迹约11--13 m，沿轨间隔约0.7 m；每对光束内两束相距约90 m，光束对之间约3.3 km；91天重复轨道，覆盖可达约88$^\circ$纬度。
 \item \textbf{典型应用：}冰盖与海冰高程变化、陆地与植被高度、内陆水位、近岸水深。
-\item \textbf{主要限制：}白天太阳背景光子多，弱冠层信号难以识别；沿轨线状采样，轨迹之间空白；密林中地面光子少；云阻挡激光。
+\item \textbf{主要限制：}白天太阳背景光子多，弱冠层信号难识别；沿轨线状采样，轨迹之间是空白；密林里地面光子少；云会挡住激光。
 \item \textbf{代表产品：}ATL03（地理定位光子）、ATL06（陆冰高程）、ATL07（海冰）、ATL08（陆地与植被高度）、ATL13（内陆水体）；2026年起主要产品已过渡到第7版。
 \item \textbf{状态：}2018年9月发射，运行中。
 \item \textbf{官方来源：}\href{https://icesat-2.gsfc.nasa.gov/science/specs}{ICESat-2 Specs}、\href{https://icesat-2.gsfc.nasa.gov/space-lasers}{NASA Space Lasers}、\href{https://nsidc.org/data/icesat-2}{NSIDC ICESat-2数据}。
 \end{itemize}
 
 \subsection{阅读传感器文档时的检查要点}
-参考指南只覆盖部分任务，表外的传感器需要自行判断。面对任何传感器，先问五个问题：(1)它测量什么物理信号？(2)波段或频率是什么，响应函数在哪里？(3)原始空间采样、点扩散与输出网格分别是多少？(4)何时观测：过境地方时、重访、有效观测比例？(5)产品处于哪个处理层次、用了哪些辅助数据与假设、质量标志如何使用？
+参考指南只列了一部分任务，表外的传感器得自己判断。碰到任何传感器，先问五个问题：(1)它测的是什么物理信号？(2)波段或频率是什么，响应函数在哪里？(3)原始空间采样、点扩散与输出网格分别是多少？(4)何时观测：过境地方时、重访、有效观测比例？(5)产品在哪个处理层次、用了哪些辅助数据和假设、质量标志怎么用？

@@ -1,131 +1,131 @@
 \subsection{基本光学成像：把不同方向映射到焦平面}
-被动光学系统收集太阳反射光后，首先要把来自不同地面位置的信号分开。空间分离靠成像光学完成，波长分离留到后面几节。
+被动光学系统收到太阳反射光，第一件事是把来自不同地面位置的信号分开。空间上的分离靠成像光学，波长上的分离放到后面几节。
 
 \subsubsection{折射、焦距与像面}
-一束来自远处同一点的光，到达镜头时可近似为平面波。透镜的厚度和折射率分布使不同位置的光获得不同相位延迟；出射波前改变，传播后在像面的一小区域相干汇聚。反射镜也可通过曲面改变光程达到聚焦。镜头不是给每个光子贴上坐标，而是利用方向和波前建立位置映射。
+远处同一点发出的一束光，到镜头时可以看成平面波。透镜的厚度和折射率分布让不同位置的光有不同的相位延迟，出射波前随之改变，传播后在像面的一小块区域相干汇聚。反射镜靠曲面改变光程，也能聚焦。说到底，镜头是靠方向和波前建立位置映射的。
 
 理想薄透镜、近轴近似下，物距$u$、像距$v$和\textbf{焦距（focal length）}$f_o$满足
 \begin{equation}
 \frac1{f_o}=\frac1u+\frac1v.
 \end{equation}
-各长度用m，倒数单位为$\mathrm{m^{-1}}$；这里限实物实像的正距离约定。对遥远地表$u\gg f_o$，故$v\simeq f_o$。不同入射方向$\alpha$大致映到$\xi=f_o\tan\alpha\simeq f_o\alpha$的像面位置，$\xi$用m，角度用rad。更长焦距使相同方向差对应更大像面距离，但不自动增加每个目标的光子数。
+长度都用m，倒数单位是$\mathrm{m^{-1}}$；这里用实物实像的正距离约定。地表很远，$u\gg f_o$，所以$v\simeq f_o$。入射方向$\alpha$大致落在像面位置$\xi=f_o\tan\alpha\simeq f_o\alpha$，$\xi$用m，角度用rad。焦距越长，同样的方向差在像面上拉得越开，可每个目标收到的光子数还是那么多。
 
-\textbf{焦平面（focal plane）}上可布置单个探测器、线阵或面阵。探测器单元对应有限像面区域；单元中心间距$p$未必等于感光区宽度，填充率和光学耦合也有作用。影像像元则是输出的数据单元，后续网格可以与原探测器采样不同。
+\textbf{焦平面（focal plane）}上可以放单个探测器、线阵或面阵。每个探测器单元对应一小块像面区域；单元中心间距$p$和感光区宽度可以不同，填充率和光学耦合也有影响。影像像元则是输出的数据单元，后续网格可以和原来的探测器采样不一样。
 
 \subsubsection{FOV、IFOV与地面采样}
-\textbf{视场角（field of view, FOV）}是系统整体能覆盖的方向范围；\textbf{瞬时视场角（instantaneous field of view, IFOV）}通常指单个探测通道某一瞬间接收的方向范围。二者均为角度，常按跨轨和沿轨分别给出。IFOV、探测器中心的角采样间距和有效角分辨率相关，但不是严格同义。
+\textbf{视场角（field of view, FOV）}是整个系统能覆盖的方向范围；\textbf{瞬时视场角（instantaneous field of view, IFOV）}一般指单个探测通道某一瞬间接收的方向范围。两者都是角度，常按跨轨和沿轨分开给。IFOV、探测器中心的角采样间距和有效角分辨率彼此相关，但各有定义。
 
-对于理想焦平面中心，若$p$为采样间距，则中心角间距$\delta\alpha\simeq p/f_o$。平台离局部地面的高度为$H$，近天底、平地、小角近似下：
+在理想焦平面中心，$p$为采样间距时，中心角间距$\delta\alpha\simeq p/f_o$。平台离局部地面高度为$H$，近天底、平地、小角近似下：
 \begin{equation}\label{eq:gsd}
 \mathrm{GSD}\simeq H\delta\alpha\simeq H\frac p{f_o},
 \qquad w\simeq H\,\mathrm{IFOV}.
 \end{equation}
-\textbf{地面采样距离（ground sampling distance, GSD）}是相邻地面采样中心的距离（m）；$w$是单个角接收范围投到地面的尺度（m）。当IFOV近似等于采样角间距时，二者数值接近，但物理定义仍不同。宽视场平地投影的幅宽近似$W=2H\tan(\mathrm{FOV}/2)$。偏离天底、地形起伏及地球曲率会使这些近似失效；固定角间隔在斜视地面不一定形成相同大小像元。
+\textbf{地面采样距离（ground sampling distance, GSD）}是相邻地面采样中心之间的距离（m）；$w$是单个角接收范围投到地面上的尺度（m）。IFOV和采样角间距差不多时，两者数值接近，但定义不同。宽视场平地投影的幅宽约为$W=2H\tan(\mathrm{FOV}/2)$。这些近似只在近天底、地形平坦、可忽略地球曲率时成立；斜视时，固定角间隔落到地面上的像元大小也会变。
 
 % FIG_OPTICS
 
 \subsubsection{扫描与推扫：如何得到二维图像}
-\textbf{扫描成像（scanning imaging）}可用转镜使一个或若干探测器依次观察跨轨位置，常称\textbf{摆扫式（whiskbroom）}；平台运动提供沿轨维。每个位置只停留有限时间，扫描边缘几何与光路可能变化。
+\textbf{扫描成像（scanning imaging）}用转镜让一个或几个探测器依次看跨轨方向的各个位置，常叫\textbf{摆扫式（whiskbroom）}；沿轨那一维由平台运动提供。每个位置只停留很短时间，扫描边缘的几何和光路也可能变。
 
-\textbf{推扫式成像（pushbroom imaging）}用跨轨线阵同时记录一行，平台前进后逐行组成二维图像。其停留/积分时间通常较有利，但大量探测器的响应差异需相对定标，否则会出现条带。面阵还可采用帧成像。各方式都受运动、时间同步和姿态稳定度约束；推扫不意味着所有波段恰好在同一时刻看见同一地物。
+\textbf{推扫式成像（pushbroom imaging）}用跨轨线阵一次记下一整行，平台往前走，一行行拼成二维图像。它的停留/积分时间通常比较宽裕，但探测器数量多，响应差异要做相对定标，否则会出条带。面阵还可以做帧成像。哪种方式都受运动、时间同步和姿态稳定度的约束；推扫时各波段也未必在同一时刻看到同一地物。
 
-沿轨采样间距近似为地面运动速度$v_g$除以行频$f_{\rm line}$，单位m；积分时间$\Delta t$内未补偿的地面运动会造成约$v_g\Delta t$的拖影。提高行频或缩短积分可以减少某些运动影响，却会改变每次测量的光子预算。时间延迟积分等工程设计可在一定条件下配合运动积累信号，说明设计权衡并非只有一种解决方式。
+沿轨采样间距约等于地面运动速度$v_g$除以行频$f_{\rm line}$，单位m；积分时间$\Delta t$内没补偿的地面运动会带来约$v_g\Delta t$的拖影。提高行频或缩短积分能减轻一部分运动影响，但每次测量的光子预算也跟着变。时间延迟积分之类的设计能在一定条件下跟着运动积累信号，可见这种权衡不止一种解法。
 
 \subsubsection{衍射、PSF与不可无限分辨的小目标}
-第一章的衍射来自有限孔径下各部分波的叠加。即使镜面完美，点目标也不会形成无限小的点。单色、圆形无中心遮挡口径、远场、理想聚焦条件下，Airy图样的第一暗环角半径为
+第一章讲过，衍射来自有限孔径下各部分波的叠加。镜面再完美，点目标也成不了无限小的点。单色、圆形无中心遮挡口径、远场、理想聚焦的条件下，Airy图样第一暗环的角半径是
 \begin{equation}\label{eq:diff}
 \theta_R\simeq1.22\frac\lambda D.
 \end{equation}
-$D$为口径直径、$\lambda$为波长（同用m），$\theta_R$以rad表示。按Rayleigh判据，这也是两个相同强度、互不相干点源的常用区分角尺度；它不是对所有形状目标、SNR和处理算法都成立的硬阈值。地面衍射尺度约为$H\theta_R$，在相同口径和高度下，波长更长通常更难达到相同角分辨。
+$D$是口径直径，$\lambda$是波长（都用m），$\theta_R$以rad表示。按Rayleigh判据，这也是区分两个等强度、互不相干点源常用的角尺度；它是个经验判据，具体能否分开还和目标形状、SNR和处理算法有关。地面上的衍射尺度约为$H\theta_R$，口径和高度相同时，波长越长，越难达到同样的角分辨。
 
-\textbf{点扩散函数（point spread function, PSF）}描述一个理想点目标在成像系统中展开的分布。衍射、像差、离焦、平台抖动、运动和探测器面积积分都会影响实际PSF。在局部线性、近似平移不变系统中，可写
+\textbf{点扩散函数（point spread function, PSF）}描述一个理想点目标经过成像系统后摊开的分布。衍射、像差、离焦、平台抖动、运动和探测器面积积分都会影响实际PSF。在局部线性、近似平移不变的系统里，可以写
 \begin{equation}\label{eq:psf}
 I_{\rm blur}(x,y)=\iint h(x-x',y-y')I_{\rm ideal}(x',y')\,dx'dy',
 \quad \iint h\,dxdy=1.
 \end{equation}
-若$x,y$为m，则$h$单位$\mathrm{m^{-2}}$，两种$I$单位相同。积分的意义是每个位置接收到周围理想位置经PSF摊开的贡献。之后的空间采样只在离散位置记录结果，不能消除已经发生的模糊。
+$x,y$用m时，$h$的单位是$\mathrm{m^{-2}}$，两个$I$同单位。这个积分的意思是：每个位置收到的，是周围各理想位置经PSF摊开后的贡献之和。之后的空间采样只是在离散位置记下结果，已经发生的模糊还在。
 
-\textbf{空间分辨能力（spatial resolving capability）}还依赖目标对比度、形状、SNR和判断标准。高对比亚像元目标可能改变一个像元而被\emph{检出}，却不能被\emph{分开识别形状}。采样过疏还会发生\textbf{混叠（aliasing）}：不同精细纹理形成相似离散样本。对严格带限信号，Nyquist条件要求采样频率超过最高空间频率的两倍；实际PSF和像元积分共同起低通作用，不能简单宣称“两个像元就一定看清物体”。
+\textbf{空间分辨能力（spatial resolving capability）}还取决于目标对比度、形状、SNR和判断标准。高对比的亚像元目标可能改变一个像元而被\emph{检出}，却没法被\emph{分开识别形状}。采样太稀还会\textbf{混叠（aliasing）}：不同的精细纹理变成相似的离散样本。对严格带限信号，Nyquist条件要求采样频率高于最高空间频率的两倍；实际PSF和像元积分一起起低通作用，所以“两个像元就能看清物体”这种说法太简单了。
 
 \subsection{多光谱：用若干响应窗口保留关键差异}
-光学成像确定了信号来自哪个方向，还没有区分它属于哪段波长。材料差异常体现在光谱上，最简单的做法是用少数响应窗口分开波段。
+光学成像解决了信号来自哪个方向，可它属于哪段波长还没分开。材料差异常常体现在光谱上，最简单的办法是用少数几个响应窗口把波段分开。
 
 \subsubsection{滤光与波段响应}
-\textbf{多光谱成像（multispectral imaging）}选取若干相对分离的谱区，用滤光片、分光光路或焦平面滤光等方式形成通道。吸收滤光依材料的选择性吸收，干涉滤光利用多层薄膜中光的相位叠加，使某些波长透过。通道响应不一定是边界锋利的矩形，也可能有带外泄漏、随视角偏移和不同探测器响应。
+\textbf{多光谱成像（multispectral imaging）}挑几个相对分离的谱区，用滤光片、分光光路或焦平面滤光等方式形成通道。吸收滤光靠材料的选择性吸收，干涉滤光靠多层薄膜里光的相位叠加让某些波长透过。通道响应往往不是边界锋利的矩形，还可能有带外泄漏、随视角漂移和探测器间的响应差异。
 
-定义波段无量纲相对\textbf{光谱响应函数（spectral response function, SRF）}$R_b(\lambda)$。一种波段等效光谱辐亮度为
+定义波段的无量纲相对\textbf{光谱响应函数（spectral response function, SRF）}$R_b(\lambda)$。一种波段等效光谱辐亮度是
 \begin{equation}\label{eq:srf}
 \overline L_b=\frac{\int R_b(\lambda)L_\lambda(\lambda)\,d\lambda}
 {\int R_b(\lambda)\,d\lambda}.
 \end{equation}
-分母的单位是波长，结果与$L_\lambda$同单位。若只积分分子，则是另一种响应加权波段量，并非同一谱密度。$R_b$应与相应能量或光子响应的定标约定相容，不能把光子响应和能量响应权重不加转换地混用。
+分母单位是波长，结果和$L_\lambda$同单位。只积分子的话，得到的是另一种响应加权的波段量，不再是谱密度。$R_b$要和对应的能量响应或光子响应定标约定一致，两种权重之间要先换算再用。
 
-\textbf{带宽（bandwidth）}描述通道响应覆盖的波长范围，常用\textbf{半高全宽（full width at half maximum, FWHM）}。\textbf{光谱分辨率（spectral resolution）}描述能分开多近的光谱结构，常以仪器谱线响应FWHM表征；并不总等于波段中心间隔。对窄线，记录到的是线与仪器谱响应的卷积，带宽很宽时，局部吸收会被其他波长平均稀释。
+\textbf{带宽（bandwidth）}描述通道响应覆盖的波长范围，常用\textbf{半高全宽（full width at half maximum, FWHM）}表示。\textbf{光谱分辨率（spectral resolution）}说的是能分开多近的光谱结构，常用仪器谱线响应的FWHM表征，和波段中心间隔可以不同。窄线被记录下来的是它和仪器谱响应的卷积；带宽很宽时，局部吸收会被其他波长平均稀释。
 
 \subsubsection{为什么波段位置影响研究能力}
-可见红光包含叶绿素强吸收，近红外更多反映叶片/冠层散射，短波红外对水与某些矿物吸收敏感。水体在近红外/短波红外常很暗，颗粒与色素则改变可见光谱。某些波段避开大气强吸收，某些专门用于卷云或水汽；不能把每条波段都当成同等地表材料通道。
+可见红光有叶绿素的强吸收，近红外更多反映叶片/冠层散射，短波红外对水和某些矿物的吸收敏感。水体在近红外/短波红外通常很暗，颗粒和色素则改变可见光谱。有的波段专门避开大气强吸收，有的专门用来测卷云或水汽，所以各个波段的用途并不一样，只有一部分是地表材料通道。
 
-Sentinel-2的\textbf{多光谱仪（MultiSpectral Instrument, MSI）}采用13个波段，设计上分为10、20、60 m三类空间采样；其中可见/近红外部分有10 m波段，红边与短波红外等具有不同采样。Landsat 8的\textbf{陆地成像仪（Operational Land Imager, OLI）}提供30 m多光谱与15 m全色采样，热红外由独立的热红外传感器（Thermal Infrared Sensor, TIRS）承担。全色波段更宽，获得的是另一种光谱权重，并不是把全部多光谱信息无损压成更细像元。参数依据见\href{https://sentiwiki.copernicus.eu/web/s2-mission}{S2 Mission}与\href{https://www.usgs.gov/landsat-missions/landsat-8}{USGS Landsat 8}。
+Sentinel-2的\textbf{多光谱仪（MultiSpectral Instrument, MSI）}有13个波段，按设计分成10、20、60 m三类空间采样；可见/近红外里有10 m波段，红边和短波红外等是别的采样。Landsat 8的\textbf{陆地成像仪（Operational Land Imager, OLI）}提供30 m多光谱和15 m全色采样，热红外由单独的热红外传感器（Thermal Infrared Sensor, TIRS）负责。全色波段更宽，得到的是另一种光谱权重，多光谱信息并没有无损地压进更细的像元。参数依据见\href{https://sentiwiki.copernicus.eu/web/s2-mission}{S2 Mission}和\href{https://www.usgs.gov/landsat-missions/landsat-8}{USGS Landsat 8}。
 
-这两个设计说明仪器选择与测量目标有关：红边对某些植被问题有利，较宽波段有较充足光子预算，历史一致性、覆盖和质量也重要。不能只用“波段数”给传感器排名；官方波段表还应配合SRF文件与空间响应阅读。
+这两个设计说明，选仪器要看测量目标：红边对某些植被问题有利，宽波段光子预算更充足，历史一致性、覆盖和质量也都要考虑。光看“波段数”没法给传感器排名；读官方波段表时，还要对照SRF文件和空间响应。
 
 \subsection{高光谱：将空间位置与连续窄谱同时分开}
-多光谱在少数宽窗口内平均光谱，窄吸收结构会被稀释。要保留吸收形状，需在每个空间位置同时记录连续窄谱。
+多光谱在少数宽窗口里把光谱平均掉，窄吸收结构就被稀释了。想保住吸收形状，得在每个空间位置同时记下连续的窄谱。
 
 \subsubsection{色散与成像光谱仪}
-\textbf{成像光谱仪（imaging spectrometer）}把空间成像与光谱分解结合。常见推扫结构先把地表一条线成像到狭缝，再由色散元件把每个狭缝位置的光按波长展开。二维探测器的一维记录沿狭缝空间位置，另一维记录光谱；平台前进获得第二个地面空间维。因此每次读出的二维探测器平面并非普通的二维地表照片。
+\textbf{成像光谱仪（imaging spectrometer）}把空间成像和光谱分解结合在一起。常见的推扫结构先把地表一条线成像到狭缝上，再用色散元件把每个狭缝位置的光按波长展开。二维探测器的一维记沿狭缝的空间位置，另一维记光谱；平台前进给出第二个地面空间维。所以每次读出的二维探测器平面一维是空间、一维是光谱，和普通的二维地表照片是两回事。
 
-\textbf{棱镜（prism）}利用折射率随波长变化，使不同波长折向不同方向。\textbf{衍射光栅（diffraction grating）}由周期结构使不同沟槽贡献相干叠加，只有满足相位匹配的方向形成强度峰。对一种反射光栅的常用角度约定，可写
+\textbf{棱镜（prism）}利用折射率随波长变化，把不同波长折向不同方向。\textbf{衍射光栅（diffraction grating）}靠周期结构让各沟槽的贡献相干叠加，只有满足相位匹配的方向才形成强度峰。按一种常用的反射光栅角度约定，可以写
 \begin{equation}
 m\lambda=d_g(\sin\alpha+\sin\beta).
 \end{equation}
-$d_g$为栅距（m），$m$为整数衍射级次，$\alpha,\beta$为相应入射/衍射角；符号依两侧角度约定而变。它表达相邻周期的光程差是整数波长，不能无条件套在任意光栅安装几何。不同波长峰值方向不同，才可映到不同探测器位置。有限狭缝、有限光束和像差又限制能分开的谱细节。
+$d_g$是栅距（m），$m$是整数衍射级次，$\alpha,\beta$是相应的入射/衍射角；正负号随两侧的角度约定而变。它说的是相邻周期的光程差为整数个波长，用之前要先核对光栅的安装几何。不同波长的峰值方向不同，才能落到不同的探测器位置上。有限的狭缝、有限的光束和像差又限制了能分开多细的谱结构。
 
 \subsubsection{采样间隔、谱分辨率与数据立方体}
-\textbf{光谱采样间隔（spectral sampling interval）}$\delta\lambda_s$是相邻通道中心波长之差；\textbf{谱线响应宽度}是一个近单色输入被仪器展开多宽。若间隔2 nm而响应FWHM为10 nm，相邻记录很密，但并不能据此分开两个相距2 nm的窄谱线。相反，响应很窄却采样过疏，可能漏掉吸收结构。带宽、谱分辨率和采样三者必须一起读取。
+\textbf{光谱采样间隔（spectral sampling interval）}$\delta\lambda_s$是相邻通道中心波长之差；\textbf{谱线响应宽度}是一个近单色输入被仪器摊开多宽。间隔2 nm而响应FWHM为10 nm时，记录点很密，可相距2 nm的两条窄谱线还是分不开。反过来，响应很窄而采样太稀，又可能漏掉吸收结构。带宽、谱分辨率和采样三者要放在一起看。
 
-\textbf{高光谱成像（hyperspectral imaging）}通常在连续谱区提供密集相邻通道，能在较细光谱尺度辨别吸收形状、中心和宽度，而不仅是“波段多”。输出为行$\times$列$\times$波长的数据立方体，每个空间像元对应一条经仪器响应平均的光谱。大气吸收强的通道可能没有可用地表信息，探测器坏元、谱笑（spectral smile，中心波长随空间位置偏移）与空间谱错位（keystone）也需要定标和质量控制。
+\textbf{高光谱成像（hyperspectral imaging）}通常在连续谱区给出密集相邻的通道，能在较细的光谱尺度上辨认吸收的形状、中心和宽度，关键在“连续而窄”。输出是行$\times$列$\times$波长的数据立方体，每个空间像元对应一条经仪器响应平均过的光谱。大气强吸收的通道可能没有可用的地表信息，探测器坏元、谱笑（spectral smile，中心波长随空间位置偏移）和空间谱错位（keystone）也都要靠定标和质量控制处理。
 
 % FIG_SPECTRAL
 
 \subsubsection{光谱更细，何时更有信息}
-窄吸收带可帮助区分含不同键合环境的矿物，红边和水吸收结构可约束植被性质。但一个像元若由多种材料混合，谱特征会稀释；不同材料组合也可能相似。光谱采样密并不能保证端元纯净或反演唯一。
+窄吸收带能帮助区分键合环境不同的矿物，红边和水吸收结构可以约束植被性质。可一个像元若是多种材料混合，谱特征就会被稀释；不同的材料组合也可能长得很像。光谱采样再密，端元纯不纯、反演是否唯一，还得另外判断。
 
-在光源谱、效率、展度和积分时间近似相同的局部谱段，$N_s\propto\Delta\lambda$。光子噪声主导时，$\mathrm{SNR}\propto\sqrt{\Delta\lambda}$；读出噪声占优时规律又不同。因此谱更细常要求更大光通量、更长积分或更低噪声。更大口径、更高效率、冷却和合适扫描可缓解权衡，不能把它说成不可改变的固定交换比例。
+在光源谱、效率、展度和积分时间都差不多的局部谱段里，$N_s\propto\Delta\lambda$。光子噪声主导时，$\mathrm{SNR}\propto\sqrt{\Delta\lambda}$；读出噪声占优时规律又不一样。所以谱分得越细，往往越需要更大的光通量、更长的积分或更低的噪声。更大的口径、更高的效率、冷却和合适的扫描方式都能缓解这种权衡，交换比例并不固定。
 
-代表系统中，\textbf{AVIRIS-Classic}是机载成像光谱仪，官方概览描述其约400--2500 nm、224个连续通道；不要把这些数值移用于其他AVIRIS系列仪器。\textbf{EMIT}在空间站使用成像光谱观测矿物相关反射，L1B说明列有285通道及约60 m地面尺度。\textbf{EnMAP}采用推扫式双棱镜光谱仪，覆盖约420--2450 nm，地面采样约30 m；其VNIR/SWIR光谱采样随波长不同。依据分别为\href{https://aviris.jpl.nasa.gov/aviris/}{JPL AVIRIS概览}、\href{https://lpdaac.usgs.gov/documents/1568/EMITL1BRAD_User_Guide_v1.pdf}{EMIT L1B指南}、\href{https://www.enmap.org/mission/spacesegment/}{EnMAP仪器说明}和\href{https://www.enmap.org/data/doc/EnMAP_Specs.pdf}{EnMAP规格}。这些是不同平台和仪器设计的例子，不能仅从名义通道数推断哪一个一定更适合某项分类。
+几个代表系统：\textbf{AVIRIS-Classic}是机载成像光谱仪，官方概览说它覆盖约400--2500 nm、有224个连续通道；这些数值只属于这一台，AVIRIS系列其他仪器各有参数。\textbf{EMIT}装在空间站上，用成像光谱观测和矿物有关的反射，L1B说明里列的是285通道、约60 m地面尺度。\textbf{EnMAP}是推扫式双棱镜光谱仪，覆盖约420--2450 nm，地面采样约30 m；它的VNIR/SWIR光谱采样随波长变化。依据分别是\href{https://aviris.jpl.nasa.gov/aviris/}{JPL AVIRIS概览}、\href{https://lpdaac.usgs.gov/documents/1568/EMITL1BRAD_User_Guide_v1.pdf}{EMIT L1B指南}、\href{https://www.enmap.org/mission/spacesegment/}{EnMAP仪器说明}和\href{https://www.enmap.org/data/doc/EnMAP_Specs.pdf}{EnMAP规格}。它们代表不同的平台和仪器设计，哪个更适合某项分类，要看具体任务，名义通道数说明不了。
 
 \subsection{热红外：测辐射，还是直接测温度}
-前两节的通道主要记录反射太阳辐射。移到热红外后，信号转为地表与大气自身发射，记录值与温度的关系需要单独处理。
+前两节的通道记录的主要是反射太阳辐射。到了热红外，信号变成地表和大气自身的发射，记录值和温度的关系要单独处理。
 
 \subsubsection{热探测器与光子探测器的两条转换路径}
-\textbf{热探测器（thermal detector）}先把吸收辐射变成探测器自身温升，再测电阻、极化或其他随温度改变的电学量。例如微测辐射热计以温敏电阻读出。简化热平衡为
+\textbf{热探测器（thermal detector）}先把吸收的辐射变成探测器自己的温升，再去测电阻、极化或其他随温度变化的电学量。微测辐射热计就是用温敏电阻读出。简化的热平衡是
 \begin{equation}
 C_d\frac{d\Delta T_d}{dt}=P_{\rm abs}-G_d\Delta T_d.
 \end{equation}
-$C_d$为热容（$\mathrm{J\,K^{-1}}$），$G_d$为与热库的热导（$\mathrm{W\,K^{-1}}$），$P_{\rm abs}$为吸收功率（W），$\Delta T_d$为探测器相对基底温升（K）。两端单位均W。恒功率下最终$\Delta T_d=P_{\rm abs}/G_d$，响应时间尺度$\tau_d=C_d/G_d$（s）。较弱热耦合可增大稳态响应，却可能拉长响应时间；基底温度和热涨落也是噪声来源。探测器升温不等于目标与探测器达到同温。
+$C_d$是热容（$\mathrm{J\,K^{-1}}$），$G_d$是和热库之间的热导（$\mathrm{W\,K^{-1}}$），$P_{\rm abs}$是吸收功率（W），$\Delta T_d$是探测器相对基底的温升（K）。两边单位都是W。恒功率下最终$\Delta T_d=P_{\rm abs}/G_d$，响应时间尺度$\tau_d=C_d/G_d$（s）。热耦合弱一些，稳态响应会变大，响应时间也可能拉长；基底温度和热涨落也是噪声来源。探测器只是升温，并没有和目标达到同温。
 
-\textbf{光子探测器（photon detector）}通过吸收光子激发电子态并改变电学读出，响应通常更快，谱范围由材料能级结构决定。热红外中的热激发也能造成大量背景载流子，因此许多高性能系统需要冷却以减少暗电流/噪声。两类探测器不是“只能测热物体”和“只能测可见光”的划分：热红外也可用光子探测器，热探测器也可对其他波段吸收能量作响应。
+\textbf{光子探测器（photon detector）}靠吸收光子激发电子态、改变电学读出，响应一般更快，谱范围由材料能级结构决定。在热红外，热激发本身也会产生大量背景载流子，所以很多高性能系统要冷却，以压低暗电流和噪声。两类探测器的区别在转换路径：热红外也可以用光子探测器，热探测器也能对其他波段吸收的能量有响应。
 
 \subsubsection{亮温与噪声等效温差}
-热传感器首先响应进入波段的辐射。波段黑体响应可写
+热传感器首先响应进入波段的辐射。波段黑体响应可以写成
 \begin{equation}
 \overline B_b(T)=\frac{\int R_b(\lambda)B_\lambda(T)\,d\lambda}
 {\int R_b(\lambda)\,d\lambda},\qquad
 \overline B_b(T_b)=\overline L_b.
 \end{equation}
-$B_\lambda$为Planck光谱辐亮度，$T_b$为波段亮温（K），须按已定标的通道定义求逆。温度、发射率、地表反射下行长波、大气透过和路径发射共同影响$\overline L_b$，所以黑体反函数不是自动恢复地表温度的按钮。
+$B_\lambda$是Planck光谱辐亮度，$T_b$是波段亮温（K），要按定标过的通道定义求逆。温度、发射率、地表反射的下行长波、大气透过和路径发射一起决定$\overline L_b$，所以黑体反函数给出的是亮温，地表温度还要另外反演。
 
-\textbf{噪声等效温差（noise-equivalent temperature difference, NEdT）}把辐射噪声转换成同等黑体温度变化：
+\textbf{噪声等效温差（noise-equivalent temperature difference, NEdT）}把辐射噪声换算成等效的黑体温度变化：
 \begin{equation}\label{eq:nedt}
 \mathrm{NEdT}\simeq\frac{\sigma_{L,b}}
 {\left|\partial\overline B_b/\partial T\right|_{T_0}}.
 \end{equation}
-$\sigma_{L,b}$为相同辐亮度单位的标准差，导数单位为辐亮度/K，结果为K。它在给定参考温度$T_0$、带宽、积分与噪声条件下描述随机辐射精密度。0.1 K的NEdT不意味着LST绝对误差只有0.1 K；定标偏差、未知发射率和大气误差可以更大。不同温度下Planck斜率改变，NEdT也不能脱离参考条件比较。
+$\sigma_{L,b}$是同一辐亮度单位下的标准差，导数单位是辐亮度/K，结果是K。它描述的是在给定参考温度$T_0$、带宽、积分和噪声条件下的随机辐射精密度。NEdT为0.1 K时，LST的绝对误差可以大得多，因为定标偏差、未知发射率和大气误差都可能更大。Planck斜率随温度变化，所以比较NEdT要在同样的参考条件下。
 
 % FIG_THERMAL
 
 \subsubsection{真实设计为何采用不同空间和光谱取舍}
-Landsat 8 TIRS使用推扫架构及量子阱红外光子探测器（quantum well infrared photodetector, QWIP）；其热波段原生100 m采样而交付网格常为30 m。较细输出网格不使热仪器拥有OLI的原始空间细节。来源：\href{https://science.nasa.gov/mission/landsat/tirs/}{NASA TIRS说明}与\href{https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites}{USGS波段表}。
+Landsat 8 TIRS用推扫架构和量子阱红外光子探测器（quantum well infrared photodetector, QWIP）；热波段原生采样是100 m，交付网格常是30 m。网格细了，热仪器的原始空间细节还是100 m的水平，比不上OLI。来源：\href{https://science.nasa.gov/mission/landsat/tirs/}{NASA TIRS说明}和\href{https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites}{USGS波段表}。
 
-ECOSTRESS的设计包含8--12.5 $\mu\mathrm m$范围内五个热通道和一个辅助短波通道，空间站轨道使其可在不同地方时采样，适合研究过境时的热状态与蒸散相关过程。但通道可用性曾随时段改变，不能把五通道设计表当成每景均含五个有效热通道的保证；实际应读产品日期与质量说明。官方\href{https://ecostress.jpl.nasa.gov/mission}{Mission \& Instrument}区分仪器像元几何和运行说明，产品网格又可能重采样。热辐射含有温度信息，蒸散等变量仍需能量平衡、气象与生理模型，而不是热探测器直接读数。
+ECOSTRESS的设计是在8--12.5 $\mu\mathrm m$范围内有五个热通道，外加一个辅助短波通道；空间站轨道让它能在不同地方时采样，适合研究过境时的热状态和蒸散相关过程。不过通道可用性在不同时段变过，五通道是设计值，每景实际有几个有效热通道要看产品日期和质量说明。官方\href{https://ecostress.jpl.nasa.gov/mission}{Mission \& Instrument}把仪器像元几何和运行说明分开写，产品网格又可能经过重采样。热辐射里有温度信息，蒸散等变量还要靠能量平衡、气象和生理模型才能算出来。
