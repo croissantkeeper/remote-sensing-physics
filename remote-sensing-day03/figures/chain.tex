@@ -1,0 +1,21 @@
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+\put(3,57){\framebox(42,17){\shortstack{物理表温 $T_s$\\光谱发射率 $\epsilon_\lambda$}}}%
+\put(58,57){\framebox(42,17){\shortstack{自身发射\\$\epsilon_\lambda B_\lambda(T_s)$}}}%
+\put(46,65){\vector(1,0){10}}%
+\put(3,29){\framebox(42,17){\shortstack{环境下行辐射\\及表面反射}}}%
+\put(46,37){\vector(1,0){10}}%
+\put(58,29){\framebox(42,17){\shortstack{地表总出射\\发射 $+$ 反射}}}%
+\put(79,56){\vector(0,-1){8}}%
+\put(112,29){\framebox(35,17){\shortstack{大气传播\\吸收 $+$ 发射}}}%
+\put(101,37){\vector(1,0){9}}%
+\put(112,2){\framebox(35,17){\shortstack{传感器辐亮度\\$L_b$}}}%
+\put(129,28){\vector(0,-1){7}}%
+\put(58,2){\framebox(42,17){\shortstack{黑体等效亮温\\$B_b(T_b)=L_b$}}}%
+\put(111,10){\vector(-1,0){9}}%
+\put(30.000,10.000){\makebox(0,0)[c]{\scriptsize LST反演需额外校正与约束}}%
+\end{picture}\endgroup%
+\caption{从真实表温到亮温的前向测量关系。黑体反解把辐亮度转换成等效温度，并不自动去除发射率、环境与大气。LST反演需要沿相应物理模型恢复表面热状态。各框中的量不是同一种测量。}%
+\label{fig:chain}%
+\end{figure}

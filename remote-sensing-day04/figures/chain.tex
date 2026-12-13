@@ -1,0 +1,25 @@
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+\put(3,60){\framebox(25,12){\shortstack{太阳}}}%
+\put(114,60){\framebox(32,12){\shortstack{卫星传感器}}}%
+{\color{black}\linethickness{1pt}\qbezier(5.000,21.000)(75.000,21.000)(145.000,21.000)}%
+\put(77.000,12.000){\makebox(0,0)[c]{\scriptsize 地表：BRDF反射；热红外另有自身发射}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(15.000,60.000)(31.000,41.000)(47.000,22.000)}%
+{\color{CourseOrange}\put(33,39){\vector(1,-1){13}}}%
+\put(27.000,48.000){\makebox(0,0)[l]{\scriptsize 直射衰减}}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(71.000,22.000)(99.000,41.000)(127.000,60.000)}%
+{\color{CourseBlue}\put(96,40){\vector(3,2){15}}}%
+\put(112.000,36.000){\makebox(0,0)[c]{\scriptsize 上行透过}}%
+\put(78,49){\circle{5}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(25.000,64.000)(50.500,56.500)(76.000,49.000)}%
+{\color{CourseGreen}\put(80,50){\vector(3,1){29}}}%
+\put(88.000,59.000){\makebox(0,0)[c]{\scriptsize 路径辐射}}%
+{\color{CourseGreen}\put(58,55){\vector(0,-1){30}}}%
+\put(50.000,46.000){\makebox(0,0)[r]{\scriptsize 天空漫射}}%
+\put(89.000,25.000){\makebox(0,0)[r]{\scriptsize 目标出射}}%
+\put(78.000,4.000){\makebox(0,0)[c]{\scriptsize 非按比例；多次散射、邻近效应与环境反射可形成更多路径}}%
+\end{picture}\endgroup%
+\caption{太阳--大气--地表--卫星的入门观测链。直射光受吸收与出散射，天空漫射参与地表照明；大气也可将非目标路径辐射加入传感器。上行目标项不是传感器全部信号。热红外需用自身发射与环境长波项替代相应太阳反射链，不能把两种模型重复相加。}%
+\label{fig:chain}%
+\end{figure}

@@ -1,0 +1,685 @@
+\subsection{反射与折射：界面为什么改变传播？}
+
+光从空气进入水，传播方向可能改变；光照到玻璃上，一部分进入玻璃，一部分返回空气。
+
+介质中的电子和原子会响应入射电磁场。它们的响应形成新的电磁场，与入射场共同满足界面两侧的边界条件，最终表现为反射和透射。
+
+因此，反射并不是光碰到一堵“完全硬的墙”后机械反弹；折射也不是光子像小球一样在界面受到一次普通碰撞。
+
+在均匀、各向同性、透明介质中，定义\textbf{折射率（refractive index）}：
+\[
+n=\frac{c}{v_{\mathrm p}}.
+\]
+
+$n$ 无量纲，$v_{\mathrm p}$ 为该频率的相速度。
+
+对静止平面界面：
+\[
+\theta_{\mathrm r}=\theta_{\mathrm i},
+\]
+\[
+\boxed{n_1\sin\theta_{\mathrm i}=n_2\sin\theta_{\mathrm t}}
+\]
+
+分别为反射定律和 \textbf{Snell 定律（Snell's law）}。所有角度均从界面法线测量。
+
+其根本约束之一是：在界面上，各波的时间变化和沿界面的相位必须相互匹配。
+
+这也解释了为什么通过静止界面时通常：
+\[
+f_1=f_2,\qquad \lambda_2=\frac{v_{\mathrm p,2}}{f}.
+\]
+
+\textbf{变的是波速和波长，不是频率。}
+
+若 $n_2>n_1$，波在介质 2 中相速度较小、波长较短，折射方向更靠近法线。
+
+反射多少还取决于折射率、入射角和偏振，严格关系由 Fresnel 方程给出。对于粗糙地表，许多局部表面方向共同参与散射，简单镜面模型不再充分。
+
+遥感中的透镜成像、大气折射、水面耀斑和雷达镜面反射，都与这些规律相关。
+
+\subsection{衍射：为什么有限孔径不能形成无限清晰的像？}
+
+波通过狭缝后，会向几何直线传播区域之外扩展；绕过障碍物边缘时，也可能进入几何阴影区。这称为\textbf{衍射（diffraction）}。
+
+理解衍射可以从叠加出发：孔径不同位置的场传播到远处后具有不同路径长度，因此发生相长与相消，形成角度分布。
+
+不能把孔径中的每个数学“子波源”都当作独立的真实小灯泡；它们是求解波传播的有效表述。
+
+对于宽度为 $a$ 的均匀照明狭缝，在远场条件下，第一个暗纹满足：
+\[
+a\sin\theta=\lambda.
+\]
+
+当角度较小时：
+\[
+\theta\sim\frac{\lambda}{a}.
+\]
+
+对于理想、均匀照明的圆形孔径，衍射图样第一暗环的角半径约为：
+\[
+\boxed{\theta\approx1.22\frac{\lambda}{D}}
+\]
+
+其中：
+\begin{itemize}
+  \item $D$：孔径直径，单位 $\mathrm m$；
+  \item $\lambda$：波长，单位 $\mathrm m$；
+  \item $\theta$：小角度，单位 $\mathrm{rad}$。
+\end{itemize}
+
+因此：
+\begin{itemize}
+  \item 波长越长，同样孔径下衍射扩展越明显；
+  \item 孔径越大，同样波长下角分辨能力越好。
+\end{itemize}
+
+当障碍物或孔径尺寸远大于波长时，几何光学往往较好；尺寸与波长接近时，波动效应不可忽略。
+
+遥感系统的实际分辨率还受采样、运动、像差、大气和处理方法限制，不能只根据像元大小判断，也不能只根据衍射公式判断。
+
+微波波长比可见光长得多，因此雷达需要较大天线；合成孔径雷达进一步利用平台运动和相干处理形成有效的长孔径。
+
+\subsection{偏振：电场朝哪个方向振动？}
+
+对于沿 $+x$ 传播的横波，电场可以在垂直于 $x$ 的平面内有不同变化方式。
+
+\textbf{偏振（polarization）}描述固定位置处电场矢量随时间变化的方向和轨迹。
+
+\begin{itemize}
+  \item \textbf{线偏振（linear polarization）}：电场沿固定直线往复变化；
+  \item \textbf{圆偏振（circular polarization）}：电场矢量端点随时间描绘圆；
+  \item \textbf{椭圆偏振（elliptical polarization）}：一般情况下端点描绘椭圆。
+\end{itemize}
+
+圆偏振可以由两个相互垂直、等振幅、相位差为 $\pi/2$ 的线偏振分量叠加得到。
+
+\textbf{非偏振光（unpolarized light）}不是“没有电场方向”，而是电场方向的统计变化使其没有稳定的优选偏振方向。
+
+理想线偏振片透过入射电场沿透光轴的分量。若入射光为线偏振，夹角为 $\theta$：
+\[
+E_{\mathrm{out}}=E_{\mathrm{in}}\cos\theta.
+\]
+
+由于平均能量通量与振幅平方成正比：
+\[
+\boxed{\mathcal I_{\mathrm{out}}=\mathcal I_{\mathrm{in}}\cos^2\theta}
+\]
+
+这是 \textbf{Malus 定律（Malus's law）}。这里 $\mathcal I$ 表示平面波平均能量通量密度，单位为 $\mathrm{W\,m^{-2}}$。
+
+该式假设理想偏振片和完全线偏振入射波。非偏振光通过理想线偏振片，平均透过一半，而不能直接把某个固定夹角代入。
+
+在雷达中，常用 H、V 表示约定基底中的水平、垂直线偏振。按常用“先发射、后接收”的记法：
+\begin{itemize}
+  \item VV：垂直发射，垂直接收；
+  \item VH：垂直发射，水平接收；
+  \item HH、HV 同理。
+\end{itemize}
+
+不同结构会使返回信号的偏振分量发生不同变化，因此极化通道提供了单一亮度之外的信息。但“某种极化对应某一种地物”并不是普遍一一映射。
+
+\subsection{电磁波如何传递能量？}
+
+电磁场具有能量。在真空中，电磁能量密度为：
+\[
+u=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2.
+\]
+
+其中 $u$ 的单位为 $\mathrm{J\,m^{-3}}$，两项分别为电场和磁场的能量密度。
+
+对于真空平面行波，$B=E/c$，两项相等：
+\[
+u=\varepsilon_0E^2.
+\]
+
+电磁能流由 \textbf{Poynting 矢量（Poynting vector）}描述：
+\[
+\boxed{\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B}
+\]
+
+其方向表示瞬时能量流动方向，单位为：
+\[
+[\mathbf S]=\mathrm{W\,m^{-2}}.
+\]
+
+对于真空平面行波：
+\[
+S=\varepsilon_0cE^2=uc.
+\]
+
+若
+\[
+E=E_0\cos(kx-\omega t+\phi_0),
+\]
+
+则对一个或多个完整周期平均：
+\[
+\langle\cos^2\rangle=\frac12,
+\]
+
+因此：
+\[
+\boxed{\mathcal I=\langle S\rangle=\frac12\varepsilon_0cE_0^2}
+\]
+
+也可以用电场有效值 $E_{\mathrm{rms}}=E_0/\sqrt2$ 写成：
+\[
+\mathcal I=\varepsilon_0cE_{\mathrm{rms}}^2.
+\]
+
+所以振幅增加到两倍，平均能量通量增加到四倍。
+
+\textbf{适用条件必须记住：}这里讨论真空中的单向平面传播波，$E_0$ 是峰值振幅。对近场、驻波、多方向辐射或吸收介质，不能直接使用这个简单关系。
+
+例如两束相向传播的波可形成驻波，局部电场振幅很大，却没有相应的单向平均净能流。
+
+\subsubsection*{为什么相消干涉不违反能量守恒？}
+
+局部暗纹并不意味着能量凭空消失。完整干涉系统中，能量在空间重新分布，其他位置或输出方向会增强。必须把整个系统中的能量流一起计算。
+
+\subsection{振幅、频率与“能量”不是同一个概念}
+
+这里需要提前引入一个量子关系，以免以后把“高频”误解为“总辐射功率一定大”。
+
+单个\textbf{光子（photon）}的能量为：
+\[
+\boxed{E_\gamma=hf=\frac{hc}{\lambda_0}}
+\]
+
+其中：
+\begin{itemize}
+  \item $E_\gamma$：单个光子的能量，单位 $\mathrm J$；
+  \item $h=6.626\,070\,15\times10^{-34}\ \mathrm{J\,s}$：Planck 常数；
+  \item $f$：频率，单位 $\mathrm{Hz}$。
+\end{itemize}
+
+频率越高，单个光子的能量越大。
+
+但单位时间到达多少光子，是另一个问题。对单色辐射：
+\[
+P=\dot N\,hf,
+\]
+
+其中 $\dot N$ 为每秒到达的光子数，单位 $\mathrm{s^{-1}}$。
+
+因此：
+\begin{itemize}
+  \item 场振幅主要关联经典波的能量通量；
+  \item 频率关联时间振荡速度，也关联单个光子的能量；
+  \item 总功率还取决于光子到达速率。
+\end{itemize}
+
+一束很弱的紫外光，完全可能比一束很强的微波携带更少的总功率。
+
+本章以经典电磁波为主；光子的引入是为了区分概念，并不是用量子术语替代波动解释。
+
+\subsection{电磁波谱：连续变化的同一种物理现象}
+
+\textbf{电磁波谱（electromagnetic spectrum）}按频率或真空波长排列电磁辐射。
+
+可见光只是其中一小段。不同名称并不表示不同的基本传播定律，也没有天然的硬边界。
+
+下表给出入门学习用的近似范围；不同学科和仪器的划分可能不同。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}p{0.12\textwidth}p{0.18\textwidth}p{0.31\textwidth}p{0.31\textwidth}@{}}
+\toprule
+波段 & 英文 & 常见近似波长范围或代表区域 & 遥感中的初步联系 \\
+\midrule
+\endfirsthead
+\toprule
+波段 & 英文 & 常见近似波长范围或代表区域 & 遥感中的初步联系 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+伽马射线 & Gamma rays & 常小于约 $0.01\ \mathrm{nm}$，与 X 射线可重叠 & 核过程、空间高能观测；不是常规地表成像主力 \\
+X 射线 & X-rays & 约 $0.01$--$10\ \mathrm{nm}$ & 高能过程，常规大气下地表成像受限 \\
+紫外 & Ultraviolet, UV & 约 $10$--$400\ \mathrm{nm}$ & 臭氧及部分大气成分探测 \\
+可见光 & Visible light & 约 $400$--$700\ \mathrm{nm}$ & 地表颜色、植被色素、水色 \\
+近红外 & Near-infrared, NIR & 本章采用约 $0.7$--$1.3\ \mathrm{\mu m}$ & 植被结构、陆水差异 \\
+短波红外 & Shortwave infrared, SWIR & 地表遥感常关注约 $1.3$--$2.5\ \mathrm{\mu m}$ & 水分、矿物吸收特征 \\
+热红外 & Thermal infrared, TIR & 地球观测常用窗口约 $3$--$5$、$8$--$14\ \mathrm{\mu m}$ & 地表和大气热辐射 \\
+微波 & Microwave & 常约 $1\ \mathrm{mm}$--$1\ \mathrm m$ & 雷达、被动微波、降水与海洋观测 \\
+无线电波 & Radio waves & 广义范围包含微波，并延伸至更长波长 & 电离层、无线电探测与通信 \\
+\end{longtable}
+\endgroup
+
+几点需要特别说明：
+
+第一，伽马射线与 X 射线有时也按产生机制区分，因此不能仅靠一个波长边界严格分开。
+
+第二，“热红外”是与应用和辐射来源相关的术语，不意味着其他波长不可能由热过程产生。太阳也发出热辐射，其中有大量可见光和近红外。
+
+第三，上表列的是常用类别与窗口，没有列尽红外全部子区间。不存在因为表中没写而“缺失”的电磁波。
+
+第四，微波属于广义无线电波。把二者列在不同行只是为了突出遥感习惯。
+
+常用单位换算：
+\[
+1\ \mathrm{nm}=10^{-9}\ \mathrm m,
+\qquad
+1\ \mathrm{\mu m}=10^{-6}\ \mathrm m,
+\]
+\[
+1\ \mathrm{mm}=10^{-3}\ \mathrm m,
+\qquad
+1\ \mathrm{GHz}=10^9\ \mathrm{Hz},
+\]
+\[
+1\ \mathrm{THz}=10^{12}\ \mathrm{Hz}.
+\]
+
+在真空中：
+\[
+f=\frac c{\lambda_0}.
+\]
+
+波长越长，频率越低，但传播速度相同。
+
+\subsection{为什么电磁波能携带远处物体的信息？}
+
+物体中的电荷会响应入射电磁场。响应取决于材料组成、结构、温度、含水状况、几何形态和入射条件。
+
+这些响应改变离开物体的场：
+\begin{itemize}
+  \item \textbf{振幅}变化：能量被吸收、向其他方向散射，或增强到某个方向；
+  \item \textbf{相位}变化：路径长度与材料响应改变；
+  \item \textbf{频率或频谱}变化：不同频率受到不同吸收和散射；相对运动还可能产生 Doppler 频移；
+  \item \textbf{偏振}变化：不同方向的电场分量受到不同响应；
+  \item \textbf{传播方向}变化：反射、折射和散射重新分配能量方向。
+\end{itemize}
+
+辐射到达远处传感器时，仍保留其中一部分变化，因此可以作为物体性质的证据。
+
+但“携带信息”不等于“唯一指明原因”。同一个低亮度像元，可能对应吸收强的地物、阴影、弱照明、厚大气，或者不同的观测方向。遥感反演必须处理这种多解性。
+
+\section{Mathematical and Physical Reasoning｜数学与物理推理}
+
+\subsection*{例题 1：从 Sentinel-2 光学波长到 Sentinel-1 微波频率}
+
+\paragraph{问题}
+使用以下代表值：
+\begin{itemize}
+  \item Sentinel-2 MSI 蓝光波段 B2：标称中心波长 $490\ \mathrm{nm}$；
+  \item Sentinel-2 MSI 近红外波段 B8：标称中心波长 $842\ \mathrm{nm}$；
+  \item Sentinel-1 C-SAR：中心频率 $5.405\ \mathrm{GHz}$。
+\end{itemize}
+
+计算光学波段的代表频率及雷达波长，并比较传播速度。
+
+这些光学数值是标称值。真实波段有有限宽度，不同卫星仪器的实际光谱响应和中心值可能略有差异；科研计算应使用对应仪器的光谱响应函数。\href{https://l0.pages.eopf.copernicus.eu/l0/main/sum/notebooks/s2_l0_processor_tutorial.html}{Copernicus MSI 波段说明}、\href{https://sentiwiki.copernicus.eu/web/s1-mission}{Sentinel-1 仪器参数}。
+
+\paragraph{解}
+蓝光：
+\[
+\lambda_{\mathrm B2}=490\times10^{-9}\ \mathrm m.
+\]
+\[
+f_{\mathrm B2}
+=\frac{2.99792458\times10^8}{490\times10^{-9}}
+\approx6.12\times10^{14}\ \mathrm{Hz}
+=612\ \mathrm{THz}.
+\]
+
+近红外：
+\[
+f_{\mathrm B8}
+=\frac{2.99792458\times10^8}{842\times10^{-9}}
+\approx3.56\times10^{14}\ \mathrm{Hz}
+=356\ \mathrm{THz}.
+\]
+
+Sentinel-1：
+\[
+\lambda_{\mathrm{S1}}
+=\frac{2.99792458\times10^8}{5.405\times10^9}
+\approx0.05547\ \mathrm m
+=5.547\ \mathrm{cm}.
+\]
+
+蓝光频率与雷达频率之比约为：
+\[
+\frac{6.12\times10^{14}}{5.405\times10^9}
+\approx1.13\times10^5.
+\]
+
+蓝光每秒振荡次数约为该微波的 11 万倍，但它们在真空中的传播速度完全相同。
+
+\paragraph{物理解释}
+微波周期较长，每个周期内传播的距离也较长，因此波长更长。不能从“波峰间隔更远”推出“波峰跑得更快”。
+
+还应注意：B2 和 B8 并非单色激光。这里计算的是与代表波长对应的代表频率，实际探测器对一段频谱积分。
+
+\subsection*{例题 2：读懂一条正弦电磁波}
+
+\paragraph{问题}
+真空中的电场为：
+\[
+E_y(x,t)=
+6.0\cos\left[
+2\pi\left(
+\frac{x}{0.060\ \mathrm m}
+-\frac{t}{2.0\times10^{-10}\ \mathrm s}
+\right)
++\frac{\pi}{3}
+\right]\ \mathrm{V\,m^{-1}}.
+\]
+
+求：
+\begin{enumerate}
+  \item 振幅、波长、周期、频率和波速；
+  \item 传播方向；
+  \item 同时刻相隔 $1.5\ \mathrm{cm}$ 两点的相位差；
+  \item $x=0,t=0$ 处的电场；
+  \item 振幅加倍和频率加倍分别意味着什么。
+\end{enumerate}
+
+\paragraph{解}
+直接比较标准式：
+\[
+E_0=6.0\ \mathrm{V\,m^{-1}},\quad
+\lambda=0.060\ \mathrm m,\quad
+T=2.0\times10^{-10}\ \mathrm s.
+\]
+\[
+f=\frac1T=5.0\times10^9\ \mathrm{Hz}=5.0\ \mathrm{GHz}.
+\]
+\[
+v=f\lambda=(5.0\times10^9)(0.060)
+=3.0\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+空间项为正、时间项为负，因此沿 $+x$ 方向传播。
+
+相位差：
+\[
+\Delta\phi=\frac{2\pi}{0.060}(0.015)=\frac\pi2.
+\]
+
+这是四分之一周期的空间相位差。
+
+初始电场：
+\[
+E_y(0,0)=6.0\cos\frac\pi3=3.0\ \mathrm{V\,m^{-1}}.
+\]
+
+初始值不等于振幅，因为初相位不是零。
+
+若振幅变为 $12.0\ \mathrm{V\,m^{-1}}$，平均能量通量变为四倍，但频率、周期和波长不必改变。
+
+若频率加倍而仍在真空传播，则：
+\[
+\lambda'=\frac c{2f}=\frac\lambda2=0.030\ \mathrm m.
+\]
+
+不能在保持真空波速的同时，让频率加倍而波长不变。
+
+\paragraph{图像理解}
+在 $t=0$ 的空间快照中：
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{0.32\textwidth}p{0.20\textwidth}p{0.38\textwidth}@{}}
+\toprule
+位置 & 相位 & 电场 \\
+\midrule
+\endfirsthead
+\toprule
+位置 & 相位 & 电场 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$x=0$ & $\pi/3$ & $3.0\ \mathrm{V\,m^{-1}}$ \\
+$x=0.015\ \mathrm m$ & $5\pi/6$ & 约 $-5.20\ \mathrm{V\,m^{-1}}$ \\
+$x=0.030\ \mathrm m$ & $4\pi/3$ & $-3.0\ \mathrm{V\,m^{-1}}$ \\
+$x=0.060\ \mathrm m$ & $7\pi/3$ & $3.0\ \mathrm{V\,m^{-1}}$ \\
+\end{longtable}
+\endgroup
+
+经过一个周期，固定位置的电场重复；沿空间移动一个波长，同一时刻的电场也重复。这是同一个波的两种切片。
+
+\subsection*{例题 3：场强如何变成接收功率？}
+
+\paragraph{问题}
+一束近似真空平面波的峰值电场为：
+\[
+E_0=10.0\ \mathrm{V\,m^{-1}}.
+\]
+
+计算平均能量通量。若一个理想吸收面垂直于传播方向、面积为 $1.0\ \mathrm{cm^2}$，收到的平均功率是多少？
+
+\paragraph{解}
+\[
+\mathcal I=\frac12\varepsilon_0cE_0^2.
+\]
+
+代入：
+\[
+\mathcal I\approx
+\frac12(8.854\times10^{-12})
+(2.998\times10^8)(10.0)^2
+\approx0.133\ \mathrm{W\,m^{-2}}.
+\]
+
+面积为：
+\[
+A=1.0\times10^{-4}\ \mathrm{m^2}.
+\]
+
+所以：
+\[
+P=\mathcal IA=0.133\times10^{-4}
+=1.33\times10^{-5}\ \mathrm W
+=13.3\ \mathrm{\mu W}.
+\]
+
+\paragraph{条件与解释}
+这是假设波在该面积上均匀、垂直入射且完全吸收的结果。真实探测器还涉及光学透过率、量子效率、有效接收面积和电子增益等。
+
+若吸收平面倾斜，且其他条件不变，应使用投影面积 $A\cos\theta$。对于真实天线，还应使用与方向、频率和极化有关的有效面积，不能直接拿几何面积替代。
+
+\subsection*{例题 4：偏振怎样帮助区分散射机制？}
+
+\paragraph{场景}
+雷达以 V 偏振照射两片区域：
+\begin{itemize}
+  \item 区域 A：理想化的水平、光滑、各向同性表面；
+  \item 区域 B：具有不同朝向叶片和枝条的植被冠层。
+\end{itemize}
+
+为什么同时测量 VV 和 VH，比只测 VV 更有信息？
+
+\paragraph{推理}
+对区域 A，在理想平面界面和相应线偏振基底下，反射主要保留共极化分量，不产生明显交叉极化。不过在侧视雷达几何下，镜面反射可能指向远离雷达的方向，因此 VV 回波也可能很弱。
+
+区域 B 中，许多不同朝向的散射体及多次散射会混合偏振分量，因此可能出现明显的 VH 回波。
+
+由此可以提出一个可检验判断：\textbf{在其他条件可比时，交叉极化相对于共极化的变化，可以提供散射结构变化的证据。}
+
+但不能直接得出“VH 强就是森林”。粗糙地表、复杂建筑结构、入射角、仪器串扰及噪声也会影响结果。极化信息帮助约束机制，而不是自动生成唯一类别。
+
+\subsection*{例题 5：相位如何帮助测量地表位移？}
+
+\paragraph{问题}
+雷达发射信号到地面，再接收返回信号。若雷达到一个稳定散射点的单程距离改变 $\Delta R$，传播路径总共改变多少？对应的相位变化是多少？
+
+\paragraph{推导}
+单程距离为 $R$，往返路程为 $2R$。
+
+忽略介质延迟时，往返时间为：
+\[
+\tau=\frac{2R}{c}.
+\]
+
+于是：
+\[
+\boxed{R=\frac{c\tau}{2}}.
+\]
+
+接收波相对于发射参考的传播相位，按一种常用约定可写为：
+\[
+\phi=-2kR+\phi_{\mathrm{scatter}}.
+\]
+
+如果散射相位保持不变：
+\[
+\Delta\phi=-2k\Delta R=-\frac{4\pi}{\lambda}\Delta R.
+\]
+
+因此幅值关系为：
+\[
+\boxed{|\Delta\phi|=\frac{4\pi}{\lambda}|\Delta R|}.
+\]
+
+正负号取决于复信号和干涉图的定义；使用具体软件时必须核对。
+
+对 Sentinel-1 的 $\lambda\approx0.05547\ \mathrm m$，若距离变化 $1.0\ \mathrm{cm}$：
+\[
+|\Delta\phi|=\frac{4\pi}{0.05547}(0.010)
+\approx2.27\ \mathrm{rad}.
+\]
+
+一个完整 $2\pi$ 相位周期对应：
+\[
+|\Delta R|=\frac\lambda2\approx2.77\ \mathrm{cm}.
+\]
+
+\paragraph{物理意义}
+厘米级位移虽然远小于一个常见雷达图像像元，却能明显改变波的相位。空间分辨率与位移测量灵敏度不是同一个概念。
+
+\paragraph{限制}
+真实观测相位还包含地形、轨道、大气传播、散射变化和噪声。只有在相干性足够好，并且这些贡献被建模或控制后，才能把剩余相位解释为沿雷达视线方向的位移。
+
+\section{Connections to Remote Sensing｜与遥感的联系}
+
+\subsection{被动观测与主动观测}
+
+\textbf{被动遥感（passive remote sensing）}接收自然存在的辐射，例如：
+\begin{itemize}
+  \item 太阳光被地表反射后的辐射；
+  \item 地表和大气自身发出的热辐射。
+\end{itemize}
+
+\textbf{主动遥感（active remote sensing）}由仪器主动发射电磁信号，再接收回波，例如雷达和激光雷达。
+
+主动系统知道自己发射信号的时间、频率、波形和偏振，因此可以建立受控参考。被动系统则需要描述自然辐射源及其变化。
+
+“被动”不意味着不能测距；“主动”也不意味着结果不受环境影响。两者只是辐射源的区别。
+
+\subsection{光学影像为什么常侧重光谱辐射量？}
+
+可见光频率通常为 $10^{14}\ \mathrm{Hz}$ 量级。普通光学成像探测器不会逐次记录电场每一个正负振荡，而是把曝光时间内吸收的辐射转换为电子信号。
+
+滤光片和探测器响应把连续光谱分成有限波段。一个波段的测量一般是波段内辐射的加权积分。
+
+因此，普通多光谱影像主要保留：
+\begin{itemize}
+  \item 从哪个方向或地面区域接收；
+  \item 在哪个波段接收；
+  \item 接收了多少辐射。
+\end{itemize}
+
+这不意味着光学技术不能测相位或偏振。光学干涉仪、偏振成像仪和相干激光系统都可以保留更多信息，只是普通多光谱成像器并不以此为主要测量方式。
+
+\subsection{SAR 为什么需要相位？}
+
+\textbf{合成孔径雷达（Synthetic Aperture Radar, SAR）}利用平台运动，从多个位置观察同一目标。
+
+不同位置接收到的回波具有不同传播相位。处理器根据运动与几何模型对这些回波进行相干组合，使某个位置的目标得到聚焦。
+
+如果把相位全部丢弃，就无法执行同样的相干聚焦过程。相位不仅用于后来的形变测量，也是 SAR 成像本身的重要组成部分。
+
+聚焦后的\textbf{单视复数产品（Single Look Complex, SLC）}保留复信号，可表示为：
+\[
+z=a\,e^{i\phi}.
+\]
+
+其中 $a$ 表示与处理后回波幅度相关的量，$\phi$ 为相位；$z$ 的实际数值标度取决于产品与定标。
+
+\textbf{地距检测产品（Ground Range Detected, GRD）}已经经过检测等处理，不保留用于常规重复轨道干涉的复相位。因此不能把 GRD 当作 SLC 的等价替代品。\href{https://sentiwiki.copernicus.eu/web/s1-products}{Sentinel-1 产品说明}。
+
+\subsection{必须分清的辐射量}
+
+日常语言中的“光强”“亮度”非常含糊。科研时应使用明确定义。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{0.26\textwidth}p{0.43\textwidth}p{0.23\textwidth}@{}}
+\toprule
+物理量 & 定义或含义 & 单位 \\
+\midrule
+\endfirsthead
+\toprule
+物理量 & 定义或含义 & 单位 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+辐射能量 $U$ & 一段时间内的辐射能量 & $\mathrm J$ \\
+辐射通量／辐射功率 $\Phi_{\mathrm e}$ & $dU/dt$ & $\mathrm W$ \\
+辐照度 $E_{\mathrm e}$ & 单位接收面积上的入射辐射功率 & $\mathrm{W\,m^{-2}}$ \\
+辐亮度 $L$ & 单位投影面积、单位立体角中的辐射功率 & $\mathrm{W\,m^{-2}\,sr^{-1}}$ \\
+光谱辐亮度 $L_\lambda$ & 单位波长间隔的辐亮度 & $\mathrm{W\,m^{-2}\,sr^{-1}}$ $\mathrm{\mu m^{-1}}$ 等 \\
+反射率 $\rho$ & 指定光谱与几何条件下反射相对于入射的比例 & 无量纲 \\
+发射率 $\epsilon$ & 与同温黑体相比的热辐射发射能力 & 无量纲 \\
+亮温 $T_{\mathrm b}$ & 将观测辐亮度等效为黑体辐射时对应的温度 & $\mathrm K$ \\
+热力学温度 $T$ & 描述物体热状态的温度 & $\mathrm K$ \\
+\end{longtable}
+\endgroup
+
+辐亮度的数学定义为：
+\[
+L=\frac{d^2\Phi_{\mathrm e}}{dA\cos\theta\,d\Omega}.
+\]
+
+这里 $dA\cos\theta$ 是沿传播方向的投影面积，$d\Omega$ 是立体角，单位为球面度 $\mathrm{sr}$。立体角衡量一个方向范围的大小。
+
+辐照度可以看作来自各入射方向的辐亮度按投影因子积分：
+\[
+E_{\mathrm e}=\int_{\text{入射半球}}L_{\mathrm{in}}\cos\theta\,d\Omega.
+\]
+
+本章的平面波能量通量 $\mathcal I$，对垂直于波束的接收面，可以对应其辐照度。但一般场景中的辐亮度还保留方向信息，二者不能互换。
+
+反射率还需要区分方向性定义。严格的总反射功率与入射功率之比，对无额外能量源的表面不超过 1；遥感常用的某些方向反射因子并不是这个总功率比，可以大于 1，不能据此直接判为违反能量守恒。
+
+亮温和真实温度通常不相等，因为真实地物未必是黑体，还可能受到大气吸收、发射及环境反射影响。热辐射的详细定量理论将在后续学习中建立。
+
+\subsection{从探测器记录到科研结论，需要经过几层？}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}p{0.21\textwidth}p{0.34\textwidth}p{0.37\textwidth}@{}}
+\toprule
+层次 & 光学例子 & 雷达例子 \\
+\midrule
+\endfirsthead
+\toprule
+层次 & 光学例子 & 雷达例子 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+仪器直接记录 & 光电转换后的电荷、电压、数字计数 & 接收电信号及其数字化同相／正交分量 \\
+定标后的观测量 & 传感器处的波段辐亮度 & 定标回波强度、复信号 \\
+校正或标准化后的产品 & 地表反射率估计 & 后向散射系数、经校正的干涉量 \\
+模型反演变量 & 叶面积指数、叶绿素含量等 & 沿视线位移、土壤含水量等 \\
+代理指标与科研解释 & NDVI、“植被活力”等 & 散射变化指标、“洪水区”“受扰动区”等 \\
+\end{longtable}
+\endgroup
+
+这些层次之间并没有一道绝对不含模型的边界：定标和校正也依赖模型。区分它们的目的，是明确每一步额外引入了哪些假设。
+
+例如 Sentinel-2 L1C 提供大气顶反射率，L2A 提供经过大气校正的地表反射率；它们都不是未经处理的探测器原始计数。\href{https://sentiwiki.copernicus.eu/web/s2-products}{Sentinel-2 产品定义}。

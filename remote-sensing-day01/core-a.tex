@@ -1,0 +1,621 @@
+\section{Core Physical Principles｜核心物理原理}
+
+\subsection{电荷：电磁相互作用的起点}
+
+\subsubsection{什么是电荷？}
+
+摩擦后的塑料尺能够吸引细小纸屑；某些带电物体相互排斥，另一些相互吸引。这些现象说明，物质除了质量，还具有一种决定电磁相互作用的性质：\textbf{电荷（electric charge）}。
+
+电荷有正、负两种符号。电子带负电，质子带正电。普通原子整体上常呈电中性，因为正负电荷相互抵消。
+
+电中性不等于内部没有电荷。一个中性物体中的正、负电荷仍可能在外电场作用下发生微小的相对位移，这为后面理解光与物质的相互作用提供了基础。
+
+电荷量记为 \(q\)，SI 单位为库仑 \(\mathrm C\)。电子电荷为 \(-e\)，其中
+\[
+e=1.602\,176\,634\times10^{-19}\ \mathrm C.
+\]
+
+摩擦通常是在物体之间转移电子，并不是凭空创造净电荷。
+
+\subsubsection{电荷守恒}
+
+\textbf{电荷守恒（conservation of charge）}意味着：孤立系统的总电荷不变。
+
+如果某个区域的净电荷减少，那么一定有净电荷流出了该区域。电荷可以重新分布，正、负电荷也可以成对产生，但总净电荷仍必须守恒。
+
+\textbf{电流（electric current）}描述电荷通过某一截面的速率：
+\[
+I_{\mathrm{el}}=\frac{dQ}{dt}.
+\]
+
+这里 \(Q\) 是通过截面的电荷量，单位 \(\mathrm C\)；\(I_{\mathrm{el}}\) 的单位为安培：
+\[
+1\ \mathrm A=1\ \mathrm{C\,s^{-1}}.
+\]
+
+约定电流方向为正电荷运动方向。金属中电子的定向运动方向与约定电流方向相反。
+
+\subsubsection{Coulomb 定律}
+
+对于真空中两个静止点电荷：
+\[
+\mathbf F_{1\to2}
+=
+\frac{1}{4\pi\varepsilon_0}
+\frac{q_1q_2}{r^2}\hat{\mathbf r}_{12}.
+\]
+
+其中：
+\begin{itemize}
+\item \(\mathbf F_{1\to2}\)：电荷 1 对电荷 2 的力，单位 \(\mathrm N\)；
+\item \(q_1,q_2\)：两个电荷量，单位 \(\mathrm C\)；
+\item \(r\)：两电荷间距离，单位 \(\mathrm m\)；
+\item \(\hat{\mathbf r}_{12}\)：从电荷 1 指向电荷 2 的单位矢量，无量纲；
+\item \(\varepsilon_0\)：真空介电常数，
+\[
+\varepsilon_0\approx8.854\times10^{-12}\ \mathrm{F\,m^{-1}}.
+\]
+\end{itemize}
+
+单位中的 \(\mathrm F\) 表示法拉。对于本章，也可使用等价单位：
+\[
+[\varepsilon_0]=\mathrm{C^2\,N^{-1}\,m^{-2}}.
+\]
+
+因此公式右端的量纲确实是力：
+\[
+\frac{\mathrm{N\,m^2}}{\mathrm{C^2}}
+\frac{\mathrm{C^2}}{\mathrm{m^2}}
+=\mathrm N.
+\]
+
+同号电荷相斥，异号电荷相吸；距离增大到原来的两倍，力的大小变为四分之一。
+
+\textbf{适用条件：}该式直接适用于静止点电荷。物体尺寸远小于彼此间距时，可以近似视为点电荷。复杂介质、快速运动电荷或随时间剧烈变化的电荷分布，需要更完整的电磁描述。
+
+\subsection{电场：把“源”和“受到作用的物体”分开}
+
+\subsubsection{为什么需要电场概念？}
+
+只写两个电荷之间的力，可以计算一个静态问题，却不便描述空间中其他位置会发生什么，也不便解释电荷运动后的影响如何传播。
+
+电场概念把问题分成两步：
+\begin{enumerate}
+\item 电荷及其他电磁过程在空间中建立电场；
+\item 放在某处的电荷受到该处电场的作用。
+\end{enumerate}
+
+\textbf{电场强度（electric field）}定义为：
+\[
+\mathbf E=\lim_{q_{\mathrm{test}}\to0}
+\frac{\mathbf F_{\mathrm{electric}}}{q_{\mathrm{test}}}.
+\]
+
+这里使用足够小的正试探电荷，是为了避免它明显改变原有电荷分布。
+
+电场的单位是：
+\[
+[\mathbf E]=\mathrm{N\,C^{-1}}=\mathrm{V\,m^{-1}}.
+\]
+
+其中 \(\mathrm V\) 为伏特，\(1\ \mathrm V=1\ \mathrm{J\,C^{-1}}\)。
+
+一个电荷 \(q\) 在给定电场中受到的电力为：
+\[
+\mathbf F_{\mathrm{electric}}=q\mathbf E.
+\]
+
+正电荷受力与电场同向，负电荷受力与电场反向。\textbf{某处没有试探电荷，不等于该处没有电场。}
+
+\subsubsection{电场的空间分布}
+
+真空中静止点电荷的电场为：
+\[
+\mathbf E(\mathbf r)=
+\frac{q}{4\pi\varepsilon_0r^2}\hat{\mathbf r}.
+\]
+
+正电荷的场向外，负电荷的场向内。
+
+多个电荷产生的电场按矢量叠加：
+\[
+\mathbf E_{\mathrm{total}}=\sum_i\mathbf E_i.
+\]
+
+因此，两个很强的电场也可能在某处相互抵消。抵消的是该位置的矢量和，而不是源电荷消失了。
+
+\subsubsection{场线是什么，不是什么？}
+
+\textbf{电场线（electric field lines）}是一种绘图工具：
+\begin{itemize}
+\item 场线上每一点的切线方向表示电场方向；
+\item 在约定一致的图中，线越密通常表示场越强；
+\item 静电场线从正电荷出发，终止于负电荷，或者延伸至无穷远。
+\end{itemize}
+
+场线不是空间中的实体细线，也不一定是粒子的运动轨迹。粒子的轨迹还取决于初速度、惯性和其他力。
+
+更不能把“场线弯曲”直接理解为“光线弯曲”。场线描述某时刻场矢量的分布；光线描述一定近似下波的传播路径，两者不是同一种对象。
+
+\subsection{磁场：运动电荷及物质磁性的表现}
+
+把指南针放在通电导线旁，指针会偏转。这说明电荷的定向运动与另一种矢量场有关：\textbf{磁场（magnetic field）}。
+
+本章用 \(\mathbf B\) 表示磁感应强度，简称磁场，SI 单位为特斯拉：
+\[
+1\ \mathrm T=1\ \mathrm{N\,A^{-1}\,m^{-1}}.
+\]
+
+长直导线中的稳定电流，在导线外产生环绕导线的磁场。真空中理想无限长直导线的磁场大小为：
+\[
+B=\frac{\mu_0I_{\mathrm{el}}}{2\pi r}.
+\]
+
+其中 \(r\) 为到导线的垂直距离，单位 \(\mathrm m\)；\(\mu_0\) 为真空磁导率，近似为：
+\[
+\mu_0\approx1.257\times10^{-6}\ \mathrm{N\,A^{-2}}.
+\]
+
+该式适合导线足够长、远离端点且电流稳定的情况。真实短导线周围的分布会不同。
+
+永久磁铁的磁场来自物质内部的微观磁矩，包括电子的轨道运动与自旋相关贡献。电子自旋是量子性质，不能严格理解为小球绕自身轴机械旋转。
+
+\paragraph{磁场如何产生力？}
+
+电荷同时处于电场和磁场中时，受到\textbf{Lorentz 力（Lorentz force）}：
+\[
+\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B).
+\]
+
+其中 \(\mathbf v\) 是电荷相对于所选参考系的速度，单位 \(\mathrm{m\,s^{-1}}\)。
+
+磁力大小为：
+\[
+F_{\mathrm B}=|q|vB\sin\theta,
+\]
+\(\theta\) 为速度与磁场的夹角。
+
+静止电荷不受磁力；沿磁场方向运动的电荷也不受磁力。磁力垂直于速度，因此它本身不改变点电荷的动能，但能改变运动方向。电场则可以沿速度方向做功。
+
+\textbf{磁感线（magnetic field lines）}同样只是表征工具。在通常电磁理论中，没有孤立磁荷作为磁感线起点或终点。条形磁铁外部的磁感线从北极指向南极，内部继续连接，并不是在南极突然消失。
+
+电场与磁场也不是绝对独立的两类实体：观察者的运动状态改变时，电场和磁场的分解可能改变。它们是同一电磁场的两个相互联系的方面。
+
+\subsection{静态场与变化场：区别不只是“数值是否变化”}
+
+静止电荷可以建立不随时间变化的电场；稳定电流可以建立不随时间变化的磁场。
+
+但“存在场”不等于“存在向外传播的辐射”。一块静止磁铁周围有磁场，并不因此持续向外发射电磁波。
+
+当电荷分布或电流随时间变化时，场之间会出现新的联系：
+\begin{itemize}
+\item 变化的磁场与具有环流性质的电场相联系；
+\item 电流以及变化的电场与具有环流性质的磁场相联系。
+\end{itemize}
+
+理解这些联系，需要先区分两种积分。
+
+\paragraph{穿过一个面的“通量”}
+
+对有方向的表面元 \(d\mathbf A=\hat{\mathbf n}\,dA\)：
+\[
+\Phi_E=\int_S\mathbf E\cdot d\mathbf A,
+\qquad
+\Phi_B=\int_S\mathbf B\cdot d\mathbf A.
+\]
+
+点积只计入场沿表面法线的分量。
+\begin{itemize}
+\item 电通量 \(\Phi_E\) 的单位为 \(\mathrm{V\,m}\)；
+\item 磁通量 \(\Phi_B\) 的单位为 \(\mathrm{T\,m^2}\)，也叫韦伯 \(\mathrm{Wb}\)。
+\end{itemize}
+
+这里的“通量”是数学上的穿面积分。\textbf{电通量、磁通量不是辐射功率，也不是能量流。}
+
+\paragraph{沿一条闭合曲线的“环流”}
+
+\[
+\oint_C\mathbf E\cdot d\boldsymbol\ell
+\]
+表示沿闭合路径累加电场的切向分量。它的单位为伏特。
+
+静电场沿闭合路径的这个积分为零；感应电场则可以不为零。这是两者的实质区别之一。
+
+\subsection{Maxwell 方程组：四条方程，四项物理事实}
+
+以下写法采用 SI 单位，以总电荷和总电流作为源。讨论真空区域时最直接；处理物质内部时，还需描述物质的极化、磁化和导电响应。
+
+\paragraph{第一条：电荷是电场的源}
+
+\[
+\boxed{
+\oint_{\partial V}\mathbf E\cdot d\mathbf A
+=\frac{Q_{\mathrm{enc}}}{\varepsilon_0}
+}
+\]
+
+这是\textbf{电场 Gauss 定律（Gauss's law for electricity）}。
+
+闭合表面向外的净电通量，由包围的净电荷 \(Q_{\mathrm{enc}}\) 决定。
+
+如果包围的净电荷为零，净通量为零，但表面上的电场未必为零：进入的通量可以与离开的通量相互抵消。
+
+对于球对称点电荷，电场处处沿球面法线且大小相同：
+\[
+E(4\pi r^2)=\frac{q}{\varepsilon_0},
+\]
+于是得到点电荷的反平方电场。
+
+这也说明反平方关系与三维空间中球面面积随 \(r^2\) 增长有关。
+
+\paragraph{第二条：没有磁场的净源或净汇}
+
+\[
+\boxed{
+\oint_{\partial V}\mathbf B\cdot d\mathbf A=0
+}
+\]
+
+这是\textbf{磁场 Gauss 定律（Gauss's law for magnetism）}。
+
+穿入闭合表面的磁通量与穿出的磁通量相等。通常电磁理论不包含磁单极子；实验上也尚未确证孤立磁单极子。
+
+这并不意味着磁场为零，而是意味着它没有类似孤立电荷那样的净源或净汇。
+
+\paragraph{第三条：变化的磁通量对应感应电场}
+
+\[
+\boxed{
+\oint_C\mathbf E\cdot d\boldsymbol\ell
+=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf A
+}
+\]
+
+这是\textbf{Faraday 电磁感应定律（Faraday's law of induction）}，这里假设回路和积分面固定不动，\(C\) 是表面 \(S\) 的边界。
+
+把磁铁靠近线圈，线圈中可能出现电流。关键并不是磁铁“存在”，而是穿过线圈的磁通量随时间变化。
+
+更基本的结论是：即使移走导线，变化的磁场仍与空间中的感应电场相联系。导线只是让电场能够驱动可测的电流。
+
+负号体现 \textbf{Lenz 定律（Lenz's law）}：在普通被动导电回路中，感应电流产生的磁效应反抗原磁通量的变化。
+
+如果感应效应无限增强原变化而无需能量输入，就会违反能量守恒。实际发电机必须输入机械功。
+
+对于移动导线，还需要计入 \(\mathbf v\times\mathbf B\) 引起的作用，不能机械套用固定回路版本。
+
+\paragraph{第四条：电流与变化的电场都参与建立磁场}
+
+\[
+\boxed{
+\oint_C\mathbf B\cdot d\boldsymbol\ell
+=
+\mu_0I_{\mathrm{enc}}
++
+\mu_0\varepsilon_0
+\frac{d}{dt}\int_S\mathbf E\cdot d\mathbf A
+}
+\]
+
+这是 \textbf{Maxwell--Ampère 定律（Ampère--Maxwell law）}。
+
+第一项来自通过表面的电流，第二项来自电通量的时间变化。
+
+定义：
+\[
+I_{\mathrm d}
+=\varepsilon_0\frac{d\Phi_E}{dt},
+\]
+称为\textbf{位移电流（displacement current）}。它的单位也是安培，但不意味着真空中有电子像在导线里一样穿行。
+
+为什么必须有这一项？
+
+考虑正在充电的电容器：
+\begin{itemize}
+\item 导线里有电流；
+\item 两金属板之间的真空间隙没有传导电流；
+\item 但板间电场正在增强。
+\end{itemize}
+
+对于同一条闭合曲线，可以选择穿过导线的积分面，也可以选择绕开导线、穿过板间间隙的积分面。如果只计传导电流，同一条曲线会得出不同磁场环流，理论就自相矛盾。
+
+在忽略边缘效应的平行板电容器中：
+\[
+E=\frac{Q}{\varepsilon_0A},
+\qquad
+\Phi_E=EA=\frac Q{\varepsilon_0}.
+\]
+
+所以：
+\[
+I_{\mathrm d}
+=\varepsilon_0\frac{d}{dt}
+\left(\frac Q{\varepsilon_0}\right)
+=\frac{dQ}{dt}
+=I_{\mathrm{el}}.
+\]
+
+变化的电场补上了缺失的一项，使不同积分面的结果一致，并与电荷守恒协调。
+
+Maxwell 方程组的积分形式及电容器例子可对照 \href{https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves}{OpenStax：Maxwell's Equations and Electromagnetic Waves}。
+
+\subsection{为什么电磁扰动能传播？为什么不需要空气？}
+
+机械波依赖物质的某种集体运动，例如空气中的压力与密度变化。
+
+电磁波中发生变化的是电磁场本身。真空中虽然没有传导电流，Maxwell--Ampère 定律中的变化电场项仍然存在；Faraday 定律也仍成立。因此，真空并不阻止电磁场的动态传播。
+
+但“电场产生磁场、磁场再产生电场”只是简略说法，容易让人误以为两种场轮流出现。实际上，传播解中的电场和磁场同时存在，并共同满足一组耦合方程。
+
+下面用一个简化几何看出传播速度。
+
+假设：
+\begin{itemize}
+\item 空间中无电荷、无电流；
+\item 波沿 \(+x\) 方向传播；
+\item 电场只有 \(y\) 分量 \(E_y(x,t)\)；
+\item 磁场只有 \(z\) 分量 \(B_z(x,t)\)；
+\item 场在 \(y,z\) 方向上均匀。
+\end{itemize}
+
+对很小的矩形回路应用前两条动态定律，可以得到：
+\[
+\frac{\partial E_y}{\partial x}
+=-\frac{\partial B_z}{\partial t},
+\]
+\[
+\frac{\partial B_z}{\partial x}
+=-\mu_0\varepsilon_0
+\frac{\partial E_y}{\partial t}.
+\]
+
+对第一式再求一次空间导数，并代入第二式：
+\[
+\frac{\partial^2 E_y}{\partial x^2}
+=
+\mu_0\varepsilon_0
+\frac{\partial^2 E_y}{\partial t^2}.
+\]
+
+标准一维波动方程为：
+\[
+\frac{\partial^2\psi}{\partial x^2}
+=
+\frac1{v^2}\frac{\partial^2\psi}{\partial t^2}.
+\]
+
+比较系数：
+\[
+\boxed{
+c=\frac1{\sqrt{\mu_0\varepsilon_0}}
+}
+\]
+
+其中 \(c\) 为真空电磁波速度：
+\[
+c=299\,792\,458\ \mathrm{m\,s^{-1}}
+\approx3.00\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+由于
+\[
+[\mu_0\varepsilon_0]=\mathrm{s^2\,m^{-2}},
+\]
+其平方根的倒数确实具有速度单位。
+
+这组关系意味着：场的空间变化与时间变化受到局部方程约束，扰动不能任意瞬间传遍空间，而是以有限速度传播。
+
+源附近的加速电荷或时变电流可以激发向外传播的电磁辐射。例如天线中的高频交流电流产生微波。辐射携带的能量来自驱动天线的电源，不是电磁场“相互生成”出免费能量。
+
+\textbf{限定条件：}上述推理针对真空中的简单传播波。近场、驻波、波导和复杂介质中的场结构可能更复杂，不能一概套用“电场、磁场、传播方向两两垂直”的图像。
+
+\subsection{振动与波动：一个地点变化，不等于扰动传播}
+
+\textbf{振动（oscillation）}是某个物理量随时间往复变化。
+
+\textbf{周期运动（periodic motion）}是经过固定时间后状态重复的运动。振动可以是周期性的，也可能是不规则或衰减的。
+
+\textbf{波动（wave motion）}是扰动在空间中的传播。
+
+绳子上的标记点主要上下运动，波峰却沿绳子向前移动。这说明波的传播不要求介质整体随波峰移动。
+
+声波中空气微团主要在平衡位置附近往复运动；声音从扬声器传到远处，不等于原来靠近扬声器的同一团空气整体飞到听者耳边。
+
+现实波可以伴随平均流动或漂移，但这些效应不应与基本波动概念混为一谈。
+
+电磁波更直接：真空中没有需要整体输送的物质介质，传播的是场的变化、能量和动量。
+
+\paragraph{横波与纵波}
+
+\begin{itemize}
+\item \textbf{横波（transverse wave）}：振动方向垂直于传播方向；
+\item \textbf{纵波（longitudinal wave）}：振动方向平行于传播方向。
+\end{itemize}
+
+空气中的普通声波主要是纵波。真空中的平面电磁传播波是横波。
+
+横波、纵波描述的是扰动的方向关系，并不是“沿水平传播”或“沿竖直传播”。
+
+\subsection{波长、频率、周期、振幅和相位}
+
+沿 \(+x\) 方向传播的正弦电磁波可以写成：
+\[
+\boxed{
+E_y(x,t)=E_0\cos(kx-\omega t+\phi_0)
+}
+\]
+
+其中：
+\begin{longtable}{@{}p{0.16\textwidth}p{0.48\textwidth}p{0.27\textwidth}@{}}
+\toprule
+符号 & 意义 & SI 单位 \\
+\midrule
+\endfirsthead
+\toprule
+符号 & 意义 & SI 单位 \\
+\midrule
+\endhead
+\(E_y\) & 电场在 \(y\) 方向的瞬时分量 & \(\mathrm{V\,m^{-1}}\) \\
+\(E_0\) & 电场峰值振幅 & \(\mathrm{V\,m^{-1}}\) \\
+\(x\) & 空间位置 & \(\mathrm m\) \\
+\(t\) & 时间 & \(\mathrm s\) \\
+\(k\) & 角波数 & \(\mathrm{rad\,m^{-1}}\) \\
+\(\omega\) & 角频率 & \(\mathrm{rad\,s^{-1}}\) \\
+\(\phi_0\) & 初相位 & \(\mathrm{rad}\) \\
+\bottomrule
+\end{longtable}
+
+固定时刻看空间图像，相邻同相位位置的距离为\textbf{波长（wavelength）} \(\lambda\)：
+\[
+k\lambda=2\pi
+\quad\Rightarrow\quad
+k=\frac{2\pi}{\lambda}.
+\]
+
+固定位置看时间变化，状态重复一次所需时间为\textbf{周期（period）} \(T\)：
+\[
+\omega T=2\pi
+\quad\Rightarrow\quad
+\omega=\frac{2\pi}{T}.
+\]
+
+每秒重复的周期数为\textbf{频率（frequency）} \(f\)：
+\[
+\boxed{f=\frac1T},
+\qquad
+\omega=2\pi f.
+\]
+
+频率单位为赫兹：
+\[
+1\ \mathrm{Hz}=1\ \mathrm{s^{-1}}.
+\]
+
+\paragraph{从相位不变推导波速}
+
+跟随一个波峰，相位保持不变：
+\[
+kx-\omega t+\phi_0=\text{常数}.
+\]
+
+对时间求导：
+\[
+k\frac{dx}{dt}-\omega=0.
+\]
+
+于是相位传播速度为：
+\[
+v_{\mathrm p}=\frac{\omega}{k}
+=\frac{2\pi f}{2\pi/\lambda}.
+\]
+
+因此：
+\[
+\boxed{v_{\mathrm p}=f\lambda}.
+\]
+
+在真空中 \(v_{\mathrm p}=c\)，所以：
+\[
+\boxed{c=f\lambda_0}.
+\]
+
+这里 \(\lambda_0\) 专门表示真空波长。
+
+若表达式为 \(\cos(kx+\omega t+\phi_0)\)，固定相位的位置随时间向负 \(x\) 移动，因此波沿 \(-x\) 传播。
+
+\paragraph{相位差是什么？}
+
+对于同一时刻相距 \(\Delta x\) 的两点：
+\[
+\Delta\phi=k\Delta x
+=\frac{2\pi}{\lambda}\Delta x.
+\]
+
+对固定位置相隔 \(\Delta t\) 的两个时刻，按上述行波约定：
+\[
+\Delta\phi=-\omega\Delta t.
+\]
+
+相位差为 \(2\pi\) 表示相差一个完整周期；相位差为 \(\pi\) 表示一个处于正峰值时，另一个处于负峰值。
+
+相位不是物体的绝对距离。单频相位测量只能直接给出一个周期内的信息；相差整数个波长的路径可能具有相同相位。
+
+\subsection{电磁波中三个方向的关系}
+
+对于沿 \(+x\) 方向传播、在真空中的线偏振平面波：
+\[
+\mathbf E
+=\hat{\mathbf y}E_0\cos(kx-\omega t+\phi_0),
+\]
+\[
+\mathbf B
+=\hat{\mathbf z}B_0\cos(kx-\omega t+\phi_0),
+\]
+且
+\[
+\boxed{B_0=\frac{E_0}{c}}.
+\]
+
+因此：
+\begin{itemize}
+\item 电场垂直于传播方向；
+\item 磁场垂直于传播方向；
+\item 电场与磁场相互垂直；
+\item 电场与磁场同相；
+\item \(\mathbf E\times\mathbf B\) 指向传播方向。
+\end{itemize}
+
+当两个场同时反向时，叉积方向仍然不变，所以能量仍向同一方向传播。
+
+在这种波里，电场与磁场不是一个最大时另一个为零。那种四分之一周期的错位不适用于这里的真空行波。
+
+\subsection{叠加、相干与干涉}
+
+\subsubsection{为什么波可以叠加？}
+
+在真空和线性介质中，多个波同时存在时，总电场为各电场的矢量和：
+\[
+\mathbf E_{\mathrm{total}}
+=\mathbf E_1+\mathbf E_2+\cdots.
+\]
+
+这里的线性意味着介质响应与场强近似成正比。在强激光等非线性情形下，可能出现新的频率等现象，本章的简单叠加讨论不覆盖这些情况。
+
+\subsubsection{相位关系为何决定明暗？}
+
+考虑同频、同偏振、同振幅的两个场：
+\[
+E_1=E_0\cos\theta,
+\qquad
+E_2=E_0\cos(\theta+\Delta\phi).
+\]
+
+利用三角恒等式：
+\[
+E_1+E_2
+=
+2E_0\cos\left(\frac{\Delta\phi}{2}\right)
+\cos\left(\theta+\frac{\Delta\phi}{2}\right).
+\]
+
+合成振幅取决于相位差：
+\begin{itemize}
+\item \(\Delta\phi=0\)：振幅为 \(2E_0\)；
+\item \(\Delta\phi=\pi\)：局部电场可以完全抵消；
+\item 其他相位差：介于两者之间。
+\end{itemize}
+
+这种由叠加产生的稳定增强和减弱称为\textbf{干涉（interference）}。
+
+\subsubsection{相干不是“完全相同”}
+
+\textbf{相干性（coherence）}描述场之间相位关系的稳定性或相关程度。
+
+若相位差在测量平均时间内足够稳定，干涉项可以保留。若相位差快速随机变化，探测器积分后常看不到稳定条纹。
+\begin{itemize}
+\item 时间相干性与不同时间的场相关程度有关；
+\item 空间相干性与不同位置的场相关程度有关。
+\end{itemize}
+
+实际光源存在有限带宽。通常带宽越窄，能够维持相关的时间尺度越长。
+
+光学遥感中的太阳反射光并不是“不能干涉”；而是普通成像探测器通常不保留相对于一个稳定参考的光学载波相位。雷达则可以利用自身发射信号作为相位参考。

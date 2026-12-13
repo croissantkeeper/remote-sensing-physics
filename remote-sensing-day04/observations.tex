@@ -1,0 +1,121 @@
+\subsection{BRDF：地表怎样把下行辐射分配到方向？}
+在地表位置，来自方向$\Omega_i$的微小入射光谱辐照度$dE_{\mathrm e,\lambda}$，使方向$\Omega_v$出现反射光谱辐亮度$dL_{r,\lambda}$。\textbf{双向反射分布函数（bidirectional reflectance distribution function, BRDF）}定义为：
+\[
+\boxed{f_r(\lambda,\Omega_i,\Omega_v)=\frac{dL_{r,\lambda}(\Omega_v)}{dE_{\mathrm e,\lambda}(\Omega_i)}},
+\qquad [f_r]=\mathrm{sr^{-1}}.
+\]
+这是局部、指定入射与出射方向的反射性质。若实际天空照明来自许多方向，总反射为：
+\[
+\boxed{L_{r,\lambda}(\Omega_v)=
+\int_{2\pi}f_r(\lambda,\Omega_i,\Omega_v)
+L_{\downarrow,\lambda}(\Omega_i)\cos\theta_i\,d\Omega_i}.
+\]
+此处$\Omega_i$指从地表指向来光位置的方向，$L_\downarrow$表示沿反向传播到表面的入射场。积分单位为$\mathrm{sr^{-1}}\times L_\lambda\times\mathrm{sr}=L_\lambda$。直射太阳可作为非常窄方向分量处理，漫射天空需要更广角积分。
+
+图\ref{fig:brdf}用局部法线、太阳方向和观察方向表示BRDF所需几何。相同波长与材料，改变$\theta_s,\theta_v,\Delta\phi$就可能采样到不同$f_r$。
+
+% FIG_BRDF
+
+\subsection{Lambert反射与真实地物的差别}
+理想\textbf{Lambert表面（Lambertian surface）}在给定波长的BRDF为$f_r=\rho_\lambda/\pi$，不随入射与出射方向改变。于是：
+\[
+\boxed{L_{r,\lambda}=\frac{\rho_\lambda}{\pi}E_{\mathrm e,\lambda}},
+\qquad \rho_\lambda=\frac{\pi L_{r,\lambda}}{E_{\mathrm e,\lambda}}.
+\]
+在这个模型中$\rho_\lambda$既是相容条件下的反射功率比例，也等于相对理想完全漫反射参考的反射因子。真实表面这两种解释可能分开：\textbf{双向反射因子（BRF）}$\pi f_r$为无量纲方向归一化量，镜面附近可超过1；方向--半球反射率$\rho_{\rm dh}=\int f_r\cos\theta_vd\Omega_v$才对应总反射功率比例。
+
+植被冠层有叶片取向、层间散射与遮阴。观察者接近太阳来向时，阴影可能被投影物体遮住，形成\textbf{热点效应（hot-spot effect）}；其他方向看到不同阴影比例。粗糙土壤受颗粒坡向、沟垄和遮挡影响，太阳和观察方位相对沟垄改变时信号可不同。水面由Fresnel反射和波面坡向分布控制，可形成高度定向的太阳耀斑；离水辐射还含水体内部贡献。
+
+因而“地表反射率”不能脱离几何解释。把太阳余弦除掉，只校正部分照明投影，并没有自动消除地表方向性或太阳斜路径的大气影响。跨轨影像、宽幅影像不同位置、跨季节观测都可能有几何差异。
+
+\subsection{TOA光学观测：四个位置与来源不要混合}
+\textbf{大气顶（top of atmosphere, TOA）}是给辐射量指定的参考位置。实际卫星接收器在其轨道处，经过地理与辐射处理后常把对应信号称为TOA辐亮度。它并不意味着辐射全部产生于大气顶，也不意味着已去除大气。
+
+取太阳反射为主的波段、忽略表面和大气热发射，先用一个\textbf{只保留目标上行直达分量及另列路径项}的入门模型：
+\[
+\boxed{L_{\lambda,\rm TOA}\simeq
+L_{\lambda,\rm path}+\mathcal T_{v,\lambda}L_{r,\lambda}}.
+\]
+若进一步将地表视为Lambert，并写地表总下行辐照度：
+\[
+E_{\lambda,s}=E_{0,\lambda}\mu_s\mathcal T_{s,\lambda}+E_{\lambda,\rm diffuse},
+\]
+则有：
+\[
+\boxed{L_{\lambda,\rm TOA}\simeq L_{\lambda,\rm path}
++\mathcal T_{v,\lambda}\frac{\rho_\lambda}{\pi}
+\left[E_{0,\lambda}\mu_s\mathcal T_{s,\lambda}+E_{\lambda,\rm diffuse}\right]}.
+\]
+$E_{0,\lambda}$为当次日地距离处、大气外垂直太阳光束平面的光谱辐照度，常用$\mathrm{W\,m^{-2}\,\mu m^{-1}}$；$\mu_s=\cos\theta_s$；$\mathcal T_s,\mathcal T_v$为相应路径的直接透过率。$E_{\rm diffuse}$是地表水平面实际收到的漫射辐照度。$L_{\rm path}$与$L_{\rm TOA}$单位均为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。
+
+这些量分别位于大气外、地表入射侧、地表出射侧和传感器，不要把同一个$E$沿途不加区分地重复使用。若$E_0$已含日地距离修正，就不应再重复乘同一个距离因子。
+
+\textbf{模型限制：}它未显式计算地表--大气的反复反射、目标上行辐射散射后再入视线、邻近地表贡献和复杂方向照明。若将这些作用并入“有效透过率”或“路径项”，必须重新定义参数，不能仍声称它们都是直接Beer--Lambert量。真实大气校正通常以更完整耦合模型、查找表或相应近似计算。
+
+图\ref{fig:chain}把太阳至地表、地表至卫星及大气新增贡献画在一起。请逐条指出哪个项受入射几何控制，哪个项受观测几何控制。
+
+% FIG_CHAIN
+
+\subsection{TOA反射量与地表反射量：相同单位仍不相同}
+常用的\textbf{TOA反射量（TOA reflectance）}归一化形式为：
+\[
+\boxed{\rho_{\lambda,\rm TOA}=\frac{\pi L_{\lambda,\rm TOA}}{E_{0,\lambda}\mu_s}}.
+\]
+它无量纲，通常可看作将TOA辐亮度按太阳照明归一化的反射因子。真正产品按波段响应和约定计算，太阳光谱与距离归一化可藏在产品系数中。该式不证明整个地球--大气系统是Lambert，也不是向上半球功率比。
+
+\textbf{地表反射率／反射量（surface reflectance）}则是去除相应大气作用后，对地表反射性质的估计。其严格含义仍受BRDF、照明和算法定义影响。无量纲的TOA与地表产品不是因为单位相同就可以直接互换。将上面的观测式代入可见：
+\[
+\rho_{\rm TOA}\simeq\frac{\pi L_{\rm path}}{E_0\mu_s}
++\mathcal T_v\rho\left(\mathcal T_s+\frac{E_{\rm diffuse}}{E_0\mu_s}\right).
+\]
+即使地表$\rho$不变，大气路径项和照明项都能改变TOA反射量。太阳接近地平线时，分母$\mu_s$小，归一化与误差可能变得不稳定，更需注意适用范围。
+
+\subsection{为什么大气校正不是简单除以透过率？}
+在上述简化模型中，若所有参数已知且条件成立：
+\[
+\boxed{\rho\simeq\frac{\pi(L_{\rm TOA}-L_{\rm path})}
+{\mathcal T_v[E_0\mu_s\mathcal T_s+E_{\rm diffuse}]}}.
+\]
+必须先处理\textbf{加性的路径辐射}，再处理\textbf{乘性的上行传输}与\textbf{实际地表照明}。只将$L_{\rm TOA}$除以$\mathcal T_v$，会把路径辐射也错误放大，还没有恢复地表接收的能量。
+
+进一步，漫射照明可受地表反射反馈影响，路径项也可能受气溶胶类型与周边地物作用，不一定是独立常数。某些均匀Lambert大气校正近似使用$\rho/(1-s\rho)$一类耦合项，其中$s$代表相应大气反照或反馈量；这个分母体现反复地表--大气交换，不是另一个可任意命名的直接透过率。这里不要求记忆特定算法形式，而要理解额外耦合来自哪些路径。
+
+“大气校正”也不等于对厚云下地表进行可靠复原。若地表信号几乎未穿过云，单次光学观测缺少所需信息；算法不能凭除法创造被遮挡的地表证据。
+
+\subsection{热红外传输：吸收与大气发射共同决定观测}
+在地表不透明、近似Lambert、像元等温，热红外散射与反射太阳贡献可忽略时，第三章模型在本章可由RTE解释为：
+\[
+\boxed{L_{\lambda,\rm TOA}=\mathcal T_{v,\lambda}
+\left[\epsilon_\lambda B_\lambda(T_s)
++(1-\epsilon_\lambda)L_{\lambda,\downarrow}^{\rm eq}\right]
++L_{\lambda,\uparrow}}.
+\]
+$T_s$为表面物理温度（K），$\epsilon_\lambda$为无量纲光谱发射率，$L_{\downarrow}^{\rm eq}=E_{\downarrow}/\pi$是以地表下行半球辐照度定义的等效辐亮度，$L_\uparrow$为大气上行路径发射。所有谱辐亮度必须用相同波长单位。
+
+其三种传感器贡献为：经过大气的地表自身发射、经过大气的地表反射环境辐射，以及沿途直接加入的大气发射。LTE纯吸收大气中，$L_\uparrow$来自形式解中的$\int\beta_aB[T(s')]e^{-\mathcal D(s',\ell)}ds'$。它与透过率共享同一吸收物理，但还依赖整条路径的温度分布，\textbf{不能仅由透过率一个数唯一决定}。
+
+理想等温、无散射层有$L_{\rm out}=L_{\rm in}\mathcal T+B(T_a)(1-\mathcal T)$。这是恒定源函数解的直接应用：地表信号越被遮挡，传感器越趋向看到大气层本身的热状态。实际分层温度、云和湿度使这个简单“一个大气温度”近似有局限。
+
+\subsection{发射率校正、下行环境与LST}
+在所有参数已知的上述模型中：
+\[
+B_\lambda(T_s)=\frac{(L_{\rm TOA}-L_\uparrow)/\mathcal T_v
+-(1-\epsilon_\lambda)L_\downarrow^{\rm eq}}{\epsilon_\lambda}.
+\]
+再按Planck函数或波段响应求逆，才得到表面温度估计。亮温只是直接令$B(T_b)=L_{\rm TOA}$，并未完成这个恢复。
+
+低发射率不仅使自身热发射减少，也使对环境长波的反射比例增加。因此不同材料不能只用同一个“加几度”补偿。非Lambert低发射率材料可能映出局部暖物体或冷天空，其环境项应按方向积分，而不是套同一个半球平均数。
+
+LST仍是表面辐射皮肤温度估计，不是空气温度。多温度像元、材料发射率未知、大气廓线不准都会产生多解与误差；云下LST与晴空采样偏差也需在研究中单独处理。
+
+\subsection{模型边界：邻近效应与非均匀场景}
+\textbf{邻近效应（adjacency effect）}指其他地表区域的辐射经大气横向散射后进入目标像元方向，使测得信号受周边亮暗分布影响。例如暗水体邻近亮沙滩或亮云时，即使几何配准没有错，水像元也可能被额外辐射增亮。
+
+这与仪器点扩散、光学杂散光或重采样造成的混合不是同一个过程，虽然它们在影像中可能表现相似。只给每个像元一个独立透过率，无法完整表达来自周边的空间耦合。需要场景结构、大气散射和仪器响应的共同检查。
+
+\subsection{什么时候简化模型值得信任？}
+平行平面、一维模型适合水平结构相对均匀、天顶角不过大、边界明确的近似；复杂云边缘、山地阴影、城市峡谷与破碎冠层可能需要三维信息。清洁大气并不意味着零误差，高气溶胶也不意味着所有波段同样受影响。
+
+模型输入的不确定性包括气溶胶光学厚度与类型、垂直分布、吸湿状态、水汽、臭氧、温度廓线、地形及观测角度。暗目标的地表项本来就小，路径项误差可能相对占比很大。强吸收带$\mathcal T\to0$时，逆问题中的除法会放大噪声，不应把数值可计算等同于物理可可靠恢复。
+
+判断一项校正是否充分，应检查目标精度、质量标志、参数敏感性、模型适用条件和独立验证；不能仅以图像“颜色更自然”证明物理反演准确。

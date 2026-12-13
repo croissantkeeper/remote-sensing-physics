@@ -1,0 +1,138 @@
+\subsection{大气吸收与窗口：同一层空气不是所有波长都透明}
+大气以氮、氧等为主体，水蒸气、二氧化碳、臭氧等组分在特定谱区间具有重要吸收。吸收来自允许的电子、振动、转动等响应，上一章的能级图解释了它为什么具有波长选择性。含量很少不意味着辐射作用一定微小，关键还在吸收截面与路径。
+
+水蒸气在近红外、短波红外和热红外具有许多吸收带；二氧化碳在约4.3和15微米附近有重要红外带；臭氧影响紫外以及约9.6微米区域。氮、氧的通常电偶极红外作用较弱，并不意味着它们完全不参与相互作用，分子散射、氧气特定吸收及碰撞诱导过程仍然存在。
+
+\textbf{大气窗口（atmospheric window）}是给定大气条件和路径下相对较高透过率的谱区间。常见可见光、部分近红外与短波红外窗口和热红外窗口为传感器设计提供机会，但窗口并非绝对透明；水汽、气溶胶、云和角度可改变实际透过。地面光谱仪测到的特征如果位于星地路径几乎不透光的位置，卫星就难以获得同样的地表信息。
+
+\subsection{Beer--Lambert定律：逐段损失为何形成指数？}
+沿实际传播方向用$s$表示路程，单位m。考虑一束单色辐射，先只计从原光束移出的能量，没有入散射或发射。小段$ds$中损失的\textbf{比例}为$\beta_e(s)ds$，则：
+\[
+dL_\lambda=-\beta_e(s)L_\lambda\,ds,
+\qquad \frac{dL_\lambda}{ds}=-\beta_e(s)L_\lambda.
+\]
+$\beta_e$为消光系数，单位$\mathrm{m^{-1}}$；左端单位是光谱辐亮度每米，右端相同。对两端积分：
+\[
+\int_{L_\lambda(0)}^{L_\lambda(\ell)}\frac{dL_\lambda}{L_\lambda}
+=-\int_0^\ell\beta_e(s)\,ds.
+\]
+定义\textbf{路径光学厚度（path optical depth）}：
+\[
+\boxed{\mathcal D_\lambda=\int_0^\ell\beta_{e,\lambda}(s)\,ds},
+\qquad
+\boxed{L_{\lambda,\rm direct}(\ell)=L_\lambda(0)e^{-\mathcal D_\lambda}},
+\]
+所以\textbf{直接透过率（direct transmittance）}为：
+\[
+\boxed{\mathcal T_{\lambda,\rm direct}=e^{-\mathcal D_\lambda}}.
+\]
+光学厚度是无量纲积分，不是以米表示的几何厚度。均匀介质有$\mathcal D=\beta_e\ell$。每一小段损失当前剩余辐射的同一比例，连续相乘才形成指数，而不是沿路每米固定减去相同瓦数。
+
+若只有吸收，$\beta_e=\beta_a$，这就是纯吸收Beer--Lambert形式。存在散射时$\beta_e=\beta_a+\beta_s$，式子仍描述未发生相互作用的原\textbf{直接光束}，但不能据此说总辐射能量全部被吸收。被散射出去的能量可能改从其他方向到达地面或传感器。积分球收集的总透射与狭视场直接透射因而不同。
+
+同一系数随波长不同，$\mathcal D_\lambda$与$\mathcal T_\lambda$也有光谱结构。宽波段的平均透过率还取决于照明谱与仪器响应；一般$\langle e^{-\mathcal D}\rangle\ne e^{-\langle\mathcal D\rangle}$，不能任意用平均光学厚度替代逐波长计算。
+
+\subsection{垂直光学厚度与斜路径}
+在\textbf{平行平面大气（plane-parallel atmosphere）}近似中，大气性质只随高度变化，光路近似直线。若路径与垂直夹角为$\theta$，$ds=|dz|/|\cos\theta|$，于是跨同一高度范围：
+\[
+\mathcal D_{\rm slant}=\frac{\mathcal D_{\rm vertical}}{|\cos\theta|},
+\qquad
+\mathcal T_{\rm direct}=\exp\left(-\frac{\mathcal D_{\rm vertical}}{|\cos\theta|}\right).
+\]
+这意味着太阳接近地平线或卫星斜视时，直接透过通常下降。纯直射、无源的太阳--地表--卫星路径乘积为：
+\[
+\mathcal T_s\mathcal T_v=
+\exp\left[-\mathcal D_{\rm vertical}\left(\frac1{\mu_s}+\frac1{\mu_v}\right)\right],
+\]
+若两段跨越同一个完整大气柱且系数相容。它不包含漫射照明、路径辐射和多次散射。极大天顶角下，球面地球、折射与水平非均匀变得重要，$1/\cos\theta$趋于无穷并不代表真实大气光路真的无限长。
+
+图\ref{fig:transmission}比较不同垂直光学厚度与角度下的直接透过。请把它理解为理想路径模型，而非所有天气的经验曲线。
+
+% FIG_TRANSMISSION
+
+\subsection{大气散射：移出一个方向，也移入另一个方向}
+分子和密度涨落可产生\textbf{Rayleigh散射（Rayleigh scattering）}。在小尺寸且响应光谱变化相对缓慢的条件下，其强弱近似随$\lambda^{-4}$变化，因此蓝光比红光受分子散射影响更明显。
+
+\textbf{气溶胶（aerosol）}包含悬浮液滴或固体颗粒，粒径、形状、成分和湿度状态各不相同。尺寸参数$x=2\pi a/\lambda_m$比较半径$a$与背景介质波长$\lambda_m$。当Rayleigh小粒子近似不充分时，球形均匀粒子可用\textbf{Mie理论（Mie theory）}计算，常出现明显前向散射；实际非球形尘埃、粒径分布与吸湿增长会造成不同角分布。不能把所有气溶胶套成同一个$\lambda^{-4}$定律。
+
+对于到地表的太阳直射束，散射移出原方向会减弱直接辐照度；部分移出的能量却从天空其他方向到达地表，形成\textbf{漫射辐照度（diffuse irradiance）}。对于朝卫星传播的视线，原本来自太阳、其他天空方向或其他地物的辐射又可被散射进来，增加观测辐亮度。两个效应同时发生，没有矛盾。
+
+\textbf{路径辐射（path radiance）}指沿目标到传感器路径加入的辐射贡献。太阳反射波段中常主要由大气散射产生；热红外中常主要由大气热发射产生。单次散射示意并不保证只与太阳直射一次作用，真实路径辐射可包含多次散射及不同来源。研究中还需交代是否将地表--大气耦合项单独列出，避免与“纯大气路径项”重复计数。
+
+\subsection{从衰减到辐射传输：为什么需要源项？}
+无源指数式只追踪原光束存活。若一段大气自己发射，或其他方向的辐射散射进视线，即使边界没有原光束，末端也可收到信号。因此必须把\textbf{移出和加入}放进同一个微分方程。
+
+在稳态、非相干辐射、近似无折射、弹性散射的标量描述中，沿实际传播方向$\Omega$可写\textbf{辐射传输方程（radiative transfer equation, RTE）}：
+\[
+\boxed{\begin{aligned}
+\frac{dL_\lambda(s,\Omega)}{ds}={}&-\beta_{a,\lambda}L_\lambda(s,\Omega)
+-\beta_{s,\lambda}L_\lambda(s,\Omega)\\
+&+\beta_{a,\lambda}B_\lambda[T(s)]\\
+&+\beta_{s,\lambda}\int_{4\pi}p_\lambda(\Omega'\!\to\!\Omega)
+L_\lambda(s,\Omega')\,d\Omega'.
+\end{aligned}}
+\]
+所有系数与场可随位置变化，为清楚省略部分下标$s$。$B_\lambda$是第三章的Planck光谱辐亮度，单位与$L_\lambda$相同；热发射写为$\beta_aB_\lambda$使用了\textbf{局地热平衡（LTE）}与相应吸收--发射关系。无LTE时需使用正确的非平衡发射系数。
+
+这里的\textbf{散射相函数（scattering phase function）}$p(\Omega'\to\Omega)$为从入射传播方向$\Omega'$散射到出射传播方向$\Omega$的角概率密度，单位$\mathrm{sr^{-1}}$，对每个固定$\Omega'$有$\int_{4\pi}p(\Omega'\to\Omega)\,d\Omega=1$。积分包含所有可能向当前视线提供辐射的来向。其他文献若令相函数积分为$4\pi$，就需在散射积分前除以$4\pi$；不能混用归一化。
+
+逐项看物理意义：
+\begin{enumerate}
+\item $-\beta_aL$：吸收从当前传播方向取走辐射能量。
+\item $-\beta_sL$：散射把当前方向的辐射移走，其他方向可能得到它。
+\item $+\beta_aB(T)$：材料的热激发向当前方向发射辐射。
+\item $+\beta_s\int pL'\,d\Omega'$：其他方向的辐射经散射进入当前方向。
+\end{enumerate}
+左端单位为$L_\lambda$每米；前三个右端项都是$\mathrm{m^{-1}}$乘辐亮度。散射积分中$p\,d\Omega'$为无量纲角权重，因此最后一项也同单位。图\ref{fig:processes}把这四项画在同一条路径上。
+
+% FIG_PROCESSES
+
+\subsection{散射为何不创造能量？标量方程又省略了什么？}
+将散射出和散射入两项对全部出射方向积分，利用相函数对出射方向归一化，出散射总量与入散射总量相消。弹性散射只是重新分配方向；某一视线变亮并不表示整个大气凭空增加辐射能量。吸收、热发射则与材料的能量收支相联系。
+
+标量RTE平均掉了光学载波相位，适合处理许多不要求相干干涉的太阳与热红外观测。它也没有显式保留偏振；需要精确偏振信息时应使用Stokes向量和散射矩阵。光学相干干涉、雷达相干成像、非弹性频率转换或极小尺度近场问题，不能仅靠这个单波长标量方程完整描述。
+
+\subsection{源函数与光学厚度形式}
+令$\beta_e=\beta_a+\beta_s$，并定义每单位路径长度增加的辐亮度$j_\lambda$为热发射与入散射之和。若$\beta_e>0$，\textbf{源函数（source function）}为：
+\[
+\boxed{S_\lambda=\frac{j_\lambda}{\beta_e}},\qquad
+\frac{dL_\lambda}{ds}=-\beta_eL_\lambda+\beta_eS_\lambda.
+\]
+$j_\lambda$单位为辐亮度每米，$S_\lambda$单位与辐亮度相同。它不是“每秒新发的总能量”，而是以消光归一化的局部方向源量。
+
+定义\textbf{单次散射反照率（single-scattering albedo）}$\omega_0=\beta_s/\beta_e$，则：
+\[
+S_\lambda=(1-\omega_0)B_\lambda(T)
++\omega_0\int_{4\pi}p_\lambda(\Omega'\to\Omega)L_\lambda(\Omega')\,d\Omega'.
+\]
+纯吸收LTE介质有$\omega_0=0$、$S=B(T)$；没有热发射的纯散射问题中源来自其他方向的辐射。$\omega_0$不是地表反射率，也不是整层大气反照率。
+
+沿传播方向取$d\mathcal D=\beta_e ds$，便有：
+\[
+\boxed{\frac{dL_\lambda}{d\mathcal D}=-L_\lambda+S_\lambda}.
+\]
+这里$\mathcal D$始终沿当前射线从起点增加。若文献把垂直光学厚度定义为从大气顶向下增加，而射线向上，方程的正负号及方向余弦会相应改变；不能忽略坐标约定只比较符号。若$\beta_e=0$而仍存在独立发射，应回到$dL/ds=j$，不能除以零定义源函数。
+
+\subsection{解析解：边界光与沿途源项各占多少？}
+把$L'+\beta_eL=\beta_eS$乘以积分因子$\exp[\int_0^s\beta_e(u)du]$，左侧变成一个乘积的导数。从0到$\ell$积分得：
+\[
+\boxed{\begin{aligned}
+L_\lambda(\ell)={}&L_\lambda(0)e^{-\mathcal D(0,\ell)}\\
+&+\int_0^\ell \beta_e(s')S_\lambda(s')
+\,e^{-\mathcal D(s',\ell)}\,ds'.
+\end{aligned}}
+\]
+第一项是起点边界辐射经过整条路径后的存活贡献；第二项是每个位置提供的源，乘以从该位置到传感器的剩余透过率，再全部相加。单位为“每米辐亮度$\times$米”。光学厚度大的前方介质会遮住较深来源，因此不同波长可能主要看到不同高度。
+
+若$S_\lambda$沿路径恒定，而总光学厚度为$\mathcal D$：
+\[
+\boxed{L_{\rm out}=L_{\rm in}e^{-\mathcal D}+S(1-e^{-\mathcal D})}.
+\]
+当$\mathcal D\to0$，输出趋向边界输入；当$\mathcal D\gg1$，输入几乎被抹去，输出趋向$S$。若$L_{\rm in}=S$，输出不随厚度改变；若$S>L_{\rm in}$，传播后反而更亮。\textbf{恒定源函数}不意味着真实复杂散射场天然恒定，它是可解析的特定假设。
+
+\subsection{边界条件与数值解：为什么不能只给一个气体浓度？}
+大气顶需要给定进入大气的太阳直射束、其他外来辐射及相应方向；底边界需要地表如何反射下行辐射、怎样热发射。沿向下和向上射线的入口不同。若没有这些条件，仅给微分方程不能确定唯一观测辐亮度。
+
+散射源函数依赖其他所有方向的$L$，而那些方向又依赖散射回来的辐射；地面反射还把上行与下行联系起来。这使问题成为耦合系统。实际大气温度、气体、气溶胶随高度变化，云和非均匀地表又加入空间结构，因此需要离散路径、方向与光谱并求数值解，或使用预计算查找表与经过验证的近似。
+
+植被冠层同样需要传输框架，但介质元素变为叶片、枝干和孔隙，其散射、吸收与几何结构可能更强烈非均匀。冠层“消光”可包含遮挡及叶片作用，不应直接把大气分子参数照搬过去。\href{https://www.ecmwf.int/sites/default/files/elibrary/2015/12924-overview-status-radiative-transfer-models-satellite-data-assimilation.pdf}{ECMWF的辐射传输模型综述}可对照源函数与数值模型的关系。

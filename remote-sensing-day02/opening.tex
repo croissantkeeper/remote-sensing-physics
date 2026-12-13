@@ -1,0 +1,61 @@
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}
+\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont DAY 2\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{27}{35}\selectfont Interaction of\par Electromagnetic Radiation\par with Matter\par}
+\vspace{12mm}{\heiti\fontsize{24}{33}\selectfont 电磁辐射与物质的相互作用\par}
+\vspace{22mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 不同材料为什么会以不同方式响应电磁辐射？\par 这些相互作用如何形成可观测的光谱特征？\par}
+\vfill
+\end{titlepage}
+\frontmatter\tableofcontents\mainmatter\setcounter{chapter}{1}
+\chapter[电磁辐射与物质的相互作用]{电磁辐射与物质的相互作用}
+\begin{center}\large\sffamily\color{CourseBlue}Interaction of Electromagnetic Radiation with Matter\end{center}
+\noindent\textbf{核心问题：Why do materials interact differently with electromagnetic radiation, and how do these interactions produce observable spectral signatures?}
+
+把一束白光依次照向玻璃、水、植物叶片和粗糙土壤。玻璃后面的物体仍可见，表面却也映出灯的影像；水可能清澈，也可能浑浊；叶片看起来偏绿；土壤把光散布到许多方向，湿润后往往变暗。这些差异不是材料被赋予了四种互不相干的“颜色属性”，而是入射电磁场驱动物质中的电荷，物质的响应又改变了离开它的场。
+
+第一章建立了电磁波的振幅、频率、相位、偏振和能量通量。本章进一步问：\textbf{哪些微观响应改变这些量？为什么这种改变依赖波长、结构、厚度和观察方向？}沿着这条主线，我们将从玻璃界面走向真实地表光谱，再讨论传感器保留或丢失了哪些信息。
+
+建议用约45分钟完成前置回顾，100分钟学习材料响应、界面与能量守恒，70分钟学习吸收、散射与地物光谱，60分钟完成例题和案例，55分钟自测与订正。较长的推导可分两轮阅读：先讲清物理过程，再检查每个变量和单位。
+
+本章图示由明确的理想模型或教学设定生成，图注逐一说明；不把示意曲线冒充现场实测。真实材料光谱与仪器案例均给出可追溯的研究或技术资料。由图提出的材料判断应当视为待检验假说，而不是唯一鉴定。
+
+\section{Learning Objectives｜学习目标}
+完成本章后，你应当能够：
+\begin{enumerate}
+\item 从物质中的束缚电荷、自由载流子及能量耗散出发，解释极化、折射率和吸收之间的联系。
+\item 计算折射角、正常入射反射比例及临界角，并说明Fresnel关系、全反射和粗糙度判断的适用条件。
+\item 根据明确的控制体和测量几何，使用反射率、吸收率、透射率守恒关系，区分能量比例与方向反射因子。
+\item 推导并应用Beer--Lambert定律，区分吸收导致的能量转化和散射导致的定向光束衰减。
+\item 根据波长、粒径和材料性质，比较Rayleigh散射、Mie散射与多次散射，并推断观测方向变化的影响。
+\item 用物理机制解释植被、土壤、水、雪冰、城市材料和矿物的主要光谱特征，同时提出合理的替代解释。
+\item 计算波段平均反射率、NDVI及不同定义的NDWI，评价混合像元、带宽、噪声和观测几何对科研结论的限制。
+\end{enumerate}
+
+\section{Prerequisite Review｜前置知识回顾}
+\subsection{回顾电磁波：场、频率与能量}
+电场$\mathbf E$通过$\mathbf F=q\mathbf E$对电荷施力，其中$q$的单位为库仑，$\mathbf E$的单位为$\mathrm{V\,m^{-1}}$，力的单位为牛顿。光到达材料时，首先作用于材料中的电荷，而不是直接作用于“颜色”或“健康”这样的概念。
+
+真空中$c=f\lambda_0$；$c$为光速，单位$\mathrm{m\,s^{-1}}$，$f$为频率，单位$\mathrm{Hz}$，$\lambda_0$为真空波长，单位$\mathrm m$。本章光谱横坐标默认是真空波长，常写成$\mathrm{nm}$或$\mathrm{\mu m}$；$1\ \mathrm{\mu m}=10^{-6}\ \mathrm m$。
+
+对真空中的正弦平面行波，平均能量通量为$\mathcal I=\tfrac12\varepsilon_0cE_0^2$，单位$\mathrm{W\,m^{-2}}$。因此电场振幅减为原来的$1/2$，对应能量通量减为$1/4$。在不同介质之间比较透射与入射功率时，还必须考虑介质的波阻抗，不能只比较场振幅平方。
+
+\subsection{频率、单个光子能量与材料能级}
+单个光子的能量为$E_\gamma=hf$，单位$\mathrm J$；$h=6.62607015\times10^{-34}\ \mathrm{J\,s}$。材料中的电子、分子振动等具有一定的允许能量状态。辐射能否有效耦合到这些状态，取决于频率以及相互作用的选择规则。因此“光子能量接近某能级差”是理解吸收的起点，但不是对所有物质都足够的唯一条件。
+
+不能把吸收简单描述成“高频一定更容易被吸收”。玻璃在可见光透明、在部分紫外和红外吸收较强，正说明吸收依赖具体的材料响应谱。
+
+\subsection{角度、方向与立体角}
+入射角和折射角均从界面法线测量，取值通常在$0^\circ$至$90^\circ$之间。\textbf{正常入射}意味着入射角为$0^\circ$，不是$90^\circ$。由入射方向与法线张成的平面称为入射面。
+
+传感器不是收集向上半球的全部光，而是从一个有限方向范围接收辐射。方向范围用立体角$\Omega$表示，单位为球面度$\mathrm{sr}$。这个区别决定了后面为什么“总反射较多”与“这个传感器看到较亮”不能画等号。
+
+\subsection{指数衰减与量纲检查}
+若某量$P$在小段距离$ds$内损失的比例恒为$\alpha\,ds$，则$dP/P=-\alpha\,ds$。积分时使用自然对数$\ln$，最终得到指数函数。指数必须无量纲，因此$\alpha$的单位为$\mathrm{m^{-1}}$、$s$的单位为$\mathrm m$时，$\alpha s$可以进入指数。
+
+\subsection{本章符号约定}
+\textbf{电场}$\mathbf E$与\textbf{辐照度}$E_{\mathrm e}$不是同一个量；前者单位为$\mathrm{V\,m^{-1}}$，后者为$\mathrm{W\,m^{-2}}$。辐亮度$L_\lambda$的常用单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。
+
+用$R,A,T$表示指定控制体和波长下的反射、吸收、透射\textbf{功率比例}；用$\rho$表示已明确几何定义的反射率或反射因子。用$\varepsilon$表示介电函数，而不用它表示发射率。用$\alpha_a$表示吸收系数，用$\beta_s$表示散射系数；二者单位均为$\mathrm{m^{-1}}$。同一个字母在不同文献中可能另有含义，阅读论文时应首先核对定义。
