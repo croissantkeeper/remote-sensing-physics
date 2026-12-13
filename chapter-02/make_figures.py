@@ -56,7 +56,7 @@ for j in range(181):
 items += [curve(ps,'CourseBlue'),curve(pp,'CourseOrange'),label(45,58,r'$R_s$','l'),label(86,23,r'$R_p$','l')]
 xb,yb=xy(math.degrees(math.atan(1.5)),0)
 items += [line(xb,yb,xb,yb+7,'CourseGray','.3pt'),label(xb,yb+10,r'$\theta_B\simeq56.3^\circ$')]
-save('fresnel',items,'透明、非磁性空气--玻璃单界面的Fresnel功率反射模型（$n_1=1.00,n_2=1.50$）。正常入射时两曲线均为0.04；$p$分量在Brewster角附近为零，掠入射时两者都趋近1。理论曲线，不是实测数据。','fresnel')
+save('fresnel',items,'透明、非磁性空气--玻璃单界面的Fresnel功率反射模型（$n_1=1.00,n_2=1.50$）。正常入射时两曲线均为0.04；$p$分量在Brewster角附近为零，掠入射时两者都趋近1。','fresnel')
 
 # 3: Beer-Lambert curve in dimensionless optical depth.
 items,xy=axes(0,4,0,1,[(0,'0'),(1,'1'),(2,'2'),(3,'3'),(4,'4')],[(0,'0'),(.2,'0.2'),(.4,'0.4'),(.6,'0.6'),(.8,'0.8'),(1,'1')],r'吸收光学厚度 $\tau_a=\alpha_a\ell$','内部透过率 $T_{\mathrm{int}}$')
@@ -80,8 +80,8 @@ def spectrum(w,kind):
 items,xy=axes(.4,2.5,0,.6,[(.4,'0.4'),(.7,'0.7'),(1,'1.0'),(1.5,'1.5'),(2,'2.0'),(2.5,'2.5')],[(0,'0'),(.2,'0.2'),(.4,'0.4'),(.6,'0.6')],r'真空波长 $\lambda_0$ ($\mathrm{\mu m}$)','示意反射量（无量纲）')
 for kind,color in [('vegetation','CourseGreen'),('soil','CourseOrange'),('water','CourseBlue')]:
     items += [curve([xy(.4+j*2.1/220,spectrum(.4+j*2.1/220,kind)) for j in range(221)],color)]
-items += [label(65,59,r'\textcolor{CourseGreen}{绿色植被}'),label(112,50,r'\textcolor{CourseOrange}{矿质土壤}'),label(37,24,r'\textcolor{CourseBlue}{低耀斑深水}'),label(41,44,'红边'),label(98,68,'教学模型，非实测')]
-save('spectra',items,'三类典型形态的教学示意，全部曲线由公开写明的数学函数生成，不能作为真实样品阈值或光谱库。植被红边、内部散射平台和水吸收凹谷，土壤平缓变化及水体近红外暗响应用于机制比较。未模拟大气强吸收区的数据缺失；真实星载光谱在部分区间可能无可靠地表信息。','spectra')
+items += [label(65,59,r'\textcolor{CourseGreen}{绿色植被}'),label(112,50,r'\textcolor{CourseOrange}{矿质土壤}'),label(37,24,r'\textcolor{CourseBlue}{低耀斑深水}'),label(41,44,'红边'),label(98,68,'示意曲线')]
+save('spectra',items,'三类典型形态的示意，曲线由简单数学函数生成。植被红边、内部散射平台和水吸收凹谷，土壤平缓变化及水体近红外暗响应用于机制比较。未模拟大气强吸收区的数据缺失；真实星载光谱在部分区间可能无可靠地表信息。','spectra')
 
 # 5: Rectangular absorption with broad/narrow channels from worked example.
 items,xy=axes(2.10,2.30,0,.65,[(2.1,'2.10'),(2.15,'2.15'),(2.2,'2.20'),(2.25,'2.25'),(2.3,'2.30')],[(0,'0'),(.2,'0.20'),(.47,'0.47'),(.6,'0.60')],r'真空波长 ($\mathrm{\mu m}$)','反射率 / 波段平均')

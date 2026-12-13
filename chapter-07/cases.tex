@@ -1,5 +1,5 @@
 \section{Real-World Remote Sensing Cases｜遥感应用案例}
-以下五个综合案例都从研究问题出发，按十一项要素展开。它们是基于真实传感器与产品的研究设计示范，不代表某一已发表研究的结果，也不给出未经核实的精度数字。传感器状态与产品信息核对日期为2026年12月13日。
+以下五个综合案例都从研究问题出发，按十一项要素展开。传感器状态与产品信息截至2026年12月。
 
 \subsection{案例1：农业监测——冬小麦冠层水分与农业干旱}
 \paragraph{研究问题。}在半湿润平原的冬小麦区，春季少雨时作物冠层水分与绿色叶面积下降的空间范围和程度如何？哪些地块受影响最早？
@@ -75,7 +75,7 @@
 
 \paragraph{主要不确定性。}SAR过境时刻不一定是洪峰；风浪使水面变亮被漏判；光滑沙地、道路与雷达阴影被误判为水；淹没植被和城市二面角使水体变亮；混合像元使窄河道和淹没边缘漏判（例题9）；DEM误差（尤其城市和植被下）直接传递到水深。
 
-\paragraph{替代设计。}使用L波段SAR（如ALOS-2、NISAR，具体数据可得性需核实）更好地探测林下淹没；多源SAR缩短重访；把遥感淹没范围作为水动力模型的约束或检验，从而得到连续时间的淹没过程。
+\paragraph{替代设计。}使用L波段SAR（如ALOS-2、NISAR）更好地探测林下淹没；多源SAR缩短重访；把遥感淹没范围作为水动力模型的约束或检验，从而得到连续时间的淹没过程。
 
 \subsection{案例4：森林结构与生物量}
 \paragraph{研究问题。}某热带—亚热带过渡区森林的地上生物量空间分布如何？过去十年的砍伐和退化造成了多少生物量损失？
@@ -98,7 +98,7 @@
 
 \paragraph{主要不确定性。}异速方程选择可使生物量相差数十个百分点；GEDI在陡坡和密林下地面识别误差；光学与SAR饱和导致高生物量区低估、低生物量区高估（向均值回归）；GEDI足迹与像元的空间错配；样地数量少、面积小，与30 m像元尺度不匹配；退化（部分采伐）比完全砍伐更难检测。
 
-\paragraph{替代设计。}在有条件的区域以机载LiDAR覆盖全区，生物量模型直接建立在CHM上；使用L或P波段SAR（如ESA BIOMASS任务的P波段数据，可得性需核实）减少饱和；若只关注变化而非绝对量，可直接使用LiDAR高度差或多时相光学扰动检测，减少异速方程带来的不确定性。
+\paragraph{替代设计。}在有条件的区域以机载LiDAR覆盖全区，生物量模型直接建立在CHM上；使用L或P波段SAR（如ESA BIOMASS任务的P波段数据）减少饱和；若只关注变化而非绝对量，可直接使用LiDAR高度差或多时相光学扰动检测，减少异速方程带来的不确定性。
 
 \subsection{案例5：高光谱矿物识别}
 \paragraph{研究问题。}在一处干旱裸露的蚀变区，能否区分高岭石、明矾石与方解石等矿物的空间分布，为地质找矿或沙尘源成分研究提供依据？
@@ -123,59 +123,46 @@
 
 \paragraph{替代设计。}以机载高光谱与野外调查为主，星载数据扩展区域；若目标为植被生化参数（如叶片氮含量），机制改为蛋白质与色素吸收，需更加关注冠层结构与叶片水的干扰，通常以辐射传输模型反演为主；多光谱可作为“是否值得申请高光谱观测”的初筛工具。
 
-\subsection{独立论文阅读训练}
-以下三篇论文均已核实存在，DOI与期刊信息可在出版社网站查到。阅读时请按第3.8节A--H框架记录。这里不概括其结论，留给阅读时自己判断；若链接无法访问，可在Google Scholar或学校图书馆按标题检索。
+\subsection{论文阅读示例}
+以下三篇论文分别对应光学多光谱、热红外和多源机器学习，可按第3.8节A--H框架阅读。
 
 \subsubsection{论文1：光学多光谱——全球地表水制图}
 \textbf{文献：}Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. \emph{Nature}, 540, 418--422. \href{https://doi.org/10.1038/nature20584}{DOI: 10.1038/nature20584}
 
-\textbf{阅读目标：}理解如何用长时间序列Landsat影像逐像元判断“水”，以及如何从观测频率构造水体持久性、季节性和变化类别。
-
-\textbf{重点章节：}正文前两段与主要图表；Methods中的影像选择、分类方法（专家系统）、验证部分；补充材料中的验证设计。
+\textbf{内容：}用长时间序列Landsat影像逐像元判断“水”，并从观测频率构造水体持久性、季节性和变化类别。
 
 \textbf{关键术语：}water occurrence, seasonality, recurrence, expert system, visual analytics, Landsat archive, omission/commission error。
 
-\textbf{需识别的物理机制：}水在NIR与SWIR的强吸收及其与植被、土壤、云、阴影、雪的光谱差异；为何阴影与暗屋顶可能被误判为水。
+\textbf{物理机制：}水在NIR与SWIR的强吸收及其与植被、土壤、云、阴影、雪的光谱差异；为何阴影与暗屋顶可能被误判为水。
 
-\textbf{数据与方法分析问题：}(1)用了哪些Landsat传感器与年代？观测数量在空间上是否均匀？(2)“水体出现频率”在云多地区意味着什么？分母是全部观测还是有效观测？(3)分类器使用TOA还是地表反射率，依据是什么？(4)验证样本如何选取，是否独立？
+\textbf{数据与方法问题：}(1)用了哪些Landsat传感器与年代？观测数量在空间上是否均匀？(2)“水体出现频率”在云多地区意味着什么？分母是全部观测还是有效观测？(3)分类器使用TOA还是地表反射率，依据是什么？(4)验证样本如何选取，是否独立？
 
-\textbf{批判性讨论问题：}早期年代观测稀少的地区，“变化”中有多少可能来自观测频次变化？30 m分辨率下窄河流和小池塘是否被系统漏判？淹没植被下的水能被光学识别吗？
+\textbf{讨论问题：}早期年代观测稀少的地区，“变化”中有多少可能来自观测频次变化？30 m分辨率下窄河流和小池塘是否被系统漏判？淹没植被下的水能被光学识别吗？
 
 \subsubsection{论文2：热红外——全球城市表面热岛}
 \textbf{文献：}Peng, S., Piao, S., Ciais, P., et al. (2012). Surface urban heat island across 419 global big cities. \emph{Environmental Science \& Technology}, 46(2), 696--703. \href{https://doi.org/10.1021/es2030438}{DOI: 10.1021/es2030438}
 
-\textbf{阅读目标：}理解如何用MODIS LST定义和计算表面城市热岛强度（SUHII），并分析其与植被、反照率等因素的关系。
+\textbf{内容：}用MODIS LST定义和计算表面城市热岛强度（SUHII），并分析其与植被、反照率等因素的关系。
 
-\textbf{重点章节：}Data and Methods（城市与郊区的划分、MODIS产品、昼夜与季节处理）；结果中的昼夜比较；讨论中对驱动因素的解释。另可阅读同刊随后发表的评论（DOI: 10.1021/es301245j）与作者回复（DOI: 10.1021/es301811b），观察科学讨论如何围绕方法展开。
+\textbf{相关讨论：}同刊随后发表的评论（DOI: 10.1021/es301245j）与作者回复（DOI: 10.1021/es301811b），围绕参考区选择等方法问题展开。
 
 \textbf{关键术语：}SUHII, MODIS LST, daytime/nighttime overpass, suburban reference, albedo, EVI, nighttime light。
 
-\textbf{需识别的物理机制：}昼夜地表能量平衡差异；植被蒸散降温；反照率与吸收的短波辐射；为什么夜间热岛与白天热岛驱动因素不同。
+\textbf{物理机制：}昼夜地表能量平衡差异；植被蒸散降温；反照率与吸收的短波辐射；为什么夜间热岛与白天热岛驱动因素不同。
 
-\textbf{数据与方法分析问题：}(1)Terra与Aqua的过境时刻是多少？它们代表日最高、最低温度吗？(2)城市与郊区如何界定？参考区的选择会如何改变SUHII？(3)1 km LST像元包含哪些地物？(4)相关分析能否说明因果？
+\textbf{数据与方法问题：}(1)Terra与Aqua的过境时刻是多少？它们代表日最高、最低温度吗？(2)城市与郊区如何界定？参考区的选择会如何改变SUHII？(3)1 km LST像元包含哪些地物？(4)相关分析能否说明因果？
 
-\textbf{批判性讨论问题：}SUHII能否代表居民热暴露？干旱区郊区为裸地时，白天“热岛”会怎样？结论推广到中小城市时需要哪些额外证据？
+\textbf{讨论问题：}SUHII能否代表居民热暴露？干旱区郊区为裸地时，白天“热岛”会怎样？结论推广到中小城市时需要哪些额外证据？
 
 \subsubsection{论文3：遥感与机器学习融合——全球森林冠层高度}
 \textbf{文献：}Potapov, P., Li, X., Hernandez-Serna, A., et al. (2021). Mapping global forest canopy height through integration of GEDI and Landsat data. \emph{Remote Sensing of Environment}, 253, 112165. \href{https://doi.org/10.1016/j.rse.2020.112165}{DOI: 10.1016/j.rse.2020.112165}
 
-\textbf{阅读目标：}理解如何以GEDI足迹高度为训练目标、以Landsat时间序列特征为预测变量，用机器学习（回归树集成）生成连续的30 m冠层高度图，并评价外推的可靠性。
-
-\textbf{重点章节：}GEDI数据筛选；Landsat特征构造；模型训练与验证（与GEDI独立样本和机载LiDAR比较）；讨论中关于饱和与偏差的部分。
+\textbf{内容：}以GEDI足迹高度为训练目标、以Landsat时间序列特征为预测变量，用机器学习（回归树集成）生成连续的30 m冠层高度图。
 
 \textbf{关键术语：}GEDI RH95, footprint, Landsat ARD, phenological metrics, regression tree / bagging, validation with airborne lidar, saturation。
 
-\textbf{需识别的物理机制：}GEDI波形如何给出相对高度；Landsat反射率为何只能间接反映高度（冠层覆盖、阴影、林龄与光谱的关联）；为何高大森林的光谱趋于饱和。
+\textbf{物理机制：}GEDI波形如何给出相对高度；Landsat反射率为何只能间接反映高度（冠层覆盖、阴影、林龄与光谱的关联）；为何高大森林的光谱趋于饱和。
 
-\textbf{数据与方法分析问题：}(1)GEDI数据按哪些质量标准筛选？(2)GEDI足迹（约25 m）与Landsat像元（30 m）如何匹配？定位误差如何处理？(3)训练与验证样本在空间上是否独立？(4)与机载LiDAR比较时，误差随高度如何变化？
+\textbf{数据与方法问题：}(1)GEDI数据按哪些质量标准筛选？(2)GEDI足迹（约25 m）与Landsat像元（30 m）如何匹配？定位误差如何处理？(3)训练与验证样本在空间上是否独立？(4)与机载LiDAR比较时，误差随高度如何变化？
 
-\textbf{批判性讨论问题：}在GEDI覆盖不到的高纬地区，模型如何外推，可信度如何？机器学习的高拟合度能否说明Landsat“测量”了高度？若用该高度图估算生物量，还需要哪些假设？
-
-\subsubsection{自行检索新论文的策略}
-若需要选择其他论文（例如综合练习Part C），可按以下方式检索：
-\begin{enumerate}
-\item 在Google Scholar、Web of Science或Scopus中组合“传感器＋变量＋方法”关键词，例如\texttt{"Sentinel-1" AND "flood mapping" AND "validation"}；\texttt{"ECOSTRESS" AND "evapotranspiration"}；\texttt{"EnMAP" OR "EMIT" AND "mineral"}。
-\item 优先选择\emph{Remote Sensing of Environment}、\emph{ISPRS Journal of Photogrammetry and Remote Sensing}、\emph{IEEE Transactions on Geoscience and Remote Sensing}、\emph{Remote Sensing}等期刊中方法部分清晰、数据公开的研究；环境科学期刊中的应用论文可检验方法如何被转化为结论。
-\item 通过DOI在出版社网站核实文献信息；查看是否有勘误、评论或后续研究。
-\item 初学者可优先选择：有明确Data和Methods章节、提供验证设计、使用公开数据的论文。
-\end{enumerate}
+\textbf{讨论问题：}在GEDI覆盖不到的高纬地区，模型如何外推，可信度如何？机器学习的高拟合度能否说明Landsat“测量”了高度？若用该高度图估算生物量，还需要哪些假设？

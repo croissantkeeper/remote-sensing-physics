@@ -91,8 +91,6 @@
 
 第一章建立了电磁波的振幅、频率、相位、偏振和能量通量。本章进一步问：\textbf{哪些微观响应改变这些量？为什么这种改变依赖波长、结构、厚度和观察方向？}沿着这条主线，我们将从玻璃界面走向真实地表光谱，再讨论传感器保留或丢失了哪些信息。
 
-本章图示由明确的理想模型或教学设定生成，图注逐一说明；不把示意曲线冒充现场实测。真实材料光谱与仪器案例均给出可追溯的研究或技术资料。由图提出的材料判断应当视为待检验假说，而不是唯一鉴定。
-
 \Needspace{8\baselineskip}
 \section[Key Points｜本章要点]{Key Points\\[1pt]\large 本章要点}
 本章要点：
@@ -662,7 +660,7 @@ $R_s,R_p$为无量纲功率比例，角度仍服从Snell定律。非偏振入射
 {\color{CourseGray}\linethickness{.3pt}\qbezier(91.952,16.000)(91.952,19.500)(91.952,23.000)}%
 \put(91.952,26.000){\makebox(0,0)[c]{\scriptsize $\theta_B\simeq56.3^\circ$}}%
 \end{picture}\endgroup%
-\caption{透明、非磁性空气--玻璃单界面的Fresnel功率反射模型（$n_1=1.00,n_2=1.50$）。正常入射时两曲线均为0.04；$p$分量在Brewster角附近为零，掠入射时两者都趋近1。理论曲线，不是实测数据。}%
+\caption{透明、非磁性空气--玻璃单界面的Fresnel功率反射模型（$n_1=1.00,n_2=1.50$）。正常入射时两曲线均为0.04；$p$分量在Brewster角附近为零，掠入射时两者都趋近1。}%
 \label{fig:fresnel}%
 \end{figure}
 
@@ -1797,9 +1795,9 @@ $D_b$无量纲，$\lambda_b$为吸收中心附近波长。连续统通常由带�
 \put(112.000,50.000){\makebox(0,0)[c]{\scriptsize \textcolor{CourseOrange}{矿质土壤}}}%
 \put(37.000,24.000){\makebox(0,0)[c]{\scriptsize \textcolor{CourseBlue}{低耀斑深水}}}%
 \put(41.000,44.000){\makebox(0,0)[c]{\scriptsize 红边}}%
-\put(98.000,68.000){\makebox(0,0)[c]{\scriptsize 教学模型，非实测}}%
+\put(98.000,68.000){\makebox(0,0)[c]{\scriptsize 示意曲线}}%
 \end{picture}\endgroup%
-\caption{三类典型形态的教学示意，全部曲线由公开写明的数学函数生成，不能作为真实样品阈值或光谱库。植被红边、内部散射平台和水吸收凹谷，土壤平缓变化及水体近红外暗响应用于机制比较。未模拟大气强吸收区的数据缺失；真实星载光谱在部分区间可能无可靠地表信息。}%
+\caption{三类典型形态的示意，曲线由简单数学函数生成。植被红边、内部散射平台和水吸收凹谷，土壤平缓变化及水体近红外暗响应用于机制比较。未模拟大气强吸收区的数据缺失；真实星载光谱在部分区间可能无可靠地表信息。}%
 \label{fig:spectra}%
 \end{figure}
 
@@ -1931,7 +1929,7 @@ T'_1=e^{-1.00}=0.3679=T_1^2,
 \Needspace{14\baselineskip}
 \subsection{例题4：根据三条光谱提出材料假说}
 \paragraph{问题}
-下表是配合图\ref{fig:spectra}使用的\textbf{独立教学设定值，不是图中模型的精确采样，也不是卫星实测}。假设已得到可比较几何下的表面反射因子，云和明显耀斑已排除。根据波段对比判断最可能的材料类型，并列出局限。
+下表是配合图\ref{fig:spectra}使用的示例数值。假设已得到可比较几何下的表面反射因子，云和明显耀斑已排除。根据波段对比判断最可能的材料类型，并列出局限。
 \begin{center}\small
 \begin{tabular}{@{}lrrrr@{}}\toprule
 样本 & 蓝光0.49 & 绿光0.56 & 红光0.665 & 近红外0.86\\
@@ -2342,12 +2340,12 @@ Clark, R. N.（1999），\textit{Spectroscopy of Rocks and Minerals, and Princip
 \subsection*{3. 核心参考：Gao（1996），植被液态水NDWI原始论文}
 Gao, B.-C.（1996）. NDWI---A normalized difference water index for remote sensing of vegetation liquid water from space. \textit{Remote Sensing of Environment}, 58(3), 257--266. \href{https://doi.org/10.1016/S0034-4257(96)00067-3}{DOI: 10.1016/S0034-4257(96)00067-3}。
 
-阅读重点是原始0.86与1.24微米定义、冠层水吸收的物理依据、与NDVI的互补性及土壤背景限制，不必复现全部实验。论文全文可能需通过图书馆获取；本章例题不依赖付费访问。
+阅读重点是原始0.86与1.24微米定义、冠层水吸收的物理依据、与NDVI的互补性及土壤背景限制。
 
 \subsection*{4. 核心参考：McFeeters（1996），开放水面NDWI原始论文}
 McFeeters, S. K.（1996）. The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features. \textit{International Journal of Remote Sensing}, 17(7), 1425--1432. \href{https://doi.org/10.1080/01431169608948714}{DOI: 10.1080/01431169608948714}。
 
-与上一项并列阅读，训练“先查公式再解释缩写”的习惯。重点比较研究对象、波段组合和假阳性来源；不能将其水面指标解释成冠层液态水含量。全文可通过图书馆查阅。
+与上一项对照，比较研究对象、波段组合和假阳性来源；其水面指标与冠层液态水含量是两回事。
 
 \subsection*{5. 补充参考：NASA/JPL EMIT L2B技术资料}
 对应从光谱辐亮度、地表反射光谱到矿物识别与不确定性的处理链。建议先看产品定义，再读算法文档中的光谱库和矿物检测部分。\href{https://doi.org/10.5067/EMIT/EMITL2BMIN.001}{L2B矿物产品}；\href{https://earth.jpl.nasa.gov/emit/internal_resources/282/}{算法理论基础文件}。

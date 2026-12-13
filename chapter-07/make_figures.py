@@ -95,7 +95,7 @@ a+=[label(X(0.55),68,'VIS'),label(X(1.0),68,'NIR'),label(X(2.3),68,'SWIR'),
     label(X(1.4),Y(0.48),r'水汽吸收','c'),label(X(1.88),Y(0.48),r'水汽吸收','c'),
     label(X(2.05),Y(0.19),r'叶片水吸收','l'),label(X(2.3),Y(0.335),r'土壤','c'),
     label(X(1.1),Y(0.035),r'水体','l'),label(X(1.05),Y(0.41),r'植被','c')]
-save('spectra',a,'绿色植被、干燥土壤与清水的反射率示意曲线。曲线由简单函数构造，只表现主要机制的位置与方向（红光吸收、红边、NIR多次散射、SWIR水吸收），不是实测光谱。灰色带为卫星难以利用的大气水汽强吸收区。',height=76)
+save('spectra',a,'绿色植被、干燥土壤与清水的反射率示意曲线。曲线由简单函数构造，只表现主要机制的位置与方向（红光吸收、红边、NIR多次散射、SWIR水吸收）。灰色带为卫星难以利用的大气水汽强吸收区。',height=76)
 
 # 4. Space-time scales (log-log)
 def SX(m): return 22+(math.log10(m)-0)/3.5*118
@@ -131,7 +131,7 @@ for i,t in enumerate(labs):
     a.append(box(x,y,32,15,t))
     if row==0 and col<3: a.append(arrow(x+32.5,y+7.5,1,0,4))
     if row==1 and col>0: a.append(arrow(x-0.5,y+7.5,-1,0,4))
-a+=[arrow(131,47,0,-1,15),label(75,6,r'第二遍精读Data与Methods时逐项填写；第三遍对照结果判断G与H'),
+a+=[arrow(131,47,0,-1,15),label(75,6,r'A--F对应Data与Methods；G与H对应结果与讨论'),
     label(75,70,r'从“作者主张”出发，沿方法链逆向追溯到物理信号')]
 save('reading',a,'阅读遥感应用论文的八环节框架。上行追踪数据从何而来、为何相关；下行追踪估计、验证与结论。G与H的判断依赖前六个环节的记录。',height=74)
 

@@ -52,7 +52,7 @@ a +=[line(*p,*q,'CourseOrange','1pt') for p,q in zip(points,points[1:])]
 for k,l in [(.5,2),(.25,4)]:
     x,y=xy(k,l);a +=[rf'\put({x},{y}){{\circle*{{1.5}}}}']
 a +=[label(76,57,r'曲线上各点：$k\ell=1$，$\mathcal T=e^{-1}$'),label(72,41,r'$(0.5,2)$'),label(63,63,r'$(0.25,4)$')]
-save('degeneracy',a,'教学直接透射模型中的等观测曲线。每个点都对应相同透过率0.368；观测只限制参数乘积，不能在没有其他信息时唯一确定LAI。曲线是数学模型，不是实测植被关系。')
+save('degeneracy',a,'教学直接透射模型中的等观测曲线。每个点都对应相同透过率0.368；观测只限制参数乘积，不能在没有其他信息时唯一确定LAI。')
 
 a=[label(39,70,'随机像元划分'),label(113,70,'留出区域并设置间隔')]
 for row in range(5):

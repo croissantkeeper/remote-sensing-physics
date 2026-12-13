@@ -108,40 +108,12 @@ LiDAR直接测量垂直结构，但空间覆盖稀疏或范围有限；光学和
 
 \paragraph{H. 局限（Limitations）。}作者承认了哪些限制？还有哪些未提及的物理模型、尺度、时间、样本或验证限制？这些限制会如何改变结论？
 
-\textbf{使用方法。}第一遍读摘要、图表和结论，写下作者的主张；第二遍精读Data与Methods，按A--H填表；第三遍对照结果与讨论，判断主张是否超出证据。一个好的阅读记录不是挑错清单，而是清楚说明“哪些结论有强证据、哪些依赖未检验的假设、哪些需要其他数据才能支持”。
-
-\subsection{科研讨论能力}
-\subsubsection{清楚解释传感器选择}
-解释选择时，按“目标变量→物理机制→尺度要求→候选比较→取舍”的顺序说明，而不是“因为大家都用”。例如：
-\begin{quote}\small\itshape
-We chose Sentinel-1 because the study period falls in the monsoon season, when optical observations are largely cloud-covered. C-band backscatter from open water is low because of specular reflection, which gives strong contrast with the surrounding fields. The trade-off is that flooded vegetation and urban areas may appear bright rather than dark, so we treat those areas separately.
-\end{quote}
-
-\subsubsection{区分物理观测与模型估计}
-在写作和讨论中，用动词区分层次：传感器\emph{measures}或\emph{records}辐亮度与后向散射；算法\emph{retrieves}或\emph{estimates} LST与土壤水；指标\emph{is used as a proxy for}某种生态概念。例如：
-\begin{quote}\small\itshape
-The map shows retrieved land surface temperature at the Landsat overpass time, not air temperature. We use it as one indicator of the thermal environment, and we do not interpret it directly as heat exposure.
-\end{quote}
-
-\subsubsection{提出物理与数据层面的问题}
-好的问题指向具体环节并可以回答。比较以下两种提问：泛泛的“你们的数据可靠吗？”与具体的
-\begin{quote}\small\itshape
-Your study area is dominated by row crops in July. How did you separate changes in soil moisture from changes in vegetation water content in the C-band signal? Did the validation probes measure the same depth that C-band is sensitive to?
-\end{quote}
-后者指出了物理机制（植被与土壤贡献混合）、尺度（感知深度与探头深度），作者可以给出明确回答。
-
-\subsubsection{评价研究假设}
-每个方法都有假设，关键在于假设是否在研究条件下合理、是否被检验、违反时结论会如何变化。例如“粗糙度在两次观测间不变”在雨后数天内可能成立，但若中间有翻耕就不成立。评价时说明\emph{在什么条件下}假设可能失效以及\emph{会导致什么方向的偏差}，比笼统地说“假设太强”更有价值。
-
-\subsubsection{提出替代传感器或多源融合建议}
-建议应针对具体的限制，并说明能解决什么、带来什么新问题。例如：
-\begin{quote}\small\itshape
-Since the thermal pixels are larger than most street canyons, one option would be to compare the Landsat results with ECOSTRESS acquisitions in the afternoon. That would not improve the spatial resolution much, but it would show whether the pattern you see at 10:30 holds closer to the daily maximum.
-\end{quote}
-
-\subsubsection{避免未经证据支持的批判}
-批评需要依据。不要因为方法“简单”就认为它不对，也不要因为使用了机器学习就认为它更好。若怀疑某个误差源，先估计其可能大小与方向：它足以改变结论吗？如果不能确定，可以把它表述为问题而非断言：
-\begin{quote}\small\itshape
-I may have missed this, but I could not find how cloud shadows were handled. Since shadows lower NIR reflectance, could they contribute to the apparent decline in NDVI along the forest edge?
-\end{quote}
-这种表达承认了自己可能遗漏，指出了具体机制和可能影响，给对方留下回答空间。同样重要的是承认研究的长处：若验证设计严谨，应当明确说出。
+\subsection{讨论与写作中的表述}
+\begin{itemize}
+\item \textbf{传感器选择}按“目标变量→物理机制→尺度要求→候选比较→取舍”的顺序说明。例如季风期洪水选Sentinel-1：光学观测多被云遮挡；开阔水面镜面反射使C波段后向散射很低，与周围农田对比强；代价是淹没植被和城市区可能变亮，需要单独处理。
+\item \textbf{观测层次}用动词区分：传感器\emph{measures/records}辐亮度与后向散射；算法\emph{retrieves/estimates} LST与土壤水；指标\emph{is used as a proxy for}某种生态概念。过境时刻的反演LST不等于气温，也不直接等于热暴露。
+\item \textbf{方法问题}指向具体环节才能回答。例如七月行播作物区的C波段信号中，土壤水分变化与植被含水量变化如何分离；验证探头深度与C波段感知深度是否一致。
+\item \textbf{假设评价}看三点：在研究条件下是否合理、是否被检验、违反时偏差朝哪个方向。“两次观测间粗糙度不变”在雨后数天内可能成立，中间有翻耕就不成立。
+\item \textbf{替代方案}针对具体限制，说明能解决什么、带来什么新问题。例如用ECOSTRESS的午后观测补充Landsat上午10:30的热红外数据，空间分辨率改善有限，但能检验格局在接近日最高温时是否仍然成立。
+\item \textbf{质疑的依据}来自误差源的大小和方向：它是否足以改变结论。例如林缘NDVI下降可能部分来自云影降低的NIR反射率。方法简单不等于错误，使用机器学习也不等于更好。
+\end{itemize}

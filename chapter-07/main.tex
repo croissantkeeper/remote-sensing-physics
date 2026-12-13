@@ -87,11 +87,11 @@
 \begin{center}\large\sffamily\color{CourseBlue}Remote Sensing in Scientific Research:\\ Sensor Selection, Interpretation and Critical Reading\end{center}
 \noindent\textbf{核心问题：How can physical principles guide sensor selection, research design and critical interpretation of studies using remote sensing data?}
 
-一位生态学家说：“我想知道这片草原是否正在退化。”一位城市规划研究者说：“哪些社区的居民暴露在更强的热风险下？”一位水文学者说：“昨晚的暴雨淹没了哪些农田？”这些都是有价值的科学问题，但没有一颗卫星能直接测量“退化”“热风险”或“农田受灾”。传感器测量的是到达仪器的电磁能量、回波的时间、振幅和相位。研究问题与传感器读数之间，隔着一整条由物理机制、数据处理、模型假设和验证证据组成的链条。
+“草原退化”“热风险”“农田受灾”这类研究变量都无法被卫星直接测量。传感器记录的是到达仪器的电磁能量，以及回波的时间、振幅和相位；研究问题与传感器读数之间隔着物理机制、数据处理、模型假设和验证证据组成的链条。
 
-前六章分别建立了这条链上的各个环节：第1章说明电磁辐射是什么、为什么能携带远处物体的信息；第2章解释材料如何吸收、反射、散射和透射辐射；第3章讨论热辐射与光谱特征；第4章建立辐射度学和辐射传输；第5章讲解传感器怎样采样信号；第6章讨论定标、产品和反演。本章不再引入大量新物理定律，而是把这些原理组织成一套\textbf{研究判断方法}：把研究问题翻译成可观测的物理变量，从物理机制出发选择传感器，读懂数据产品，追踪方法链，识别假设与不确定性，最后能够独立阅读和讨论使用遥感数据的论文。
+前六章分别建立了这条链上的各个环节：第1章说明电磁辐射是什么、为什么能携带远处物体的信息；第2章解释材料如何吸收、反射、散射和透射辐射；第3章讨论热辐射与光谱特征；第4章建立辐射度学和辐射传输；第5章讲解传感器怎样采样信号；第6章讨论定标、产品和反演。本章把这些原理组织成研究中的判断方法：把研究问题翻译成可观测的物理变量，从物理机制出发选择传感器，读懂数据产品，追踪方法链，识别假设与不确定性。
 
-贯穿本章的四个问题：\textbf{传感器实际测到了什么？这个信号为什么与研究变量有关？中间做了哪些假设？结论是否超出了证据？}这四个问题贯穿本章所有小节，也是阅读任何遥感论文时最有用的工具。
+贯穿本章的四个问题：\textbf{传感器实际测到了什么？这个信号为什么与研究变量有关？中间做了哪些假设？结论是否超出了证据？}
 
 \Needspace{8\baselineskip}
 \section[Key Points｜本章要点]{Key Points\\[1pt]\large 本章要点}
@@ -103,12 +103,12 @@
 \item 计算光谱指数及其不确定度、混合像元辐射温度、InSAR视线向形变、LiDAR冠层高度、晴空观测概率和吸收深度，并说明每个计算的适用条件。
 \item 比较Landsat、Sentinel-2、Sentinel-1、MODIS、VIIRS、AVIRIS、EMIT、EnMAP、ECOSTRESS、GEDI和ICESat-2的观测机制、尺度特征、典型应用、代表产品与主要限制。
 \item 按“问题—数据—可观测性—处理—估计—验证—解释—局限”八个环节，评价一篇遥感应用论文的方法链与结论边界。
-\item 用准确的英文术语解释传感器选择，区分物理观测与模型估计，并提出有依据、不过度的科学质疑和替代设计。
+\item 区分物理观测、模型估计与代理指标的表述，以及针对具体机制和尺度的方法质疑与替代设计。
 \end{enumerate}
 
 \Needspace{8\baselineskip}
 \section[Background｜背景知识]{Background\\[1pt]\large 背景知识}
-本章综合前六章内容。下面只回顾后文反复用到的概念；若某一条感到陌生，请回到对应章节复习。
+本章综合前六章内容。下面回顾后文反复用到的概念。
 
 \subsection{电磁波段与相互作用（第1--3章）}
 电磁波在真空中满足$c=\lambda\nu$，其中$c\approx2.998\times10^8\ \mathrm{m\,s^{-1}}$为光速，$\lambda$为波长（m），$\nu$为频率（Hz）。遥感常用的区间可粗分为：\textbf{可见光（visible, VIS）}约0.4--0.7 $\mu$m；\textbf{近红外（near infrared, NIR）}约0.7--1.3 $\mu$m；\textbf{短波红外（shortwave infrared, SWIR）}约1.3--2.5 $\mu$m；\textbf{热红外（thermal infrared, TIR）}在遥感中常指约8--14 $\mu$m的大气窗口；\textbf{微波（microwave）}约1 mm--1 m。边界是约定，不是物理突变。
@@ -941,7 +941,7 @@ u_y^2\simeq\sum_{j=1}^{k}\left(\frac{\partial f}{\partial x_j}\right)^2u_{x_j}^2
 \put(60.00,17.78){\makebox(0,0)[l]{\scriptsize 水体}}%
 \put(57.14,58.28){\makebox(0,0)[c]{\scriptsize 植被}}%
 \end{picture}\endgroup%
-\caption{绿色植被、干燥土壤与清水的反射率示意曲线。曲线由简单函数构造，只表现主要机制的位置与方向（红光吸收、红边、NIR多次散射、SWIR水吸收），不是实测光谱。灰色带为卫星难以利用的大气水汽强吸收区。}%
+\caption{绿色植被、干燥土壤与清水的反射率示意曲线。曲线由简单函数构造，只表现主要机制的位置与方向（红光吸收、红边、NIR多次散射、SWIR水吸收）。灰色带为卫星难以利用的大气水汽强吸收区。}%
 \label{fig:spectra}%
 \end{figure}
 
@@ -1122,7 +1122,7 @@ LiDAR直接测量垂直结构，但空间覆盖稀疏或范围有限；光学和
 {\color{CourseBlue}\put(40.5,23.5){\vector(-1,0){4}}}%
 \put(4,16){\framebox(32,15){\scriptsize\shortstack{H 局限\\尺度、样本、模型}}}%
 {\color{CourseBlue}\put(131,47){\vector(0,-1){15}}}%
-\put(75.00,6.00){\makebox(0,0)[c]{\scriptsize 第二遍精读Data与Methods时逐项填写；第三遍对照结果判断G与H}}%
+\put(75.00,6.00){\makebox(0,0)[c]{\scriptsize A--F对应Data与Methods；G与H对应结果与讨论}}%
 \put(75.00,70.00){\makebox(0,0)[c]{\scriptsize 从“作者主张”出发，沿方法链逆向追溯到物理信号}}%
 \end{picture}\endgroup%
 \caption{阅读遥感应用论文的八环节框架。上行追踪数据从何而来、为何相关；下行追踪估计、验证与结论。G与H的判断依赖前六个环节的记录。}%
@@ -1145,43 +1145,15 @@ LiDAR直接测量垂直结构，但空间覆盖稀疏或范围有限；光学和
 
 \paragraph{H. 局限（Limitations）。}作者承认了哪些限制？还有哪些未提及的物理模型、尺度、时间、样本或验证限制？这些限制会如何改变结论？
 
-\textbf{使用方法。}第一遍读摘要、图表和结论，写下作者的主张；第二遍精读Data与Methods，按A--H填表；第三遍对照结果与讨论，判断主张是否超出证据。一个好的阅读记录不是挑错清单，而是清楚说明“哪些结论有强证据、哪些依赖未检验的假设、哪些需要其他数据才能支持”。
-
-\subsection{科研讨论能力}
-\subsubsection{清楚解释传感器选择}
-解释选择时，按“目标变量→物理机制→尺度要求→候选比较→取舍”的顺序说明，而不是“因为大家都用”。例如：
-\begin{quote}\small\itshape
-We chose Sentinel-1 because the study period falls in the monsoon season, when optical observations are largely cloud-covered. C-band backscatter from open water is low because of specular reflection, which gives strong contrast with the surrounding fields. The trade-off is that flooded vegetation and urban areas may appear bright rather than dark, so we treat those areas separately.
-\end{quote}
-
-\subsubsection{区分物理观测与模型估计}
-在写作和讨论中，用动词区分层次：传感器\emph{measures}或\emph{records}辐亮度与后向散射；算法\emph{retrieves}或\emph{estimates} LST与土壤水；指标\emph{is used as a proxy for}某种生态概念。例如：
-\begin{quote}\small\itshape
-The map shows retrieved land surface temperature at the Landsat overpass time, not air temperature. We use it as one indicator of the thermal environment, and we do not interpret it directly as heat exposure.
-\end{quote}
-
-\subsubsection{提出物理与数据层面的问题}
-好的问题指向具体环节并可以回答。比较以下两种提问：泛泛的“你们的数据可靠吗？”与具体的
-\begin{quote}\small\itshape
-Your study area is dominated by row crops in July. How did you separate changes in soil moisture from changes in vegetation water content in the C-band signal? Did the validation probes measure the same depth that C-band is sensitive to?
-\end{quote}
-后者指出了物理机制（植被与土壤贡献混合）、尺度（感知深度与探头深度），作者可以给出明确回答。
-
-\subsubsection{评价研究假设}
-每个方法都有假设，关键在于假设是否在研究条件下合理、是否被检验、违反时结论会如何变化。例如“粗糙度在两次观测间不变”在雨后数天内可能成立，但若中间有翻耕就不成立。评价时说明\emph{在什么条件下}假设可能失效以及\emph{会导致什么方向的偏差}，比笼统地说“假设太强”更有价值。
-
-\subsubsection{提出替代传感器或多源融合建议}
-建议应针对具体的限制，并说明能解决什么、带来什么新问题。例如：
-\begin{quote}\small\itshape
-Since the thermal pixels are larger than most street canyons, one option would be to compare the Landsat results with ECOSTRESS acquisitions in the afternoon. That would not improve the spatial resolution much, but it would show whether the pattern you see at 10:30 holds closer to the daily maximum.
-\end{quote}
-
-\subsubsection{避免未经证据支持的批判}
-批评需要依据。不要因为方法“简单”就认为它不对，也不要因为使用了机器学习就认为它更好。若怀疑某个误差源，先估计其可能大小与方向：它足以改变结论吗？如果不能确定，可以把它表述为问题而非断言：
-\begin{quote}\small\itshape
-I may have missed this, but I could not find how cloud shadows were handled. Since shadows lower NIR reflectance, could they contribute to the apparent decline in NDVI along the forest edge?
-\end{quote}
-这种表达承认了自己可能遗漏，指出了具体机制和可能影响，给对方留下回答空间。同样重要的是承认研究的长处：若验证设计严谨，应当明确说出。
+\subsection{讨论与写作中的表述}
+\begin{itemize}
+\item \textbf{传感器选择}按“目标变量→物理机制→尺度要求→候选比较→取舍”的顺序说明。例如季风期洪水选Sentinel-1：光学观测多被云遮挡；开阔水面镜面反射使C波段后向散射很低，与周围农田对比强；代价是淹没植被和城市区可能变亮，需要单独处理。
+\item \textbf{观测层次}用动词区分：传感器\emph{measures/records}辐亮度与后向散射；算法\emph{retrieves/estimates} LST与土壤水；指标\emph{is used as a proxy for}某种生态概念。过境时刻的反演LST不等于气温，也不直接等于热暴露。
+\item \textbf{方法问题}指向具体环节才能回答。例如七月行播作物区的C波段信号中，土壤水分变化与植被含水量变化如何分离；验证探头深度与C波段感知深度是否一致。
+\item \textbf{假设评价}看三点：在研究条件下是否合理、是否被检验、违反时偏差朝哪个方向。“两次观测间粗糙度不变”在雨后数天内可能成立，中间有翻耕就不成立。
+\item \textbf{替代方案}针对具体限制，说明能解决什么、带来什么新问题。例如用ECOSTRESS的午后观测补充Landsat上午10:30的热红外数据，空间分辨率改善有限，但能检验格局在接近日最高温时是否仍然成立。
+\item \textbf{质疑的依据}来自误差源的大小和方向：它是否足以改变结论。例如林缘NDVI下降可能部分来自云影降低的NIR反射率。方法简单不等于错误，使用机器学习也不等于更好。
+\end{itemize}
 
 
 \clearpage
@@ -1402,7 +1374,7 @@ $D=1-0.30/0.4123=0.272$。
 同一传感器可以提供处于不同层次的产品。以Landsat为例：Level-1提供定标的DN（可换算为TOA辐亮度/反射率与亮温），Level-2提供地表反射率与地表温度，再往后才是由研究者推导的NDVI、分类图和热岛强度。研究应在\emph{能满足需要的最低层次}起步，以便了解每一步的假设；若使用高层产品，则必须阅读其算法文档与质量说明。产品等级名称在不同任务间不统一（第6章），不能把某任务的Level-2与另一任务的Level-2视为同等处理。
 
 \subsection{传感器参考指南（Sensor Reference Guide）}
-\textbf{使用说明。}以下信息依据官方任务网站、数据中心文档和任务机构公告整理，运行状态核对日期为\textbf{2026年12月13日}。任务状态、产品版本和数据可获取性会变化，使用前请以链接中的最新官方信息为准。参数以“约”表示的，均为名义设计值，实际产品以元数据为准。
+以下信息来自官方任务网站、数据中心文档和任务机构公告，运行状态截至2026年12月。标“约”的参数为名义设计值，实际产品以元数据为准。
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.2\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}}
 \toprule 传感器 & 机制 & 空间尺度 & 光谱/方式 & 时间 \\\midrule\endhead
@@ -1552,12 +1524,12 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 \end{itemize}
 
 \subsection{阅读传感器文档时的检查要点}
-面对任何传感器，先问五个问题：(1)它测量什么物理信号？(2)波段或频率是什么，响应函数在哪里？(3)原始空间采样、点扩散与输出网格分别是多少？(4)何时观测：过境地方时、重访、有效观测比例？(5)产品处于哪个处理层次、用了哪些辅助数据与假设、质量标志如何使用？能回答这五个问题，就能判断传感器是否适合研究，而不必依赖推荐表。
+面对任何传感器，先问五个问题：(1)它测量什么物理信号？(2)波段或频率是什么，响应函数在哪里？(3)原始空间采样、点扩散与输出网格分别是多少？(4)何时观测：过境地方时、重访、有效观测比例？(5)产品处于哪个处理层次、用了哪些辅助数据与假设、质量标志如何使用？
 
 
 \clearpage
 \section[Real-World Remote Sensing Cases｜遥感应用案例]{Real-World Remote Sensing Cases\\[1pt]\large 遥感应用案例}
-以下五个综合案例都从研究问题出发，按十一项要素展开。它们是基于真实传感器与产品的研究设计示范，不代表某一已发表研究的结果，也不给出未经核实的精度数字。传感器状态与产品信息核对日期为2026年12月13日。
+以下五个综合案例都从研究问题出发，按十一项要素展开。传感器状态与产品信息截至2026年12月。
 
 \subsection{案例1：农业监测——冬小麦冠层水分与农业干旱}
 \paragraph{研究问题。}在半湿润平原的冬小麦区，春季少雨时作物冠层水分与绿色叶面积下降的空间范围和程度如何？哪些地块受影响最早？
@@ -1633,7 +1605,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 
 \paragraph{主要不确定性。}SAR过境时刻不一定是洪峰；风浪使水面变亮被漏判；光滑沙地、道路与雷达阴影被误判为水；淹没植被和城市二面角使水体变亮；混合像元使窄河道和淹没边缘漏判（例题9）；DEM误差（尤其城市和植被下）直接传递到水深。
 
-\paragraph{替代设计。}使用L波段SAR（如ALOS-2、NISAR，具体数据可得性需核实）更好地探测林下淹没；多源SAR缩短重访；把遥感淹没范围作为水动力模型的约束或检验，从而得到连续时间的淹没过程。
+\paragraph{替代设计。}使用L波段SAR（如ALOS-2、NISAR）更好地探测林下淹没；多源SAR缩短重访；把遥感淹没范围作为水动力模型的约束或检验，从而得到连续时间的淹没过程。
 
 \subsection{案例4：森林结构与生物量}
 \paragraph{研究问题。}某热带—亚热带过渡区森林的地上生物量空间分布如何？过去十年的砍伐和退化造成了多少生物量损失？
@@ -1656,7 +1628,7 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 
 \paragraph{主要不确定性。}异速方程选择可使生物量相差数十个百分点；GEDI在陡坡和密林下地面识别误差；光学与SAR饱和导致高生物量区低估、低生物量区高估（向均值回归）；GEDI足迹与像元的空间错配；样地数量少、面积小，与30 m像元尺度不匹配；退化（部分采伐）比完全砍伐更难检测。
 
-\paragraph{替代设计。}在有条件的区域以机载LiDAR覆盖全区，生物量模型直接建立在CHM上；使用L或P波段SAR（如ESA BIOMASS任务的P波段数据，可得性需核实）减少饱和；若只关注变化而非绝对量，可直接使用LiDAR高度差或多时相光学扰动检测，减少异速方程带来的不确定性。
+\paragraph{替代设计。}在有条件的区域以机载LiDAR覆盖全区，生物量模型直接建立在CHM上；使用L或P波段SAR（如ESA BIOMASS任务的P波段数据）减少饱和；若只关注变化而非绝对量，可直接使用LiDAR高度差或多时相光学扰动检测，减少异速方程带来的不确定性。
 
 \subsection{案例5：高光谱矿物识别}
 \paragraph{研究问题。}在一处干旱裸露的蚀变区，能否区分高岭石、明矾石与方解石等矿物的空间分布，为地质找矿或沙尘源成分研究提供依据？
@@ -1681,62 +1653,49 @@ ICESat-2\newline ATLAS & 单光子激光测距 & 约11--13 m足迹，沿轨约0.
 
 \paragraph{替代设计。}以机载高光谱与野外调查为主，星载数据扩展区域；若目标为植被生化参数（如叶片氮含量），机制改为蛋白质与色素吸收，需更加关注冠层结构与叶片水的干扰，通常以辐射传输模型反演为主；多光谱可作为“是否值得申请高光谱观测”的初筛工具。
 
-\subsection{独立论文阅读训练}
-以下三篇论文均已核实存在，DOI与期刊信息可在出版社网站查到。阅读时请按第3.8节A--H框架记录。这里不概括其结论，留给阅读时自己判断；若链接无法访问，可在Google Scholar或学校图书馆按标题检索。
+\subsection{论文阅读示例}
+以下三篇论文分别对应光学多光谱、热红外和多源机器学习，可按第3.8节A--H框架阅读。
 
 \subsubsection{论文1：光学多光谱——全球地表水制图}
 \textbf{文献：}Pekel, J.-F., Cottam, A., Gorelick, N., Belward, A. S. (2016). High-resolution mapping of global surface water and its long-term changes. \emph{Nature}, 540, 418--422. \href{https://doi.org/10.1038/nature20584}{DOI: 10.1038/nature20584}
 
-\textbf{阅读目标：}理解如何用长时间序列Landsat影像逐像元判断“水”，以及如何从观测频率构造水体持久性、季节性和变化类别。
-
-\textbf{重点章节：}正文前两段与主要图表；Methods中的影像选择、分类方法（专家系统）、验证部分；补充材料中的验证设计。
+\textbf{内容：}用长时间序列Landsat影像逐像元判断“水”，并从观测频率构造水体持久性、季节性和变化类别。
 
 \textbf{关键术语：}water occurrence, seasonality, recurrence, expert system, visual analytics, Landsat archive, omission/commission error。
 
-\textbf{需识别的物理机制：}水在NIR与SWIR的强吸收及其与植被、土壤、云、阴影、雪的光谱差异；为何阴影与暗屋顶可能被误判为水。
+\textbf{物理机制：}水在NIR与SWIR的强吸收及其与植被、土壤、云、阴影、雪的光谱差异；为何阴影与暗屋顶可能被误判为水。
 
-\textbf{数据与方法分析问题：}(1)用了哪些Landsat传感器与年代？观测数量在空间上是否均匀？(2)“水体出现频率”在云多地区意味着什么？分母是全部观测还是有效观测？(3)分类器使用TOA还是地表反射率，依据是什么？(4)验证样本如何选取，是否独立？
+\textbf{数据与方法问题：}(1)用了哪些Landsat传感器与年代？观测数量在空间上是否均匀？(2)“水体出现频率”在云多地区意味着什么？分母是全部观测还是有效观测？(3)分类器使用TOA还是地表反射率，依据是什么？(4)验证样本如何选取，是否独立？
 
-\textbf{批判性讨论问题：}早期年代观测稀少的地区，“变化”中有多少可能来自观测频次变化？30 m分辨率下窄河流和小池塘是否被系统漏判？淹没植被下的水能被光学识别吗？
+\textbf{讨论问题：}早期年代观测稀少的地区，“变化”中有多少可能来自观测频次变化？30 m分辨率下窄河流和小池塘是否被系统漏判？淹没植被下的水能被光学识别吗？
 
 \subsubsection{论文2：热红外——全球城市表面热岛}
 \textbf{文献：}Peng, S., Piao, S., Ciais, P., et al. (2012). Surface urban heat island across 419 global big cities. \emph{Environmental Science \& Technology}, 46(2), 696--703. \href{https://doi.org/10.1021/es2030438}{DOI: 10.1021/es2030438}
 
-\textbf{阅读目标：}理解如何用MODIS LST定义和计算表面城市热岛强度（SUHII），并分析其与植被、反照率等因素的关系。
+\textbf{内容：}用MODIS LST定义和计算表面城市热岛强度（SUHII），并分析其与植被、反照率等因素的关系。
 
-\textbf{重点章节：}Data and Methods（城市与郊区的划分、MODIS产品、昼夜与季节处理）；结果中的昼夜比较；讨论中对驱动因素的解释。另可阅读同刊随后发表的评论（DOI: 10.1021/es301245j）与作者回复（DOI: 10.1021/es301811b），观察科学讨论如何围绕方法展开。
+\textbf{相关讨论：}同刊随后发表的评论（DOI: 10.1021/es301245j）与作者回复（DOI: 10.1021/es301811b），围绕参考区选择等方法问题展开。
 
 \textbf{关键术语：}SUHII, MODIS LST, daytime/nighttime overpass, suburban reference, albedo, EVI, nighttime light。
 
-\textbf{需识别的物理机制：}昼夜地表能量平衡差异；植被蒸散降温；反照率与吸收的短波辐射；为什么夜间热岛与白天热岛驱动因素不同。
+\textbf{物理机制：}昼夜地表能量平衡差异；植被蒸散降温；反照率与吸收的短波辐射；为什么夜间热岛与白天热岛驱动因素不同。
 
-\textbf{数据与方法分析问题：}(1)Terra与Aqua的过境时刻是多少？它们代表日最高、最低温度吗？(2)城市与郊区如何界定？参考区的选择会如何改变SUHII？(3)1 km LST像元包含哪些地物？(4)相关分析能否说明因果？
+\textbf{数据与方法问题：}(1)Terra与Aqua的过境时刻是多少？它们代表日最高、最低温度吗？(2)城市与郊区如何界定？参考区的选择会如何改变SUHII？(3)1 km LST像元包含哪些地物？(4)相关分析能否说明因果？
 
-\textbf{批判性讨论问题：}SUHII能否代表居民热暴露？干旱区郊区为裸地时，白天“热岛”会怎样？结论推广到中小城市时需要哪些额外证据？
+\textbf{讨论问题：}SUHII能否代表居民热暴露？干旱区郊区为裸地时，白天“热岛”会怎样？结论推广到中小城市时需要哪些额外证据？
 
 \subsubsection{论文3：遥感与机器学习融合——全球森林冠层高度}
 \textbf{文献：}Potapov, P., Li, X., Hernandez-Serna, A., et al. (2021). Mapping global forest canopy height through integration of GEDI and Landsat data. \emph{Remote Sensing of Environment}, 253, 112165. \href{https://doi.org/10.1016/j.rse.2020.112165}{DOI: 10.1016/j.rse.2020.112165}
 
-\textbf{阅读目标：}理解如何以GEDI足迹高度为训练目标、以Landsat时间序列特征为预测变量，用机器学习（回归树集成）生成连续的30 m冠层高度图，并评价外推的可靠性。
-
-\textbf{重点章节：}GEDI数据筛选；Landsat特征构造；模型训练与验证（与GEDI独立样本和机载LiDAR比较）；讨论中关于饱和与偏差的部分。
+\textbf{内容：}以GEDI足迹高度为训练目标、以Landsat时间序列特征为预测变量，用机器学习（回归树集成）生成连续的30 m冠层高度图。
 
 \textbf{关键术语：}GEDI RH95, footprint, Landsat ARD, phenological metrics, regression tree / bagging, validation with airborne lidar, saturation。
 
-\textbf{需识别的物理机制：}GEDI波形如何给出相对高度；Landsat反射率为何只能间接反映高度（冠层覆盖、阴影、林龄与光谱的关联）；为何高大森林的光谱趋于饱和。
+\textbf{物理机制：}GEDI波形如何给出相对高度；Landsat反射率为何只能间接反映高度（冠层覆盖、阴影、林龄与光谱的关联）；为何高大森林的光谱趋于饱和。
 
-\textbf{数据与方法分析问题：}(1)GEDI数据按哪些质量标准筛选？(2)GEDI足迹（约25 m）与Landsat像元（30 m）如何匹配？定位误差如何处理？(3)训练与验证样本在空间上是否独立？(4)与机载LiDAR比较时，误差随高度如何变化？
+\textbf{数据与方法问题：}(1)GEDI数据按哪些质量标准筛选？(2)GEDI足迹（约25 m）与Landsat像元（30 m）如何匹配？定位误差如何处理？(3)训练与验证样本在空间上是否独立？(4)与机载LiDAR比较时，误差随高度如何变化？
 
-\textbf{批判性讨论问题：}在GEDI覆盖不到的高纬地区，模型如何外推，可信度如何？机器学习的高拟合度能否说明Landsat“测量”了高度？若用该高度图估算生物量，还需要哪些假设？
-
-\subsubsection{自行检索新论文的策略}
-若需要选择其他论文（例如综合练习Part C），可按以下方式检索：
-\begin{enumerate}
-\item 在Google Scholar、Web of Science或Scopus中组合“传感器＋变量＋方法”关键词，例如\texttt{"Sentinel-1" AND "flood mapping" AND "validation"}；\texttt{"ECOSTRESS" AND "evapotranspiration"}；\texttt{"EnMAP" OR "EMIT" AND "mineral"}。
-\item 优先选择\emph{Remote Sensing of Environment}、\emph{ISPRS Journal of Photogrammetry and Remote Sensing}、\emph{IEEE Transactions on Geoscience and Remote Sensing}、\emph{Remote Sensing}等期刊中方法部分清晰、数据公开的研究；环境科学期刊中的应用论文可检验方法如何被转化为结论。
-\item 通过DOI在出版社网站核实文献信息；查看是否有勘误、评论或后续研究。
-\item 初学者可优先选择：有明确Data和Methods章节、提供验证设计、使用公开数据的论文。
-\end{enumerate}
+\textbf{讨论问题：}在GEDI覆盖不到的高纬地区，模型如何外推，可信度如何？机器学习的高拟合度能否说明Landsat“测量”了高度？若用该高度图估算生物量，还需要哪些假设？
 
 
 \clearpage
@@ -1869,7 +1828,7 @@ $u_\Delta=\sqrt{u_1^2+u_2^2}$ & 同被测量 & 两时相误差独立 \\\bottomru
 7 & $H=\rho_ac_p(T_s-T_a)/r_a$ & W m$^{-2}$ & LST与气温差异的物理来源 \\
 7 & $1-p^N$ & 无量纲 & 独立云遮挡下的晴空概率 \\\bottomrule
 \end{longtable}
-表中第1--6章公式为前六章内容的摘要，符号约定可能与各章略有差异，使用时请回到对应章节核对完整条件。
+表中第1--6章公式为前六章内容的摘要，完整适用条件见对应章节。
 
 \Needspace{12\baselineskip}
 \subsection{全书中英文术语索引}
@@ -1968,7 +1927,7 @@ Kirchhoff定律 & Kirchhoff's law & 3 & 亮温 & brightness temperature & 3 \\
 下面四个练习把前七章的内容串起来，适合读完全书后找时间做一做。
 \paragraph{Part A — Physical Reasoning。}解释以下三个现象的物理机制，并说明每个解释成立的条件：(1)在Sentinel-2影像中，健康森林在B8（NIR）明亮而在B4（红光）很暗；(2)夏季夜间MODIS LST显示城市中心比郊区高，但白天城市与干燥郊区之间的差异很小；(3)同一片农田在雨后的Sentinel-1 VV影像中变亮。
 \paragraph{Part B — Sensor Selection。}研究问题：“一处热带海岸红树林在过去十年中发生了大面积枯死，其后部分恢复。请设计研究方案，量化枯死与恢复的空间范围、时间过程与结构变化，并探讨可能的驱动因素（如海平面、降水、风暴）。”要求独立比较至少三种传感器或数据类型，按十步流程写出方案（约1500字）。
-\paragraph{Part C — Paper Analysis。}选择一篇本章未讨论过的、近五年发表的遥感应用论文（按第6节检索策略），按A--H框架写一份约1500字的分析报告：数据、物理机制、处理、模型、验证、结论边界与局限，并提出两条有依据的改进建议。
+\paragraph{Part C — Paper Analysis。}选择一篇本章未讨论过的、近五年发表的遥感应用论文，按A--H框架写一份约1500字的分析报告：数据、物理机制、处理、模型、验证、结论边界与局限，并提出两条有依据的改进建议。
 \paragraph{Part D — Scientific Communication。}用英文进行8--10分钟的研究介绍（可基于Part B方案或Part C论文），包括研究问题、传感器选择理由、方法链、验证与局限。随后回答至少三个问题，分别涉及物理原理、数据选择与解释有效性。可以录音自评或请同学提问。
 
 \clearpage
@@ -2022,7 +1981,7 @@ Kirchhoff定律 & Kirchhoff's law & 3 & 亮温 & brightness temperature & 3 \\
 
 \Needspace{8\baselineskip}
 \subsection{第8题解析：林下淹没需要穿透冠层的信号}
-\textbf{候选比较：}(1)\emph{光学多光谱}（Sentinel-2/Landsat）：只能看到冠层，林下水体不可见；热带雨季云多，有效观测少。只适合开阔水面与湖泊。(2)\emph{C波段SAR}（Sentinel-1）：不受云影响、约6--12天观测，开阔水面清晰；但C波段在茂密森林冠层中衰减大，树干—水面二面角信号较弱且不稳定。(3)\emph{L波段SAR}（如ALOS-2，或NISAR等新任务，可得性需核实）：穿透冠层，树干—水面二面角使淹没森林HH后向散射显著增强，是林下淹没制图的物理首选；限制是重访与数据获取政策。(4)\emph{被动微波}：日尺度但分辨率数十公里，只能给出区域淹没比例。(5)\emph{星载LiDAR/测高}（ICESat-2）：可测水面高程，但覆盖稀疏。
+\textbf{候选比较：}(1)\emph{光学多光谱}（Sentinel-2/Landsat）：只能看到冠层，林下水体不可见；热带雨季云多，有效观测少。只适合开阔水面与湖泊。(2)\emph{C波段SAR}（Sentinel-1）：不受云影响、约6--12天观测，开阔水面清晰；但C波段在茂密森林冠层中衰减大，树干—水面二面角信号较弱且不稳定。(3)\emph{L波段SAR}（如ALOS-2或NISAR）：穿透冠层，树干—水面二面角使淹没森林HH后向散射显著增强，是林下淹没制图的物理首选；限制是重访与数据获取政策。(4)\emph{被动微波}：日尺度但分辨率数十公里，只能给出区域淹没比例。(5)\emph{星载LiDAR/测高}（ICESat-2）：可测水面高程，但覆盖稀疏。
 \textbf{推荐：}以L波段SAR为主（若可得），用HH增强检测林下淹没；以Sentinel-1补充开阔水面并提高频次；以ICESat-2或水位站获得水面高程；以光学晴空影像辅助分类森林与开阔区域。
 \textbf{验证：}水位站时间序列与DEM结合的淹没模拟；野外或航空调查；不同季节的分层抽样。注意验证数据的时间与SAR过境一致。
 \textbf{易错点：}推荐Sentinel-2为主；认为任何SAR都能看到林下水。

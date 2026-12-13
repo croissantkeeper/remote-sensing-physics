@@ -765,7 +765,7 @@ $\Delta R=R_2-R_1$，单位m，正值表示远离雷达；相位用rad。$4\pi$�
 \put(134,59){\makebox(0,0)[c]{\scriptsize 地面峰}}%
 \put(75,-3){\makebox(0,0)[c]{\scriptsize 斜坡、脉冲宽度与系统响应都会使波形展宽}}%
 \end{picture}\endgroup%
-\caption{LiDAR多回波与全波形示意。冠层与地面贡献在时间上分开；光子并非被接收后再次返回。右图为人为设定的两个峰，不是某台仪器实测波形，也不表示光子计数系统必须输出同样连续曲线。}%
+\caption{LiDAR多回波与全波形示意。冠层与地面贡献在时间上分开；光子并非被接收后再次返回。右图的两个峰为示意。}%
 \label{fig:lidar}%
 \end{figure}
 
@@ -774,7 +774,7 @@ $\Delta R=R_2-R_1$，单位m，正值表示远离雷达；相位用rad。$4\pi$�
 
 GEDI采用1064 nm全波形LiDAR，设计足迹平均约25 m，沿若干轨迹抽样森林垂直结构；波形解释可估计地面高程、相对高度等。ICESat-2的ATLAS采用532 nm单光子敏感计时，六束组织为三对，记录大量带时间和位置的光子事件，再从太阳背景等事件中识别表面。来源为\href{https://gedi.umd.edu/instrument/specifications/}{GEDI Specifications}与\href{https://icesat-2.gsfc.nasa.gov/space-lasers}{NASA ICESat-2 Space Lasers}、\href{https://icesat-2.gsfc.nasa.gov/science/specs}{ATLAS Technical Specs}。
 
-二者都测时间，却以不同方式采样回波和空间结构。GEDI足迹波形不能直接当成密集离散点云；ATLAS一个光子事件也不足以独立确定可靠表面高度。二者都需地理定位、背景筛除与算法解释，森林高度和冰面高程产品属于经过处理的估计。本文只使用已核实的仪器设计信息，不据此保证具体时段的覆盖和产品可用性。
+二者都测时间，却以不同方式采样回波和空间结构。GEDI足迹波形不能直接当成密集离散点云；ATLAS一个光子事件也不足以独立确定可靠表面高度。二者都需地理定位、背景筛除与算法解释，森林高度和冰面高程产品属于经过处理的估计。
 
 
 \subsection{平台与轨道：同一仪器换位置，测量条件也会改变}
@@ -857,7 +857,7 @@ GEDI采用1064 nm全波形LiDAR，设计足迹平均约25 m，沿若干轨迹抽
 
 \clearpage
 \section[Mathematical and Physical Reasoning｜数学与物理推理]{Mathematical and Physical Reasoning\\[1pt]\large 数学与物理推理}
-除明确标注的官方仪器参数外，下列数值为教学设定，不是某台仪器的完整性能指标。计算时可用$c\simeq3.00\times10^8\ \mathrm{m\,s^{-1}}$；高精度任务需使用适当传播模型与常数。
+除标注的官方仪器参数外，下列数值均为示例。计算时可用$c\simeq3.00\times10^8\ \mathrm{m\,s^{-1}}$；高精度任务需使用适当传播模型与常数。
 
 \Needspace{14\baselineskip}
 \subsection{例题1：两台光学系统的地面采样与衍射尺度}
@@ -972,7 +972,7 @@ LiDAR & 回波时延、波形或光子事件 & 高程需定位与基准；冠高
 
 \clearpage
 \section[Real-World Remote Sensing Cases｜遥感应用案例]{Real-World Remote Sensing Cases\\[1pt]\large 遥感应用案例}
-以下以真实仪器及其技术文档为依据，展示研究设计与局限，不虚构实测精度或特定事件的研究成果。参数核对日期为2026年12月13日；运行状态、覆盖、通道质量与产品版本以具体数据说明为准。
+仪器参数截至2026年12月；运行状态、覆盖、通道质量与产品版本以具体数据说明为准。
 
 \subsection{案例1：多云洪水中的Sentinel-1——暗水与亮水都可能存在}
 \textbf{研究问题。}云覆盖期间识别大范围淹没。Sentinel-1 C-SAR不依赖太阳，常可穿越非降水云；选择相容模式、极化和几何的前后观测，利用水面与原地表散射机制变化。
