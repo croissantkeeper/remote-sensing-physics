@@ -1,0 +1,227 @@
+\section{Common Misconceptions｜常见误解}
+\subsection*{误解1：辐照度与辐亮度只是同一个量的不同单位。}
+辐照度对入射方向求和，辐亮度保留方向分布。积分会丢失信息，无法仅靠换单位恢复。只有特定均匀半球条件下才有$E=\pi L$。
+\subsection*{误解2：卫星收到的辐射全部来自目标地表。}
+大气可以把太阳光、其他方向的光或周边地物的光散射进视线，热红外中还加入大气自身发射。目标可能只贡献总信号的一部分。
+\subsection*{误解3：大气影响只会让信号减弱。}
+消光削弱原方向，入散射和发射却能增加该方向信号。结果取决于边界辐亮度、源函数和光学厚度，不能只由透过率判断。
+\subsection*{误解4：TOA反射量就是地表反射率。}
+太阳归一化没有自动去除路径辐射、地表照明变化与上行衰减。两者都无量纲并不代表位于同一测量层级。
+\subsection*{误解5：知道透过率就能准确消除全部大气影响。}
+路径项是加性的，漫射照明与多次散射还存在耦合。热红外发射也依赖温度廓线，无法由单个透过率唯一恢复。
+\subsection*{误解6：所有地表都可视为Lambert面。}
+真实冠层有热点与阴影，土壤有坡向和沟垄，水面有耀斑。Lambert模型可在某些精度需求下近似，却需检验，不能作为材料的普遍定律。
+\subsection*{误解7：热红外只包含地表自身发射。}
+传感器还可能收到地表反射的下行长波和大气路径发射。低发射率表面尤其需要考虑环境反射。
+\subsection*{误解8：半球立体角是$2\pi$，所以任何半球都有$E=2\pi L$。}
+辐照度积分还包含$\cos\theta$投影。均匀半球辐亮度给出$E=\pi L$，非均匀半球则必须按方向积分。
+\subsection*{误解9：Lambert余弦定律说明辐亮度向边缘按余弦降低。}
+Lambert面保持方向无关辐亮度，降低的是固定实际面积向单位立体角给出的功率。把辐亮度再乘一次余弦会重复投影。
+\subsection*{误解10：直接光束消失多少，就吸收了多少。}
+消光包含出散射。多次散射可能把一部分能量改道送回地面或传感器；只有能量收支和方向收集定义一致时才能推断吸收。
+\subsection*{误解11：校正后图像颜色正常，就证明地表量准确。}
+视觉外观不能替代物理验证。路径项小误差可显著影响暗水体，发射率误差可影响热红外温度；结果需要质量标志、误差和独立证据。
+\subsection*{误解12：给每个像元单独校正就能处理所有空间影响。}
+邻近效应通过大气在不同地面区域间耦合，云边、山地和城市结构还会造成三维照明和散射。独立一维像元模型可能漏掉这些路径。
+
+\section{Key Concepts and Equations｜关键概念与公式}
+\subsection{双语术语表}
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule 中文 & English & 含义与单位\\\midrule\endfirsthead
+\toprule 中文 & English & 含义与单位\\\midrule\endhead
+\midrule\multicolumn{3}{r}{续下页}\\\endfoot\bottomrule\endlastfoot
+辐射度学 & Radiometry & 按辐射能量定义物理量，不按视觉加权。\\
+辐射能 & Radiant energy & 指定过程的能量，J。\\
+辐射通量／功率 & Radiant flux / power & 能量传递速率，W。\\
+辐照度 & Irradiance & 单位实际面积入射功率，$\mathrm{W\,m^{-2}}$。\\
+辐射出射度 & Radiant exitance & 单位实际面积出射功率，$\mathrm{W\,m^{-2}}$。\\
+辐射强度 & Radiant intensity & 整个源单位立体角功率，$\mathrm{W\,sr^{-1}}$。\\
+辐亮度 & Radiance & 每投影面积、每立体角功率，$\mathrm{W\,m^{-2}\,sr^{-1}}$。\\
+光谱辐亮度 & Spectral radiance & 再除以指定波长或频率区间，必须注明单位。\\
+立体角 & Solid angle & 方向范围大小，sr。\\
+投影面积 & Projected area & 对传播方向垂直平面的面积投影，$\mathrm{m^2}$。\\
+太阳天顶角 & Solar zenith angle & 地表法线与指向太阳方向的夹角。\\
+观测天顶角 & View zenith angle & 地表法线与指向传感器方向的夹角。\\
+光学厚度 & Optical depth & 沿路径消光积分，无量纲。\\
+直接透过率 & Direct transmittance & 未相互作用原光束的存活比例，无量纲。\\
+消光系数 & Extinction coefficient & 单位路径从原方向移出的比例尺度，$\mathrm{m^{-1}}$。\\
+路径辐射 & Path radiance & 沿目标--传感器路径加入的辐射贡献。\\
+漫射辐照度 & Diffuse irradiance & 来自扩展方向分布的入射功率密度。\\
+相函数 & Phase function & 散射角概率密度，此处归一化积分为1。\\
+源函数 & Source function & 每路径源项除以消光，单位与辐亮度相同。\\
+辐射传输方程 & Radiative transfer equation & 沿路径平衡损失与增加辐射。\\
+边界条件 & Boundary conditions & 进入模型的太阳、天空及表面响应等约束。\\
+平行平面大气 & Plane-parallel atmosphere & 物性只随高度变，水平面近似平行。\\
+双向反射分布函数 & BRDF & 指定入射、出射方向的反射关系，$\mathrm{sr^{-1}}$。\\
+大气顶 & Top of atmosphere, TOA & 辐射量的参考位置，非辐射唯一来源。\\
+地表反射量 & Surface reflectance & 根据模型去除大气作用后的地表量估计。\\
+邻近效应 & Adjacency effect & 周边地表辐射经大气散射进入目标方向。\\
+天底BRDF调整反射量 & Nadir BRDF-adjusted reflectance & 映射到规定天底参考几何的反射估计。\\
+\end{longtable}\endgroup
+
+\Needspace{12\baselineskip}\subsection{定义、模型与单位汇总}
+表中“定义”与“模型”特意分开：定义说明量是什么，模型在给定假设下连接这些量。
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule 公式 & 类型、单位及条件\\\midrule\endfirsthead
+\toprule 公式 & 类型、单位及条件\\\midrule\endhead
+\midrule\multicolumn{2}{r}{续下页}\\\endfoot\bottomrule\endlastfoot
+$\Phi_e=dQ_e/dt$ & 定义；W，$Q_e$为J、$t$为s。\\
+$E_{\mathrm e}=d\Phi_{\rm in}/dA$ & 定义；$\mathrm{W\,m^{-2}}$，实际接收面积。\\
+$M_e=d\Phi_{\rm out}/dA$ & 定义；$\mathrm{W\,m^{-2}}$，说明出射过程与谱范围。\\
+$d\Omega=dA_{\rm sphere}/r^2$ & 定义；sr，球面面积对应观察点球心。\\
+$d\Omega\simeq dA\cos\psi/r^2$ & 小平面斑块几何近似，距离与角度变化可忽略。\\
+$I_e=d\Phi_e/d\Omega$ & 定义；$\mathrm{W\,sr^{-1}}$，未保留源内部面积分布。\\
+$L=d^2\Phi_e/(dA\cos\theta\,d\Omega)$ & 定义；$\mathrm{W\,m^{-2}\,sr^{-1}}$，局部方向量。\\
+$L_\lambda=\partial L/\partial\lambda$ & 定义；每m、每微米或每nm须说明，数值不同。\\
+$A_\perp=A\cos\theta$ & 几何关系；$\mathrm{m^2}$。\\
+$E_{\rm direct}=E_\perp\cos\theta$ & 准直光束照无遮挡平面，单位$\mathrm{W\,m^{-2}}$。\\
+$E_{\mathrm e}=\int L_{\rm in}\cos\theta\,d\Omega$ & 从方向辐射积分到辐照度；非任意常数换算。\\
+$E=\pi L_0$ & 模型条件：半球辐亮度均匀。\\
+$\mathcal D=\int\beta_e ds$ & 定义；无量纲，$\beta_e$单位$\mathrm{m^{-1}}$。\\
+$\mathcal T_{\rm direct}=e^{-\mathcal D}$ & 无源原光束生存模型，含散射时不等于总能量透射。\\
+$\mathcal D_{\rm slant}=\mathcal D_v/|\cos\theta|$ & 平行平面、直线路径、同一高度范围。\\
+$\beta_e=\beta_a+\beta_s$ & 系数均为$\mathrm{m^{-1}}$，区分吸收与出散射。\\
+$dL/ds=-\beta_eL+\beta_e S$ & 沿实际传播方向，$S$与$L$同单位；源项定义见正文。\\
+$S=j/\beta_e$ & $\beta_e>0$；$j$为辐亮度每米。\\
+$L_{\rm out}=L_{\rm in}e^{-\mathcal D}+S(1-e^{-\mathcal D})$ & 模型解：源函数沿路径恒定。\\
+$f_r=dL_r/dE_{\mathrm e}$ & BRDF定义，$\mathrm{sr^{-1}}$，给定谱与双方向。\\
+$L_r=(\rho/\pi)E_s$ & Lambert反射模型，$\rho$无量纲。\\
+$L_{\rm TOA}\simeq L_{\rm path}+\mathcal T_v L_r$ & 目标上行直达项与指定路径项的入门近似，省略耦合需说明。\\
+$\rho_{\rm TOA}=\pi L_{\rm TOA}/(E_0\mu_s)$ & 常见归一化定义，无量纲；并非半球能量比。\\
+$\rho\simeq\pi(L_{\rm TOA}-L_{\rm path})/(\mathcal T_v E_s)$ & Lambert、相容照明与简化模型成立，$E_s$不是任意大气外辐照度。\\
+\end{longtable}\endgroup
+
+热红外观测模型另列，防止把它与太阳反射模型混用：
+\[
+L_{\rm TOA}=\mathcal T_v[\epsilon B(T_s)+(1-\epsilon)L_\downarrow^{\rm eq}]+L_\uparrow.
+\]
+光谱下所有$L$与$B$须使用相同谱密度单位；$\epsilon,\mathcal T_v$无量纲；$T_s$为K。模型条件为不透明、近似Lambert、等温地表，热红外散射和反射太阳项可忽略，或已由更完整模型另行处理。
+
+\section{Exercises｜思考题}
+题解集中放在下一节。小数计算保留三位有效数字即可。
+\subsection{基础概念解释题}
+\subsubsection*{第1题：相同辐照度是否等于相同辐亮度？}
+两块平面收到相同的全谱辐照度：一块主要来自窄太阳直射束，另一块来自宽方向天空照明。能否说两个辐射场只差一个单位，或对任何BRDF表面产生同样的反射辐亮度？说明理由，并区分辐射强度与辐亮度。
+\subsubsection*{第2题：直接光束少了，能量去了哪里？}
+一层几乎无吸收的散射介质使狭视场探测器收到的原光束降低一半。有人据此断言介质吸收了入射能量的一半。解释错误，并说明如果把接收方向扩大，可能看到什么变化。
+\subsubsection*{第3题：用四项过程解释RTE}
+不用只复述公式，分别说明吸收、出散射、热发射与入散射对同一方向辐亮度的作用。源函数的单位是什么？为什么弹性散射可以让一个方向变亮却不创造总辐射能量？
+
+\subsection{物理推理题}
+\subsubsection*{第4题：同样透过率，为什么输出可以不同？}
+两层介质的直接透过率都为0.60，边界输入均为相同辐亮度。第一层没有源，第二层有显著热发射或入散射。比较输出，并解释为什么仅知道透过率不能完成大气校正。再讨论强吸收带逆问题为何不稳定。
+\subsubsection*{第5题：水体邻近沙滩为什么变亮？}
+清澈暗水体邻近明亮沙滩，卫星水像元比远离岸线的同类水体更亮。提出一个大气传播解释和一个仪器或空间采样解释，并说明它们为何不能仅靠地理配准区分。怎样增加证据来检验？
+
+\subsection{定量与公式理解题}
+\subsubsection*{第6题：方向积分、面积与曝光}
+理想接收面面积为$2.0\ \mathrm{cm^2}$，从$0.025\ \mathrm{sr}$小方向锥接收均匀$L_\lambda=40\ \mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。平均入射余弦0.80，等权带宽$0.10\ \mathrm{\mu m}$，效率1，曝光20 ms。求通道辐照度、功率及能量，并明确每次积分消去了哪个单位。
+\subsubsection*{第7题：斜路径与源函数}
+某层垂直光学厚度0.30。在平行平面近似下，$60^\circ$射线的直接透过率是多少？若该射线入口辐亮度10.0、沿射线恒定源函数4.0，求输出。若观察者错误地只采用无源衰减，差额是多少？所有辐亮度和源函数采用同一单位。
+
+\subsection{遥感应用与科研判断题}
+\subsubsection*{第8题：从TOA推地表，路径误差有多重要？}
+一个Lambert近似场景有$L_{\rm TOA}=30$、$L_{\rm path}=10$，单位$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$，$\mathcal T_v=0.80$，地表实际总辐照度$E_s=400\ \mathrm{W\,m^{-2}\,\mu m^{-1}}$。求地表反射量。若路径项被高估2，其余输入准确，地表结果如何变化？除数值外，再说明两个此简化模型可能遗漏的过程。
+\subsubsection*{第9题：热红外除以透过率就得到温度吗？}
+研究者把热红外辐亮度除以大气透过率，直接反解黑体温度，再把城区与植被间差值解释为空气温差。指出其遗漏的辐射项、材料条件和目标变量问题，并提出合理的验证对象。
+
+\section{Solutions｜题解}
+\subsection{第1题解析}
+不能。辐照度只规定$\int L\cos\theta d\Omega$的结果，不规定方向分布。窄直射束与扩展天空可以有相同辐照度，却对方向敏感的BRDF给出不同$\int f_rL\cos\theta d\Omega$。若表面确为Lambert、波长分布也相容，才可在同总辐照度下得到同样反射辐亮度；只给全谱相同仍不能保证每个波段相同。
+
+辐射强度是源向单位立体角的功率，单位$\mathrm{W\,sr^{-1}}$；辐亮度还除以局部投影面积，单位$\mathrm{W\,m^{-2}\,sr^{-1}}$。二者保留的面积信息不同。
+
+\textbf{易错点：}只说“单位不一样”，却不能解释何种信息被积分掉；或把窄束与整片天空都无条件用$E=\pi L$转换。
+
+\subsection{第2题解析}
+题设几乎无吸收，原方向减少的辐射主要被重新分配到其他方向。狭视场探测器漏掉这些光，不能把漏收等同于转成内能。扩大接收方向范围，可能收回部分散射能量；若要测总透过和反射，需要明确覆盖两侧出射范围，仍不能假设所有散射都朝前。
+
+\textbf{易错点：}认为“散射不吸收”就保证每个方向的辐亮度不变；守恒约束的是全部方向合计。
+
+\subsection{第3题解析}
+吸收把当前传播能量转移到材料，出散射把当前方向的能量移向其他方向；热发射从材料热激发向该方向加入辐射，入散射则把其他方向已有的辐射改道进入该方向。前两项减少，后两项增加，单位都必须是每路径长度的辐亮度变化。
+
+源函数$S=j/\beta_e$与辐亮度同单位，不是W。相函数对出射方向归一化，全部方向上散射出与散射入积分相消，所以局部方向增强可与整体能量守恒同时成立。
+
+\textbf{易错点：}把入散射项叫作吸收后全部立即同方向再发射，忽略其他方向辐射场的独立作用。
+
+\subsection{第4题解析}
+第一层输出为$0.60L_{\rm in}$。第二层还要加经后续路径衰减的源积分；若源函数恒定，为$0.60L_{\rm in}+0.40S$。只知道透过率没有告诉我们$S$、路径发射、地表漫射照明或环境反射，因而不能恢复完整目标量。
+
+当透过率很小时，目标贡献接近零，反演要减去相对很大的路径项再除以小透过率，输入与噪声误差被放大。数学上可以写出一个数，不代表信息上仍能可靠辨认地表。
+
+\textbf{易错点：}认为两个大气层只要总透过率相同，其温度廓线和出射谱也必然相同。
+
+\subsection{第5题解析}
+大气解释是邻近效应：沙滩反射的辐射经空气散射后进入原本指向暗水体的方向。仪器或采样解释包括点扩散、杂散光、有限足迹混合与重采样。即使位置配准正确，光子来源和实际空间响应仍可跨越几何像元边界，因此配准不能自动排除这些解释。
+
+可比较离岸距离剖面、不同波段与气溶胶条件、不同观测几何，结合仪器点扩散资料、辐射传输模拟和近地面水体光谱；同时排查真实浅水底部、浑浊度变化、耀斑及云边。单一“岸边更亮”不是邻近效应的唯一证据。
+
+\textbf{易错点：}把所有邻近污染都归为像元重采样，或认为经过大气校正就必然已完全去除空间耦合。
+
+\subsection{第6题解析}
+\[
+E_b=40\times0.025\times0.80\times0.10=0.080\ \mathrm{W\,m^{-2}}.
+\]
+$A=2.0\times10^{-4}\ \mathrm{m^2}$，因此：
+\[
+\Phi_b=0.080\times2.0\times10^{-4}=1.60\times10^{-5}\ \mathrm W=16.0\ \mathrm{\mu W},
+\]
+\[
+Q_e=1.60\times10^{-5}\times0.020=3.20\times10^{-7}\ \mathrm J.
+\]
+方向积分消去$\mathrm{sr^{-1}}$，波长积分消去$\mathrm{\mu m^{-1}}$，实际面积消去$\mathrm{m^{-2}}$，时间把W转换为J。余弦无量纲但不可漏掉。
+
+\textbf{易错点：}$\mathrm{cm^2}$到$\mathrm{m^2}$只除100；用半球公式$\pi L$替代题设小锥；遗漏谱带宽。
+
+\subsection{第7题解析}
+\[
+\mathcal D_{\rm slant}=\frac{0.30}{\cos60^\circ}=0.60,
+\quad \mathcal T=e^{-0.60}\simeq0.5488.
+\]
+使用恒定源函数解：
+\[
+L_{\rm out}=10.0\times0.5488+4.0(1-0.5488)
+\simeq5.488+1.805=7.293.
+\]
+无源估计为5.488，比正确输出少约1.805。输出仍比10低，因为源函数4小于边界输入，随光学厚度增加它向4靠近，而不是向0靠近。
+
+\textbf{易错点：}将垂直0.30直接用于斜路；把$S$当成不经后续衰减、可直接加4的外部常数。
+
+\subsection{第8题解析}
+\[
+\rho=\frac{\pi(30-10)}{0.80\times400}=\frac{20\pi}{320}\simeq0.1963.
+\]
+路径项若高估为12，结果变为$18\pi/320\simeq0.1767$，降低约0.0196，即约两个百分点的反射量，不能把这个绝对差称成2\%相对误差；相对本例0.1963为10\%。
+
+模型可能遗漏BRDF与非均匀天空照明、地表--大气多次反射、上行散射回视线、邻近效应、云或复杂地形等。给出其中两个并解释对应路径即可。暗目标的地表项小，同样路径绝对误差可形成更大的相对误差。
+
+\textbf{易错点：}先除透过率再忽略路径项；把光学厚度当作透过率；将百分点与相对百分比混同。
+
+\subsection{第9题解析}
+只除透过率没有去除大气上行辐射，反而会把它放大；也未扣除地表反射的下行环境辐射，未根据材料发射率恢复自身黑体基准。不同材料发射率、方向性和像元内多温度混合可能不同，不能用同一常数补偿。
+
+恢复LST还需发射率、大气与环境信息及适用的波段响应，输出首先代表表面辐射皮肤温度。空气温度是不同体积与高度的状态量，需额外气象模型或独立观测。验证LST应尽量用匹配足迹、视角和过境时间的地面辐射表温；空气热环境则需相应气象记录，明确二者之间的模型关系。
+
+\textbf{易错点：}把“有K单位”当作真实地表温度已被直接测量，或把辐射温标转换与大气校正当成同一步。
+
+\section{Further Reading｜延伸阅读}
+\subsection*{1. 核心参考：NIST，\textit{Spectrophotometry: Accurate Measurement of Optical Properties of Materials}}
+对应辐亮度、辐照度、反射量、立体角与测量几何。重点对照投影面积和方向积分，不要求完整阅读所有仪器章节。\href{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=915098}{NIST公开文本}。
+
+\subsection*{2. 核心参考：ECMWF，Vidot，辐射传输模型综述（2015）}
+\textit{Overview of the Status of Radiative Transfer Models for Satellite Data Assimilation}。对应沿路消光、源函数及不同数值模型。注意文献可能用$I$或$R$表示辐亮度、以波数标记光谱，先核对符号和单位。\href{https://www.ecmwf.int/sites/default/files/elibrary/2015/12924-overview-status-radiative-transfer-models-satellite-data-assimilation.pdf}{官方讲义}。
+
+\subsection*{3. 核心参考：Copernicus，Sentinel-2产品与处理说明}
+对应TOA与地表产品、场景分类、大气校正和质量局限。阅读时追踪哪些输入决定气溶胶、水汽与地形处理，确认所用版本。\href{https://sentiwiki.copernicus.eu/web/s2-products}{产品定义}；\href{https://sentiwiki.copernicus.eu/web/s2-processing}{处理说明}。
+
+\subsection*{4. 补充参考：MODIS MCD43 v006/v006.1用户指南}
+对应核驱动BRDF、NBAR、黑天空与白天空反照率及质量控制。重点比较“观察方向归一化”与“对所有入射方向归一化”的区别。\href{https://www.umb.edu/spectralmass/modis-user-guide-v006-and-v0061/introduction/}{团队用户指南}。
+
+\subsection*{5. 补充参考：USGS，Landsat Collection 2大气辅助数据与Level-2资料}
+对应热红外传输中的温度湿度廓线、发射率与LST链条。重点解释同样透过率为何不保证相同路径发射。\href{https://www.usgs.gov/landsat-missions/landsat-collection-2-atmospheric-auxiliary-data}{辅助数据说明}；\href{https://pubs.usgs.gov/fs/2021/3055/fs20213055.pdf}{Level-2技术资料}。
+
+\Needspace{9\baselineskip}\bigskip\noindent\rule{\textwidth}{0.4pt}\par\medskip
+\textbf{本章小结。}画出太阳、两段大气、地表和卫星，给每条路径标出辐射量的位置、方向、谱单位及可能的源项；然后解释为什么一次“变亮”既可能来自地表，也可能来自散射、几何或环境发射。用同一套定义解释光学反射和热红外测量，并指出反演中缺少哪些条件，就是读懂定标与大气校正论文的主要物理语言。

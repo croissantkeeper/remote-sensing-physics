@@ -1,0 +1,54 @@
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont CHAPTER 4\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{26}{34}\selectfont Radiometry,\par Atmospheric Effects\par and Radiative Transfer\par}
+\vspace{12mm}{\heiti\fontsize{23}{32}\selectfont 辐射度学、大气效应\par 与辐射传输\par}
+\vspace{18mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 电磁辐射如何穿过大气？\par 卫星传感器实际上收到了什么？\par}
+\vfill\end{titlepage}
+\frontmatter\begingroup\small\linespread{1.0}\selectfont\tableofcontents\endgroup\mainmatter\setcounter{chapter}{3}
+\chapter[辐射度学、大气效应与辐射传输]{辐射度学、大气效应\\与辐射传输}
+\begin{center}\large\sffamily\color{CourseBlue}Radiometry, Atmospheric Effects and Radiative Transfer\end{center}
+\noindent\textbf{核心问题：How does electromagnetic radiation travel through the atmosphere, and what does a satellite sensor actually receive?}
+
+太阳照在一片农田上，叶片和土壤把部分辐射反射出去，卫星接收其中的一小部分。这个场景看似只有“照亮”和“拍下”两步，实际上包含一整条能量与方向的变化链。
+
+太阳光到达地面之前，有些光被气体吸收，有些被分子和气溶胶改变方向。地面收到直射光，也收到来自天空不同方向的漫射光。离开地表的辐射穿越大气时再次衰减，大气还会把其他方向的光散射到卫星视线中。传感器看到的亮像元，因而可能同时包含目标地表、大气和邻近地物的贡献。
+
+本章从这一条观测链出发，依次回答：\textbf{辐射量怎样定义？几何怎样进入公式？沿途损失与新增辐射怎样相加？从卫星信号反推地表性质需要什么假设？}前三章的能量、光谱、吸收、散射与热发射将在这里汇入同一个传输框架。
+
+读每个公式时先问三件事：它描述哪一个位置、哪一个方向、哪一种波长区间？先明确这三项，再计算，往往能避免遥感论文中最隐蔽的单位与解释错误。
+
+\section{Key Points｜本章要点}
+本章要点：
+\begin{enumerate}
+\item 用数学定义、SI单位和测量情景区分辐射能、通量、辐照度、出射度、辐射强度、辐亮度及光谱辐亮度。
+\item 从投影面积和立体角推导余弦因子，计算照明与接收几何对能量的影响。
+\item 推导Beer--Lambert指数衰减，计算路径与垂直光学厚度、直接透过率及其几何依赖。
+\item 逐项解释辐射传输方程中的吸收、出散射、热发射与入散射，并解读无源及恒定源函数的解析解。
+\item 使用BRDF描述方向反射，判断跨轨和跨时相反射变化是否必然来自材料变化。
+\item 通过简化观测方程区分TOA辐亮度、TOA反射量和地表反射量，解释大气校正为何需要加性与乘性处理。
+\item 分析热红外观测中的地表发射、环境反射和大气贡献，并评价云、气溶胶、邻近效应及模型假设对反演的限制。
+\end{enumerate}
+
+\section{Background｜背景知识}
+\subsection{波传播、能量与测量尺度}
+第一章中，电磁波携带能量和动量；真空中的平均能量通量与电场振幅平方相关。实际成像传感器通常对有限时间、有限面积、有限方向范围和有限波段内的辐射积分，并不逐次记录光学电场振荡。
+
+能量的单位为焦耳$\mathrm J$，功率为每秒传递的能量，单位瓦特$\mathrm W=\mathrm{J\,s^{-1}}$。总功率不保留“从哪来、到哪去”的细节；成像恰恰需要这些方向信息。
+
+\subsection{吸收、散射与热发射的简短回顾}
+第二章区分了吸收与散射：吸收把电磁能量转入材料的其他自由度，散射重新分配传播方向，可能仍保持频率。第三章说明材料的热激发又可以向电磁场提供能量，在适当局地热平衡下，热发射由温度、吸收性质与Planck函数联系起来。
+
+因此沿一条视线的辐射变少，不意味着全部能量被吸收；沿同一条视线的辐射变多，也不一定来自目标表面温度升高。追踪方向和来源，是本章比单纯能量守恒更进一步的任务。
+
+\subsection{向量、角度与积分}
+表面外法线为单位向量$\mathbf n$。若方向单位向量为$\boldsymbol\Omega$，与法线夹角为$\theta$，则$\mathbf n\cdot\boldsymbol\Omega=\cos\theta$。在球坐标中，小立体角为$d\Omega=\sin\theta\,d\theta\,d\phi$；角度用于微积分时按弧度计算。
+
+面积积分把不同位置的功率相加，方向积分把不同方向的贡献相加，波长积分把不同谱区间相加。它们是不同操作，不能省掉其中一个积分后仍把结果称为原来的物理量。
+
+\subsection{本章符号与单位约定}
+全谱辐亮度用$L$，按波长的谱密度用$L_\lambda$。谱密度数值题默认单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$，公式旁另有说明时除外。$E_{\mathrm e}$表示辐照度，$\mathbf E$仍只表示电场，二者单位不同。
+
+本章用$\mathcal D$表示\textbf{光学厚度}，用$\mathcal T$表示\textbf{透过率}，避免文献中二者都写作$\tau$造成混淆。与第三章不同的只是符号约定，不是物理关系改变。吸收系数$\beta_a$、散射系数$\beta_s$与消光系数$\beta_e$均按单位路径长度定义，单位$\mathrm{m^{-1}}$。下标$a,s,e$分别表示absorption、scattering、extinction。

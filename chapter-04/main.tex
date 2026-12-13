@@ -1,0 +1,2023 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Self-contained source. Compile twice with XeLaTeX (TeX Live / MiKTeX).
+% Chinese fonts: Fandol, distributed with TeX Live. No external figures required.
+\documentclass[UTF8,a4paper,zihao=-4,oneside,openany,fontset=fandol]{ctexbook}
+\usepackage[top=23mm,bottom=23mm,left=24mm,right=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[unicode,colorlinks=true,linktoc=all,bookmarksnumbered=true]{hyperref}
+\definecolor{CourseBlue}{HTML}{173E59}
+\definecolor{CourseGray}{HTML}{63717C}
+\hypersetup{
+  linkcolor=CourseBlue,urlcolor=CourseBlue,citecolor=CourseBlue,
+  pdftitle={Radiometry, Atmospheric Effects and Radiative Transfer — 辐射度学、大气效应与辐射传输},
+  pdfsubject={Physical Principles of Remote Sensing: Notes / Chapter 4},
+  pdfauthor={},pdfcreator={XeLaTeX},
+  pdfdisplaydoctitle=true
+}
+\urlstyle{same}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em plus 0.1em minus 0.1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTpre}{0.7em}
+\setlength{\LTpost}{0.7em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\abovedisplayskip}{0.7em plus 0.2em minus 0.1em}
+\setlength{\belowdisplayskip}{0.7em plus 0.2em minus 0.1em}
+\allowdisplaybreaks[1]
+\setlist{leftmargin=2em,itemsep=0.25em,topsep=0.4em,parsep=0.1em}
+\setlist[enumerate,1]{label=\arabic*.,labelsep=0.5em}
+\setlist[itemize,1]{label=\textcolor{CourseBlue}{\textbullet}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\ctexset{
+  chapter={format=\Huge\bfseries\sffamily\color{CourseBlue},
+    beforeskip=8pt,afterskip=14pt},
+  section={format=\Large\bfseries\sffamily\color{CourseBlue},
+    beforeskip=1.5ex plus 0.4ex,afterskip=0.9ex},
+  subsection={format=\large\bfseries\sffamily\color{CourseBlue},
+    beforeskip=1.4ex plus 0.3ex,afterskip=0.6ex},
+  subsubsection={format=\normalsize\bfseries\color{CourseBlue},
+    beforeskip=1.0ex plus 0.2ex,afterskip=0.4ex},
+  paragraph={format=\normalsize\bfseries,beforeskip=0.8ex,afterskip=0.3ex}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{CourseGray} 遥感物理笔记\enspace /\enspace Chapter 4}
+\fancyhead[R]{\small\color{CourseGray} 辐射度学与辐射传输}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\definecolor{CourseGreen}{HTML}{26704E}
+\definecolor{CourseOrange}{HTML}{B46724}
+\definecolor{CourseGrid}{HTML}{E2E7EB}
+\begin{document}
+
+
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont CHAPTER 4\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{26}{34}\selectfont Radiometry,\par Atmospheric Effects\par and Radiative Transfer\par}
+\vspace{12mm}{\heiti\fontsize{23}{32}\selectfont 辐射度学、大气效应\par 与辐射传输\par}
+\vspace{18mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 电磁辐射如何穿过大气？\par 卫星传感器实际上收到了什么？\par}
+\vfill\end{titlepage}
+\frontmatter\begingroup\small\linespread{1.0}\selectfont\tableofcontents\endgroup\mainmatter\setcounter{chapter}{3}
+\chapter[辐射度学、大气效应与辐射传输]{辐射度学、大气效应\\与辐射传输}
+\begin{center}\large\sffamily\color{CourseBlue}Radiometry, Atmospheric Effects and Radiative Transfer\end{center}
+\noindent\textbf{核心问题：How does electromagnetic radiation travel through the atmosphere, and what does a satellite sensor actually receive?}
+
+太阳照在一片农田上，叶片和土壤把部分辐射反射出去，卫星接收其中的一小部分。这个场景看似只有“照亮”和“拍下”两步，实际上包含一整条能量与方向的变化链。
+
+太阳光到达地面之前，有些光被气体吸收，有些被分子和气溶胶改变方向。地面收到直射光，也收到来自天空不同方向的漫射光。离开地表的辐射穿越大气时再次衰减，大气还会把其他方向的光散射到卫星视线中。传感器看到的亮像元，因而可能同时包含目标地表、大气和邻近地物的贡献。
+
+本章从这一条观测链出发，依次回答：\textbf{辐射量怎样定义？几何怎样进入公式？沿途损失与新增辐射怎样相加？从卫星信号反推地表性质需要什么假设？}前三章的能量、光谱、吸收、散射与热发射将在这里汇入同一个传输框架。
+
+读每个公式时先问三件事：它描述哪一个位置、哪一个方向、哪一种波长区间？先明确这三项，再计算，往往能避免遥感论文中最隐蔽的单位与解释错误。
+
+\Needspace{8\baselineskip}
+\section[Key Points｜本章要点]{Key Points\\[1pt]\large 本章要点}
+本章要点：
+\begin{enumerate}
+\item 用数学定义、SI单位和测量情景区分辐射能、通量、辐照度、出射度、辐射强度、辐亮度及光谱辐亮度。
+\item 从投影面积和立体角推导余弦因子，计算照明与接收几何对能量的影响。
+\item 推导Beer--Lambert指数衰减，计算路径与垂直光学厚度、直接透过率及其几何依赖。
+\item 逐项解释辐射传输方程中的吸收、出散射、热发射与入散射，并解读无源及恒定源函数的解析解。
+\item 使用BRDF描述方向反射，判断跨轨和跨时相反射变化是否必然来自材料变化。
+\item 通过简化观测方程区分TOA辐亮度、TOA反射量和地表反射量，解释大气校正为何需要加性与乘性处理。
+\item 分析热红外观测中的地表发射、环境反射和大气贡献，并评价云、气溶胶、邻近效应及模型假设对反演的限制。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\section[Background｜背景知识]{Background\\[1pt]\large 背景知识}
+\subsection{波传播、能量与测量尺度}
+第一章中，电磁波携带能量和动量；真空中的平均能量通量与电场振幅平方相关。实际成像传感器通常对有限时间、有限面积、有限方向范围和有限波段内的辐射积分，并不逐次记录光学电场振荡。
+
+能量的单位为焦耳$\mathrm J$，功率为每秒传递的能量，单位瓦特$\mathrm W=\mathrm{J\,s^{-1}}$。总功率不保留“从哪来、到哪去”的细节；成像恰恰需要这些方向信息。
+
+\subsection{吸收、散射与热发射的简短回顾}
+第二章区分了吸收与散射：吸收把电磁能量转入材料的其他自由度，散射重新分配传播方向，可能仍保持频率。第三章说明材料的热激发又可以向电磁场提供能量，在适当局地热平衡下，热发射由温度、吸收性质与Planck函数联系起来。
+
+因此沿一条视线的辐射变少，不意味着全部能量被吸收；沿同一条视线的辐射变多，也不一定来自目标表面温度升高。追踪方向和来源，是本章比单纯能量守恒更进一步的任务。
+
+\subsection{向量、角度与积分}
+表面外法线为单位向量$\mathbf n$。若方向单位向量为$\boldsymbol\Omega$，与法线夹角为$\theta$，则$\mathbf n\cdot\boldsymbol\Omega=\cos\theta$。在球坐标中，小立体角为$d\Omega=\sin\theta\,d\theta\,d\phi$；角度用于微积分时按弧度计算。
+
+面积积分把不同位置的功率相加，方向积分把不同方向的贡献相加，波长积分把不同谱区间相加。它们是不同操作，不能省掉其中一个积分后仍把结果称为原来的物理量。
+
+\subsection{本章符号与单位约定}
+全谱辐亮度用$L$，按波长的谱密度用$L_\lambda$。谱密度数值题默认单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$，公式旁另有说明时除外。$E_{\mathrm e}$表示辐照度，$\mathbf E$仍只表示电场，二者单位不同。
+
+本章用$\mathcal D$表示\textbf{光学厚度}，用$\mathcal T$表示\textbf{透过率}，避免文献中二者都写作$\tau$造成混淆。与第三章不同的只是符号约定，不是物理关系改变。吸收系数$\beta_a$、散射系数$\beta_s$与消光系数$\beta_e$均按单位路径长度定义，单位$\mathrm{m^{-1}}$。下标$a,s,e$分别表示absorption、scattering、extinction。
+
+
+\clearpage
+\section[Core Physical Principles｜核心物理原理]{Core Physical Principles\\[1pt]\large 核心物理原理}
+\subsection{辐射度学：为什么不能把所有量都叫“光强”？}
+\textbf{辐射度学（radiometry）}用能量和功率描述电磁辐射。它与按人眼视觉响应加权的光度学（photometry）不同；本章所有量都不加入人眼明暗感觉的加权。卫星观测近红外、热红外或微波时，仍可使用辐射度学定义。
+
+考虑三种问题：“一个脉冲有多少能量？”“每秒有多少能量照到叶面？”“从某个地面小区域朝卫星方向，每个波段有多少辐射？”它们需要不同物理量。单位不是随意换写，定义中保留的空间、方向和光谱信息也不同。
+
+\subsection{辐射能与辐射通量：多少能量，多快传递？}
+\textbf{辐射能（radiant energy）}$Q_e$是指定辐射过程所携带或传递的能量，单位$\mathrm J$。例如一束激光脉冲传递$2\ \mathrm{mJ}$，或探测器在一段曝光中吸收多少焦耳。对粒子描述，可把各光子的$h\nu$相加；连续谱还需按频率分布求和或积分。
+
+\textbf{辐射通量／辐射功率（radiant flux / radiant power）}定义为：
+\[
+\boxed{\Phi_e=\frac{dQ_e}{dt}},\qquad [\Phi_e]=\mathrm W.
+\]
+这一定义针对指定边界或传播通道。若功率随时间变化，某次曝光收到的能量为$Q_e=\int\Phi_e(t)\,dt$。对于恒功率可简化为$Q_e=\Phi_e\Delta t$。
+
+同样总功率集中到很小区域与铺到很大区域，会造成不同局地加热和探测信号。因此仅有瓦数还不足以描述地表照明。
+
+\subsection{辐照度与辐射出射度：单位面积的收入与输出}
+\textbf{辐照度（irradiance）}为单位实际接收面积上的入射功率：
+\[
+\boxed{E_{\mathrm e}=\frac{d\Phi_{e,\rm in}}{dA}},\qquad
+[E_{\mathrm e}]=\mathrm{W\,m^{-2}}.
+\]
+水平辐射表测量天空和太阳照到其平面上的辐照度；叶面能量收支则需要叶片实际取向下的辐照度。定义中的$dA$是表面面积，不是预先替换成投影面积，方向投影将在入射功率计算中体现。
+
+\textbf{辐射出射度（radiant exitance）}为单位实际表面积向外出射的功率：
+\[
+\boxed{M_e=\frac{d\Phi_{e,\rm out}}{dA}},\qquad
+[M_e]=\mathrm{W\,m^{-2}}.
+\]
+它常用于热发射，也可描述反射或透射后的出射，必须说明包含哪些过程。第三章的黑体$M^b=\sigma T^4$是全波长自身热发射出射度。$E_{\mathrm e}$和$M_e$单位相同，一个描述收入、一个描述输出；它们都已对所指定的入射或出射方向范围求和。
+
+\subsection{立体角：一个方向范围有多大？}
+平面角可用圆弧长度除以半径描述；\textbf{立体角（solid angle）}用球面上覆盖面积与半径平方之比描述：
+\[
+\boxed{d\Omega=\frac{dA_{\rm sphere}}{r^2}},\qquad [\Omega]=\mathrm{sr}.
+\]
+$dA_{\rm sphere}$为以观察点为球心、半径$r$球面上的小面积。球面总面积$4\pi r^2$，所以全空间为$4\pi\ \mathrm{sr}$、一个半球为$2\pi\ \mathrm{sr}$。球面度在SI中属于无量纲导出单位，但保留$\mathrm{sr}$有助于辨别方向积分。
+
+对距离为$r$、法线与视线夹角为$\psi$的小平面斑块：
+\[
+d\Omega\simeq\frac{dA\cos\psi}{r^2}.
+\]
+这是“小斑块、距离与方向变化可忽略”的几何近似。面积相同，斑块越远、越倾斜，在观察点占据的方向范围越小。半顶角为$\gamma$的圆锥有$\Omega=2\pi(1-\cos\gamma)$；小角时约为$\pi\gamma^2$，其中$\gamma$用弧度。
+
+\subsection{投影面积：余弦项来自几何，不来自经验修正}
+一块面积$A$的平面，法线与准直光束方向夹角为$\theta$。把它沿光线方向投影到垂直光束的平面，其面积为：
+\[
+\boxed{A_\perp=A\cos\theta}.
+\]
+当$\theta=0$，整个面积迎光；当接近$90^\circ$，同一片表面只截到很窄的一束光。若光束垂直截面上的辐照度为$E_{\perp}$，则实际表面接收功率$\Phi=E_{\perp}A\cos\theta$，其辐照度为：
+\[
+\boxed{E_{\rm direct}=E_\perp\cos\theta},\qquad 0\leq\theta<90^\circ.
+\]
+这个\textbf{入射余弦投影定律}适用于准直光束与无遮挡平面。真实太阳角度变化还会改变大气路径，漫射天空也不是一条准直光束，因此不能拿一个余弦因子代表全部大气与地形效应。
+
+图\ref{fig:geometry}把实际面积、投影面积与截获功率联系起来；图\ref{fig:solid}则从观察点展示面积如何形成一个方向范围。
+
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+{\color{black}\linethickness{.7pt}\qbezier(8.000,23.000)(37.000,23.000)(66.000,23.000)}%
+{\color{CourseGray}\linethickness{.4pt}\qbezier(37.000,23.000)(37.000,44.000)(37.000,65.000)}%
+{\color{CourseBlue}\put(14,58){\vector(2,-3){20}}}%
+\put(39.000,68.000){\makebox(0,0)[c]{\scriptsize 法线 $\mathbf n$}}%
+\put(23.000,47.000){\makebox(0,0)[c]{\scriptsize $\theta_i$}}%
+\put(20.000,69.000){\makebox(0,0)[c]{\scriptsize 入射方向锥}}%
+\put(37.000,15.000){\makebox(0,0)[c]{\scriptsize 实际接收面积 $dA$}}%
+\put(37.000,7.000){\makebox(0,0)[c]{\scriptsize $d\Phi=L_{\rm in}\cos\theta_i\,dA\,d\Omega_i$}}%
+{\color{black}\linethickness{.7pt}\qbezier(79.000,23.000)(111.000,23.000)(143.000,23.000)}%
+{\color{CourseGray}\linethickness{.4pt}\qbezier(97.000,23.000)(97.000,44.000)(97.000,65.000)}%
+{\color{CourseBlue}\put(97,23){\vector(3,4){25}}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(97.000,23.000)(111.500,40.500)(126.000,58.000)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(97.000,23.000)(108.000,42.500)(119.000,62.000)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(119.000,62.000)(122.500,60.000)(126.000,58.000)}%
+\put(109.000,42.000){\makebox(0,0)[c]{\scriptsize $\theta_v$}}%
+\put(130.000,65.000){\makebox(0,0)[c]{\scriptsize $d\Omega_v$}}%
+\put(112.000,15.000){\makebox(0,0)[c]{\scriptsize 单位投影面积、单位方向}}%
+\put(113.000,7.000){\makebox(0,0)[c]{\scriptsize $L=d^2\Phi/(dA\cos\theta_v\,d\Omega_v)$}}%
+\end{picture}\endgroup%
+\caption{辐照度与辐亮度的方向几何。左：来自一个小方向锥的入射贡献，辐照度需对所有来向积分。右：地表向一个小方向锥发出辐射，辐亮度保留该方向信息。图为二维示意，面积和方向锥实际是三维对象，箭头只表示方向。}%
+\label{fig:geometry}%
+\end{figure}
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+\put(14.000,18.000){\makebox(0,0)[c]{\scriptsize 观察点 O}}%
+\put(20,25){\circle*{1.5}}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(20.000,25.000)(63.500,34.000)(107.000,43.000)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(20.000,25.000)(68.500,45.500)(117.000,66.000)}%
+{\color{CourseOrange}\linethickness{1pt}\qbezier(107.000,43.000)(112.000,54.500)(117.000,66.000)}%
+{\color{CourseGray}\linethickness{.3pt}\qbezier(20.000,25.000)(66.000,39.500)(112.000,54.000)}%
+\put(70.000,45.000){\makebox(0,0)[c]{\scriptsize 距离 $r$}}%
+\put(53.000,31.000){\makebox(0,0)[c]{\scriptsize $d\Omega$}}%
+\put(120.000,70.000){\makebox(0,0)[c]{\scriptsize 斑块实际面积 $dA$}}%
+\put(113.000,36.000){\makebox(0,0)[c]{\scriptsize 投影 $dA\cos\psi$}}%
+\put(75.000,8.000){\makebox(0,0)[c]{\scriptsize $d\Omega\simeq dA\cos\psi/r^2$}}%
+\put(75.000,2.000){\makebox(0,0)[c]{\scriptsize 球面定义：$d\Omega=dA_{\rm sphere}/r^2$}}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(67.005,34.725)(66.972,34.878)(66.940,35.032)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.940,35.032)(66.907,35.185)(66.873,35.338)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.873,35.338)(66.839,35.491)(66.805,35.644)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.805,35.644)(66.770,35.797)(66.734,35.949)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.734,35.949)(66.698,36.102)(66.662,36.254)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.662,36.254)(66.625,36.406)(66.588,36.559)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.588,36.559)(66.549,36.711)(66.511,36.863)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.511,36.863)(66.472,37.014)(66.433,37.166)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.433,37.166)(66.392,37.317)(66.352,37.469)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.352,37.469)(66.311,37.620)(66.270,37.771)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.270,37.771)(66.228,37.922)(66.185,38.073)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.185,38.073)(66.142,38.224)(66.099,38.374)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.099,38.374)(66.055,38.525)(66.011,38.675)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.011,38.675)(65.966,38.825)(65.920,38.975)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.920,38.975)(65.874,39.125)(65.828,39.275)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.828,39.275)(65.781,39.424)(65.734,39.574)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.734,39.574)(65.686,39.723)(65.638,39.872)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.638,39.872)(65.589,40.021)(65.540,40.170)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.540,40.170)(65.490,40.318)(65.440,40.467)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.440,40.467)(65.389,40.615)(65.338,40.763)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.338,40.763)(65.286,40.911)(65.234,41.059)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.234,41.059)(65.181,41.206)(65.128,41.354)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.128,41.354)(65.074,41.501)(65.020,41.648)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.020,41.648)(64.966,41.795)(64.911,41.942)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.911,41.942)(64.855,42.088)(64.799,42.235)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.799,42.235)(64.742,42.381)(64.686,42.527)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.686,42.527)(64.628,42.673)(64.570,42.818)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.570,42.818)(64.512,42.964)(64.453,43.109)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.453,43.109)(64.393,43.254)(64.334,43.399)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.334,43.399)(64.273,43.543)(64.213,43.688)}%
+\put(75.000,62.000){\makebox(0,0)[c]{\scriptsize 球面截取面积 $dA_{
+m sphere}$}}%
+{\color{CourseGreen}\linethickness{1pt}\qbezier(97.170,59.060)(100.000,50.000)(102.830,40.940)}%
+{\color{CourseGray}\linethickness{.3pt}\qbezier(107.000,43.000)(104.915,41.970)(102.830,40.940)}%
+{\color{CourseGray}\linethickness{.3pt}\qbezier(117.000,66.000)(107.085,62.530)(97.170,59.060)}%
+\end{picture}\endgroup%
+\caption{立体角把一个斑块看成一束方向范围。定义使用以O为球心的球面面积；平面斑块需先投影，才可使用远距离小斑块近似。真实斑块和球面截面不是同一面积，图中用不同线段区分。}%
+\label{fig:solid}%
+\end{figure}
+
+\subsection{辐射强度：一个源朝某方向发出多少功率？}
+\textbf{辐射强度（radiant intensity）}定义为一个源向单位立体角发出的功率：
+\[
+\boxed{I_e(\Omega)=\frac{d\Phi_e}{d\Omega}},\qquad
+[I_e]=\mathrm{W\,sr^{-1}}.
+\]
+这里的“源”可以是远处近似点源，或已对源表面积分后的整个发射器。它适合描述灯或激光发射器的角分布，却不保留该源每一小块面积的位置。
+
+若点源方向强度$I_e$已知，距离$r$的小接收面法线与入射光夹角$\theta$，无介质损失时：
+\[
+E_{\mathrm e}\simeq\frac{I_e}{r^2}\cos\theta.
+\]
+量纲为$\mathrm{W\,m^{-2}}$，立体角单位通过几何关系消去。各向同性总功率$\Phi_e$的点源有$I_e=\Phi_e/(4\pi)$。不要把这里的$I_e$与第一章某些波动教材中用“intensity”称呼的$\mathrm{W\,m^{-2}}$能流密度混同；符号与英文习惯都必须以定义为准。
+
+\subsection{辐亮度：同时保留面积和方向}
+\textbf{辐亮度（radiance）}定义为给定位置向给定方向、每单位投影面积与单位立体角的功率：
+\[
+\boxed{L(\mathbf x,\Omega)=\frac{d^2\Phi_e}{dA\cos\theta\,d\Omega}},\qquad
+[L]=\mathrm{W\,m^{-2}\,sr^{-1}}.
+\]
+这里$\theta$是该传播方向与面积法线之间的夹角。式子是局部微分定义，不能随意把一个变化很大的场压成总功率除以总面积和总角度。
+
+为什么需要它？一片地表可能向镜面方向很亮，向其他方向很暗，但半球总反射功率只有一个数。卫星从某个方向看这片地表，不会把整个半球光都收进来。辐亮度保留了这种区别，是成像测量与辐射传输最常用的基本变量。
+
+对接收面，以入射方向的正余弦大小计入：
+\[
+\boxed{E_{\mathrm e}=\int_{\Omega_{\rm in}}L_{\rm in}(\Omega)\cos\theta\,d\Omega}.
+\]
+出射度同理为$M_e=\int_{\Omega_{\rm out}}L_{\rm out}\cos\theta\,d\Omega$。单位检查：$\mathrm{W\,m^{-2}\,sr^{-1}}\times\mathrm{sr}=\mathrm{W\,m^{-2}}$。\textbf{辐照度是方向积分后的量，无法仅靠换单位唯一恢复完整辐亮度分布。}许多不同方向分布能产生同一个辐照度。
+
+若某一半球内辐亮度均匀为$L_0$：
+\[
+E_{\mathrm e}=L_0\int_0^{2\pi}\!d\phi\int_0^{\pi/2}\!\cos\theta\sin\theta\,d\theta=\pi L_0.
+\]
+不是$2\pi L_0$，因为倾斜方向仍需投影因子。$E=\pi L$只在该均匀半球条件下成立，不能当作任意天空或任意表面的普适换算。
+
+\subsection{Lambert余弦定律与方向无关辐亮度}
+\textbf{Lambert余弦定律（Lambert's cosine law）}描述理想Lambert表面：一小块表面的出射辐射强度满足$dI_e=L_0dA\cos\theta$，其中辐亮度$L_0$不随出射方向变化。离法线越斜，单位立体角内功率越小，来自投影面积缩小，而不是辐亮度本身变小。
+
+请区分两种余弦：准直光照到斜面时，\textbf{入射截获面积}引入余弦；Lambert面向不同方向发出功率时，\textbf{出射投影面积}引入余弦。二者几何相似，但前者并不要求材料是Lambert反射体。把Lambert定律误写成“Lambert表面的辐亮度等于$L_0\cos\theta$”，会重复算一次投影。
+
+\subsection{光谱辐亮度：每个谱区间里有多少？}
+按波长定义的\textbf{光谱辐亮度（spectral radiance）}为：
+\[
+\boxed{L_\lambda=\frac{\partial L}{\partial\lambda}
+=\frac{d^3\Phi_e}{dA\cos\theta\,d\Omega\,d\lambda}}.
+\]
+SI单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,m^{-1}}$；遥感常用每微米或每纳米单位。$L_\lambda\,d\lambda$才是窄波长区间的辐亮度。按频率的$L_\nu$单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,Hz^{-1}}$，由$L_\lambda|d\lambda|=L_\nu|d\nu|$得到$L_\lambda=L_\nu c/\lambda^2$，其中$L_\lambda$须使用每米单位。
+
+辐照度、通量和出射度也可逐波长定义，例如$E_{\mathrm e,\lambda}$单位$\mathrm{W\,m^{-2}\,\mu m^{-1}}$。仅写“光谱辐亮度是20”没有完整意义；还需要波段、方向、位置与单位。把每微米数值用于按米积分，会产生$10^6$量级的错误。
+
+\subsection{传感器为什么以辐亮度为定标目标？}
+对一个接收面积$A_d$、视场方向范围$\Omega_d$的理想探测面，若场近似均匀且接近正入射，则接收功率约为$\Phi_d\simeq L A_d\Omega_d$。一般需要显式积分：
+\[
+\Phi_d=\int_{A_d}\int_{\Omega_d}\int L_\lambda(\mathbf x,\Omega)
+\,\eta(\lambda,\mathbf x,\Omega)\cos\theta_d\,d\lambda\,d\Omega\,dA_d.
+\]
+$\eta$为无量纲透过或接收效率。若使用每微米谱密度，波长积分也用微米，结果为W。成像光学中入口瞳、像元视场、焦面角度和光学损失由仪器模型联系起来，不能把地面像元面积、入口瞳面积、焦面像元面积任意混用。
+
+仪器直接记录电子或热响应，再通过定标估计进入光学系统的波段辐亮度。总接收功率还依赖仪器孔径、视场和带宽；辐亮度把这些仪器几何从场景的方向辐射性质中分开。因此它比整个场景总功率更便于比较影像像元。
+
+\subsection{辐亮度的距离性质：点源反平方与成像不矛盾}
+在无吸收、无散射、无折射且沿同一条射线的几何光学条件下，辐亮度沿路径保持不变。远处均匀扩展面变小的立体角与几何投影共同作用，并不意味着其每单位方向、每单位投影面积的辐亮度自动按$r^{-2}$衰减。
+
+这与点源辐照度反平方不矛盾：点源把固定总功率分布到越来越大的球面，或一个有限物体在接收器处占据越来越小立体角，从而总接收功率减小。大气损耗、目标未填满像元、分辨率变化和折射都会打破上述简单条件；在有折射的理想光学中需考虑$L/n^2$等更一般关系。本章传播不变量只用于折射率近似一致的透明路径。
+
+\subsection{太阳--地物--传感器几何}
+地表局部法线与“从地表指向太阳”的方向夹角为\textbf{太阳天顶角（solar zenith angle）}$\theta_s$，与“指向传感器”的方向夹角为\textbf{观测天顶角（view zenith angle）}$\theta_v$。相对方位角$\Delta\phi$描述两方向水平投影之间的夹角。这里用指向光源的方向表示照明几何，实际入射光子沿相反方向运动；后面的传输方程则用实际传播方向，务必区分。
+
+用$\mu_s=\cos\theta_s$、$\mu_v=\cos\theta_v$简记投影与路径关系。太阳位置改变时，既改变照射投影，也改变入射大气路径、阴影和BRDF采样位置；观测角度改变时，既改变上行路径，也改变地表可见成分和反射方向。坡地需用局部坡面法线计算入射角，不能只使用水平面天顶角。
+
+
+\subsection{大气吸收与窗口：同一层空气不是所有波长都透明}
+大气以氮、氧等为主体，水蒸气、二氧化碳、臭氧等组分在特定谱区间具有重要吸收。吸收来自允许的电子、振动、转动等响应，上一章的能级图解释了它为什么具有波长选择性。含量很少不意味着辐射作用一定微小，关键还在吸收截面与路径。
+
+水蒸气在近红外、短波红外和热红外具有许多吸收带；二氧化碳在约4.3和15微米附近有重要红外带；臭氧影响紫外以及约9.6微米区域。氮、氧的通常电偶极红外作用较弱，并不意味着它们完全不参与相互作用，分子散射、氧气特定吸收及碰撞诱导过程仍然存在。
+
+\textbf{大气窗口（atmospheric window）}是给定大气条件和路径下相对较高透过率的谱区间。常见可见光、部分近红外与短波红外窗口和热红外窗口为传感器设计提供机会，但窗口并非绝对透明；水汽、气溶胶、云和角度可改变实际透过。地面光谱仪测到的特征如果位于星地路径几乎不透光的位置，卫星就难以获得同样的地表信息。
+
+\subsection{Beer--Lambert定律：逐段损失为何形成指数？}
+沿实际传播方向用$s$表示路程，单位m。考虑一束单色辐射，先只计从原光束移出的能量，没有入散射或发射。小段$ds$中损失的\textbf{比例}为$\beta_e(s)ds$，则：
+\[
+dL_\lambda=-\beta_e(s)L_\lambda\,ds,
+\qquad \frac{dL_\lambda}{ds}=-\beta_e(s)L_\lambda.
+\]
+$\beta_e$为消光系数，单位$\mathrm{m^{-1}}$；左端单位是光谱辐亮度每米，右端相同。对两端积分：
+\[
+\int_{L_\lambda(0)}^{L_\lambda(\ell)}\frac{dL_\lambda}{L_\lambda}
+=-\int_0^\ell\beta_e(s)\,ds.
+\]
+定义\textbf{路径光学厚度（path optical depth）}：
+\[
+\boxed{\mathcal D_\lambda=\int_0^\ell\beta_{e,\lambda}(s)\,ds},
+\qquad
+\boxed{L_{\lambda,\rm direct}(\ell)=L_\lambda(0)e^{-\mathcal D_\lambda}},
+\]
+所以\textbf{直接透过率（direct transmittance）}为：
+\[
+\boxed{\mathcal T_{\lambda,\rm direct}=e^{-\mathcal D_\lambda}}.
+\]
+光学厚度是无量纲积分，不是以米表示的几何厚度。均匀介质有$\mathcal D=\beta_e\ell$。每一小段损失当前剩余辐射的同一比例，连续相乘才形成指数，而不是沿路每米固定减去相同瓦数。
+
+若只有吸收，$\beta_e=\beta_a$，这就是纯吸收Beer--Lambert形式。存在散射时$\beta_e=\beta_a+\beta_s$，式子仍描述未发生相互作用的原\textbf{直接光束}，但不能据此说总辐射能量全部被吸收。被散射出去的能量可能改从其他方向到达地面或传感器。积分球收集的总透射与狭视场直接透射因而不同。
+
+同一系数随波长不同，$\mathcal D_\lambda$与$\mathcal T_\lambda$也有光谱结构。宽波段的平均透过率还取决于照明谱与仪器响应；一般$\langle e^{-\mathcal D}\rangle\ne e^{-\langle\mathcal D\rangle}$，不能任意用平均光学厚度替代逐波长计算。
+
+\subsection{垂直光学厚度与斜路径}
+在\textbf{平行平面大气（plane-parallel atmosphere）}近似中，大气性质只随高度变化，光路近似直线。若路径与垂直夹角为$\theta$，$ds=|dz|/|\cos\theta|$，于是跨同一高度范围：
+\[
+\mathcal D_{\rm slant}=\frac{\mathcal D_{\rm vertical}}{|\cos\theta|},
+\qquad
+\mathcal T_{\rm direct}=\exp\left(-\frac{\mathcal D_{\rm vertical}}{|\cos\theta|}\right).
+\]
+这意味着太阳接近地平线或卫星斜视时，直接透过通常下降。纯直射、无源的太阳--地表--卫星路径乘积为：
+\[
+\mathcal T_s\mathcal T_v=
+\exp\left[-\mathcal D_{\rm vertical}\left(\frac1{\mu_s}+\frac1{\mu_v}\right)\right],
+\]
+若两段跨越同一个完整大气柱且系数相容。它不包含漫射照明、路径辐射和多次散射。极大天顶角下，球面地球、折射与水平非均匀变得重要，$1/\cos\theta$趋于无穷并不代表真实大气光路真的无限长。
+
+图\ref{fig:transmission}比较不同垂直光学厚度与角度下的直接透过。请把它理解为理想路径模型，而非所有天气的经验曲线。
+
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+{\color{black}\linethickness{.4pt}\qbezier(20.000,16.000)(77.500,16.000)(135.000,16.000)}%
+{\color{black}\linethickness{.4pt}\qbezier(20.000,16.000)(20.000,39.000)(20.000,62.000)}%
+\put(20.000,71.000){\makebox(0,0)[l]{\scriptsize 直接透过率（无量纲）}}%
+\put(78.000,4.000){\makebox(0,0)[c]{\scriptsize 垂直光学厚度 $\mathcal D_v$}}%
+\put(20.000,12.000){\makebox(0,0)[c]{\scriptsize 0}}%
+{\color{black}\linethickness{.3pt}\qbezier(20.000,16.000)(20.000,15.500)(20.000,15.000)}%
+\put(48.750,12.000){\makebox(0,0)[c]{\scriptsize 0.5}}%
+{\color{black}\linethickness{.3pt}\qbezier(48.750,16.000)(48.750,15.500)(48.750,15.000)}%
+\put(77.500,12.000){\makebox(0,0)[c]{\scriptsize 1}}%
+{\color{black}\linethickness{.3pt}\qbezier(77.500,16.000)(77.500,15.500)(77.500,15.000)}%
+\put(106.250,12.000){\makebox(0,0)[c]{\scriptsize 1.5}}%
+{\color{black}\linethickness{.3pt}\qbezier(106.250,16.000)(106.250,15.500)(106.250,15.000)}%
+\put(135.000,12.000){\makebox(0,0)[c]{\scriptsize 2}}%
+{\color{black}\linethickness{.3pt}\qbezier(135.000,16.000)(135.000,15.500)(135.000,15.000)}%
+\put(17.000,16.000){\makebox(0,0)[r]{\scriptsize 0}}%
+\put(17.000,27.500){\makebox(0,0)[r]{\scriptsize 0.25}}%
+{\color{CourseGrid}\linethickness{.2pt}\qbezier(20.000,27.500)(77.500,27.500)(135.000,27.500)}%
+\put(17.000,39.000){\makebox(0,0)[r]{\scriptsize 0.5}}%
+{\color{CourseGrid}\linethickness{.2pt}\qbezier(20.000,39.000)(77.500,39.000)(135.000,39.000)}%
+\put(17.000,50.500){\makebox(0,0)[r]{\scriptsize 0.75}}%
+{\color{CourseGrid}\linethickness{.2pt}\qbezier(20.000,50.500)(77.500,50.500)(135.000,50.500)}%
+\put(17.000,62.000){\makebox(0,0)[r]{\scriptsize 1}}%
+{\color{CourseGrid}\linethickness{.2pt}\qbezier(20.000,62.000)(77.500,62.000)(135.000,62.000)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(20.000,62.000)(20.192,61.847)(20.383,61.694)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(20.383,61.694)(20.575,61.543)(20.767,61.391)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(20.767,61.391)(20.958,61.240)(21.150,61.089)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(21.150,61.089)(21.342,60.939)(21.533,60.790)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(21.533,60.790)(21.725,60.641)(21.917,60.492)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(21.917,60.492)(22.108,60.344)(22.300,60.196)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(22.300,60.196)(22.492,60.049)(22.683,59.903)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(22.683,59.903)(22.875,59.757)(23.067,59.611)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(23.067,59.611)(23.258,59.466)(23.450,59.321)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(23.450,59.321)(23.642,59.177)(23.833,59.033)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(23.833,59.033)(24.025,58.890)(24.217,58.747)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(24.217,58.747)(24.408,58.605)(24.600,58.463)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(24.600,58.463)(24.792,58.322)(24.983,58.181)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(24.983,58.181)(25.175,58.041)(25.367,57.901)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(25.367,57.901)(25.558,57.762)(25.750,57.623)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(25.750,57.623)(25.942,57.484)(26.133,57.346)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(26.133,57.346)(26.325,57.209)(26.517,57.071)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(26.517,57.071)(26.708,56.935)(26.900,56.798)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(26.900,56.798)(27.092,56.663)(27.283,56.527)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(27.283,56.527)(27.475,56.393)(27.667,56.258)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(27.667,56.258)(27.858,56.124)(28.050,55.990)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(28.050,55.990)(28.242,55.858)(28.433,55.725)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(28.433,55.725)(28.625,55.593)(28.817,55.461)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(28.817,55.461)(29.008,55.330)(29.200,55.199)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(29.200,55.199)(29.392,55.068)(29.583,54.938)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(29.583,54.938)(29.775,54.809)(29.967,54.679)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(29.967,54.679)(30.158,54.551)(30.350,54.422)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(30.350,54.422)(30.542,54.295)(30.733,54.167)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(30.733,54.167)(30.925,54.040)(31.117,53.914)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(31.117,53.914)(31.308,53.788)(31.500,53.662)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(31.500,53.662)(31.692,53.536)(31.883,53.411)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(31.883,53.411)(32.075,53.287)(32.267,53.163)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(32.267,53.163)(32.458,53.039)(32.650,52.916)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(32.650,52.916)(32.842,52.793)(33.033,52.671)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(33.033,52.671)(33.225,52.549)(33.417,52.427)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(33.417,52.427)(33.608,52.306)(33.800,52.185)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(33.800,52.185)(33.992,52.065)(34.183,51.944)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(34.183,51.944)(34.375,51.825)(34.567,51.706)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(34.567,51.706)(34.758,51.587)(34.950,51.468)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(34.950,51.468)(35.142,51.351)(35.333,51.233)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(35.333,51.233)(35.525,51.116)(35.717,50.999)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(35.717,50.999)(35.908,50.882)(36.100,50.766)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(36.100,50.766)(36.292,50.651)(36.483,50.535)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(36.483,50.535)(36.675,50.420)(36.867,50.306)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(36.867,50.306)(37.058,50.192)(37.250,50.078)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(37.250,50.078)(37.442,49.964)(37.633,49.851)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(37.633,49.851)(37.825,49.739)(38.017,49.626)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(38.017,49.626)(38.208,49.515)(38.400,49.403)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(38.400,49.403)(38.592,49.292)(38.783,49.181)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(38.783,49.181)(38.975,49.071)(39.167,48.960)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(39.167,48.960)(39.358,48.851)(39.550,48.741)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(39.550,48.741)(39.742,48.633)(39.933,48.524)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(39.933,48.524)(40.125,48.416)(40.317,48.308)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(40.317,48.308)(40.508,48.200)(40.700,48.093)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(40.700,48.093)(40.892,47.986)(41.083,47.880)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(41.083,47.880)(41.275,47.774)(41.467,47.668)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(41.467,47.668)(41.658,47.563)(41.850,47.458)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(41.850,47.458)(42.042,47.353)(42.233,47.249)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(42.233,47.249)(42.425,47.145)(42.617,47.041)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(42.617,47.041)(42.808,46.938)(43.000,46.835)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(43.000,46.835)(43.192,46.732)(43.383,46.630)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(43.383,46.630)(43.575,46.528)(43.767,46.426)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(43.767,46.426)(43.958,46.325)(44.150,46.224)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(44.150,46.224)(44.342,46.124)(44.533,46.023)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(44.533,46.023)(44.725,45.924)(44.917,45.824)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(44.917,45.824)(45.108,45.725)(45.300,45.626)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(45.300,45.626)(45.492,45.527)(45.683,45.429)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(45.683,45.429)(45.875,45.331)(46.067,45.233)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(46.067,45.233)(46.258,45.136)(46.450,45.039)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(46.450,45.039)(46.642,44.943)(46.833,44.846)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(46.833,44.846)(47.025,44.750)(47.217,44.654)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(47.217,44.654)(47.408,44.559)(47.600,44.464)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(47.600,44.464)(47.792,44.369)(47.983,44.275)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(47.983,44.275)(48.175,44.181)(48.367,44.087)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(48.367,44.087)(48.558,43.994)(48.750,43.900)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(48.750,43.900)(48.942,43.808)(49.133,43.715)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(49.133,43.715)(49.325,43.623)(49.517,43.531)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(49.517,43.531)(49.708,43.439)(49.900,43.348)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(49.900,43.348)(50.092,43.257)(50.283,43.166)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(50.283,43.166)(50.475,43.076)(50.667,42.986)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(50.667,42.986)(50.858,42.896)(51.050,42.806)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(51.050,42.806)(51.242,42.717)(51.433,42.628)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(51.433,42.628)(51.625,42.540)(51.817,42.451)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(51.817,42.451)(52.008,42.363)(52.200,42.276)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(52.200,42.276)(52.392,42.188)(52.583,42.101)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(52.583,42.101)(52.775,42.014)(52.967,41.928)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(52.967,41.928)(53.158,41.841)(53.350,41.755)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(53.350,41.755)(53.542,41.670)(53.733,41.584)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(53.733,41.584)(53.925,41.499)(54.117,41.414)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(54.117,41.414)(54.308,41.330)(54.500,41.245)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(54.500,41.245)(54.692,41.161)(54.883,41.078)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(54.883,41.078)(55.075,40.994)(55.267,40.911)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(55.267,40.911)(55.458,40.828)(55.650,40.745)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(55.650,40.745)(55.842,40.663)(56.033,40.581)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(56.033,40.581)(56.225,40.499)(56.417,40.418)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(56.417,40.418)(56.608,40.337)(56.800,40.255)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(56.800,40.255)(56.992,40.175)(57.183,40.094)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(57.183,40.094)(57.375,40.014)(57.567,39.934)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(57.567,39.934)(57.758,39.855)(57.950,39.775)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(57.950,39.775)(58.142,39.696)(58.333,39.617)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(58.333,39.617)(58.525,39.539)(58.717,39.460)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(58.717,39.460)(58.908,39.382)(59.100,39.304)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(59.100,39.304)(59.292,39.227)(59.483,39.150)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(59.483,39.150)(59.675,39.073)(59.867,38.996)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(59.867,38.996)(60.058,38.919)(60.250,38.843)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(60.250,38.843)(60.442,38.767)(60.633,38.691)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(60.633,38.691)(60.825,38.616)(61.017,38.540)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(61.017,38.540)(61.208,38.465)(61.400,38.391)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(61.400,38.391)(61.592,38.316)(61.783,38.242)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(61.783,38.242)(61.975,38.168)(62.167,38.094)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(62.167,38.094)(62.358,38.021)(62.550,37.947)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(62.550,37.947)(62.742,37.874)(62.933,37.801)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(62.933,37.801)(63.125,37.729)(63.317,37.657)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(63.317,37.657)(63.508,37.585)(63.700,37.513)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(63.700,37.513)(63.892,37.441)(64.083,37.370)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(64.083,37.370)(64.275,37.299)(64.467,37.228)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(64.467,37.228)(64.658,37.157)(64.850,37.087)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(64.850,37.087)(65.042,37.017)(65.233,36.947)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(65.233,36.947)(65.425,36.877)(65.617,36.807)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(65.617,36.807)(65.808,36.738)(66.000,36.669)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(66.000,36.669)(66.192,36.600)(66.383,36.532)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(66.383,36.532)(66.575,36.464)(66.767,36.395)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(66.767,36.395)(66.958,36.328)(67.150,36.260)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(67.150,36.260)(67.342,36.193)(67.533,36.125)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(67.533,36.125)(67.725,36.058)(67.917,35.992)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(67.917,35.992)(68.108,35.925)(68.300,35.859)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(68.300,35.859)(68.492,35.793)(68.683,35.727)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(68.683,35.727)(68.875,35.661)(69.067,35.596)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(69.067,35.596)(69.258,35.531)(69.450,35.465)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(69.450,35.465)(69.642,35.401)(69.833,35.336)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(69.833,35.336)(70.025,35.272)(70.217,35.208)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(70.217,35.208)(70.408,35.144)(70.600,35.080)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(70.600,35.080)(70.792,35.017)(70.983,34.953)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(70.983,34.953)(71.175,34.890)(71.367,34.827)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(71.367,34.827)(71.558,34.765)(71.750,34.702)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(71.750,34.702)(71.942,34.640)(72.133,34.578)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(72.133,34.578)(72.325,34.516)(72.517,34.454)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(72.517,34.454)(72.708,34.393)(72.900,34.332)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(72.900,34.332)(73.092,34.271)(73.283,34.210)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(73.283,34.210)(73.475,34.150)(73.667,34.089)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(73.667,34.089)(73.858,34.029)(74.050,33.969)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(74.050,33.969)(74.242,33.909)(74.433,33.849)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(74.433,33.849)(74.625,33.790)(74.817,33.731)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(74.817,33.731)(75.008,33.672)(75.200,33.613)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(75.200,33.613)(75.392,33.555)(75.583,33.496)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(75.583,33.496)(75.775,33.438)(75.967,33.380)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(75.967,33.380)(76.158,33.322)(76.350,33.264)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(76.350,33.264)(76.542,33.207)(76.733,33.150)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(76.733,33.150)(76.925,33.093)(77.117,33.036)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(77.117,33.036)(77.308,32.979)(77.500,32.922)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(77.500,32.922)(77.692,32.866)(77.883,32.810)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(77.883,32.810)(78.075,32.754)(78.267,32.698)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(78.267,32.698)(78.458,32.643)(78.650,32.587)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(78.650,32.587)(78.842,32.532)(79.033,32.477)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(79.033,32.477)(79.225,32.422)(79.417,32.368)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(79.417,32.368)(79.608,32.313)(79.800,32.259)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(79.800,32.259)(79.992,32.205)(80.183,32.151)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(80.183,32.151)(80.375,32.097)(80.567,32.044)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(80.567,32.044)(80.758,31.990)(80.950,31.937)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(80.950,31.937)(81.142,31.884)(81.333,31.831)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(81.333,31.831)(81.525,31.778)(81.717,31.726)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(81.717,31.726)(81.908,31.674)(82.100,31.621)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(82.100,31.621)(82.292,31.569)(82.483,31.518)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(82.483,31.518)(82.675,31.466)(82.867,31.414)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(82.867,31.414)(83.058,31.363)(83.250,31.312)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(83.250,31.312)(83.442,31.261)(83.633,31.210)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(83.633,31.210)(83.825,31.160)(84.017,31.109)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(84.017,31.109)(84.208,31.059)(84.400,31.009)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(84.400,31.009)(84.592,30.959)(84.783,30.909)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(84.783,30.909)(84.975,30.860)(85.167,30.810)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(85.167,30.810)(85.358,30.761)(85.550,30.712)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(85.550,30.712)(85.742,30.663)(85.933,30.614)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(85.933,30.614)(86.125,30.565)(86.317,30.517)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(86.317,30.517)(86.508,30.469)(86.700,30.420)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(86.700,30.420)(86.892,30.372)(87.083,30.325)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(87.083,30.325)(87.275,30.277)(87.467,30.229)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(87.467,30.229)(87.658,30.182)(87.850,30.135)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(87.850,30.135)(88.042,30.088)(88.233,30.041)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(88.233,30.041)(88.425,29.994)(88.617,29.948)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(88.617,29.948)(88.808,29.901)(89.000,29.855)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(89.000,29.855)(89.192,29.809)(89.383,29.763)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(89.383,29.763)(89.575,29.717)(89.767,29.671)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(89.767,29.671)(89.958,29.626)(90.150,29.581)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(90.150,29.581)(90.342,29.535)(90.533,29.490)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(90.533,29.490)(90.725,29.446)(90.917,29.401)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(90.917,29.401)(91.108,29.356)(91.300,29.312)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(91.300,29.312)(91.492,29.267)(91.683,29.223)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(91.683,29.223)(91.875,29.179)(92.067,29.135)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(92.067,29.135)(92.258,29.092)(92.450,29.048)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(92.450,29.048)(92.642,29.005)(92.833,28.961)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(92.833,28.961)(93.025,28.918)(93.217,28.875)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(93.217,28.875)(93.408,28.832)(93.600,28.790)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(93.600,28.790)(93.792,28.747)(93.983,28.705)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(93.983,28.705)(94.175,28.663)(94.367,28.620)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(94.367,28.620)(94.558,28.578)(94.750,28.536)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(94.750,28.536)(94.942,28.495)(95.133,28.453)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(95.133,28.453)(95.325,28.412)(95.517,28.370)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(95.517,28.370)(95.708,28.329)(95.900,28.288)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(95.900,28.288)(96.092,28.247)(96.283,28.207)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(96.283,28.207)(96.475,28.166)(96.667,28.125)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(96.667,28.125)(96.858,28.085)(97.050,28.045)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(97.050,28.045)(97.242,28.005)(97.433,27.965)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(97.433,27.965)(97.625,27.925)(97.817,27.885)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(97.817,27.885)(98.008,27.846)(98.200,27.806)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(98.200,27.806)(98.392,27.767)(98.583,27.728)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(98.583,27.728)(98.775,27.689)(98.967,27.650)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(98.967,27.650)(99.158,27.611)(99.350,27.573)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(99.350,27.573)(99.542,27.534)(99.733,27.496)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(99.733,27.496)(99.925,27.458)(100.117,27.419)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(100.117,27.419)(100.308,27.381)(100.500,27.343)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(100.500,27.343)(100.692,27.306)(100.883,27.268)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(100.883,27.268)(101.075,27.231)(101.267,27.193)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(101.267,27.193)(101.458,27.156)(101.650,27.119)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(101.650,27.119)(101.842,27.082)(102.033,27.045)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(102.033,27.045)(102.225,27.008)(102.417,26.972)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(102.417,26.972)(102.608,26.935)(102.800,26.899)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(102.800,26.899)(102.992,26.862)(103.183,26.826)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(103.183,26.826)(103.375,26.790)(103.567,26.754)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(103.567,26.754)(103.758,26.719)(103.950,26.683)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(103.950,26.683)(104.142,26.647)(104.333,26.612)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(104.333,26.612)(104.525,26.577)(104.717,26.541)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(104.717,26.541)(104.908,26.506)(105.100,26.471)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(105.100,26.471)(105.292,26.437)(105.483,26.402)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(105.483,26.402)(105.675,26.367)(105.867,26.333)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(105.867,26.333)(106.058,26.298)(106.250,26.264)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(106.250,26.264)(106.442,26.230)(106.633,26.196)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(106.633,26.196)(106.825,26.162)(107.017,26.128)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(107.017,26.128)(107.208,26.094)(107.400,26.061)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(107.400,26.061)(107.592,26.027)(107.783,25.994)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(107.783,25.994)(107.975,25.961)(108.167,25.927)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(108.167,25.927)(108.358,25.895)(108.550,25.862)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(108.550,25.862)(108.742,25.829)(108.933,25.796)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(108.933,25.796)(109.125,25.763)(109.317,25.731)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(109.317,25.731)(109.508,25.699)(109.700,25.666)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(109.700,25.666)(109.892,25.634)(110.083,25.602)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(110.083,25.602)(110.275,25.570)(110.467,25.538)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(110.467,25.538)(110.658,25.507)(110.850,25.475)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(110.850,25.475)(111.042,25.443)(111.233,25.412)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(111.233,25.412)(111.425,25.381)(111.617,25.349)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(111.617,25.349)(111.808,25.318)(112.000,25.287)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(112.000,25.287)(112.192,25.256)(112.383,25.226)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(112.383,25.226)(112.575,25.195)(112.767,25.164)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(112.767,25.164)(112.958,25.134)(113.150,25.103)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(113.150,25.103)(113.342,25.073)(113.533,25.043)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(113.533,25.043)(113.725,25.013)(113.917,24.983)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(113.917,24.983)(114.108,24.953)(114.300,24.923)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(114.300,24.923)(114.492,24.893)(114.683,24.864)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(114.683,24.864)(114.875,24.834)(115.067,24.805)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(115.067,24.805)(115.258,24.776)(115.450,24.746)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(115.450,24.746)(115.642,24.717)(115.833,24.688)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(115.833,24.688)(116.025,24.659)(116.217,24.631)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(116.217,24.631)(116.408,24.602)(116.600,24.573)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(116.600,24.573)(116.792,24.545)(116.983,24.516)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(116.983,24.516)(117.175,24.488)(117.367,24.460)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(117.367,24.460)(117.558,24.432)(117.750,24.403)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(117.750,24.403)(117.942,24.376)(118.133,24.348)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(118.133,24.348)(118.325,24.320)(118.517,24.292)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(118.517,24.292)(118.708,24.265)(118.900,24.237)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(118.900,24.237)(119.092,24.210)(119.283,24.182)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(119.283,24.182)(119.475,24.155)(119.667,24.128)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(119.667,24.128)(119.858,24.101)(120.050,24.074)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(120.050,24.074)(120.242,24.047)(120.433,24.020)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(120.433,24.020)(120.625,23.994)(120.817,23.967)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(120.817,23.967)(121.008,23.941)(121.200,23.914)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(121.200,23.914)(121.392,23.888)(121.583,23.861)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(121.583,23.861)(121.775,23.835)(121.967,23.809)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(121.967,23.809)(122.158,23.783)(122.350,23.757)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(122.350,23.757)(122.542,23.732)(122.733,23.706)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(122.733,23.706)(122.925,23.680)(123.117,23.655)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(123.117,23.655)(123.308,23.629)(123.500,23.604)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(123.500,23.604)(123.692,23.578)(123.883,23.553)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(123.883,23.553)(124.075,23.528)(124.267,23.503)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(124.267,23.503)(124.458,23.478)(124.650,23.453)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(124.650,23.453)(124.842,23.428)(125.033,23.404)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(125.033,23.404)(125.225,23.379)(125.417,23.354)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(125.417,23.354)(125.608,23.330)(125.800,23.306)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(125.800,23.306)(125.992,23.281)(126.183,23.257)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(126.183,23.257)(126.375,23.233)(126.567,23.209)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(126.567,23.209)(126.758,23.185)(126.950,23.161)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(126.950,23.161)(127.142,23.137)(127.333,23.113)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(127.333,23.113)(127.525,23.090)(127.717,23.066)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(127.717,23.066)(127.908,23.043)(128.100,23.019)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(128.100,23.019)(128.292,22.996)(128.483,22.973)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(128.483,22.973)(128.675,22.949)(128.867,22.926)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(128.867,22.926)(129.058,22.903)(129.250,22.880)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(129.250,22.880)(129.442,22.857)(129.633,22.834)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(129.633,22.834)(129.825,22.812)(130.017,22.789)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(130.017,22.789)(130.208,22.766)(130.400,22.744)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(130.400,22.744)(130.592,22.722)(130.783,22.699)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(130.783,22.699)(130.975,22.677)(131.167,22.655)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(131.167,22.655)(131.358,22.632)(131.550,22.610)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(131.550,22.610)(131.742,22.588)(131.933,22.566)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(131.933,22.566)(132.125,22.545)(132.317,22.523)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(132.317,22.523)(132.508,22.501)(132.700,22.479)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(132.700,22.479)(132.892,22.458)(133.083,22.436)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(133.083,22.436)(133.275,22.415)(133.467,22.394)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(133.467,22.394)(133.658,22.372)(133.850,22.351)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(133.850,22.351)(134.042,22.330)(134.233,22.309)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(134.233,22.309)(134.425,22.288)(134.617,22.267)}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(134.617,22.267)(134.808,22.246)(135.000,22.225)}%
+\put(112.000,40.000){\makebox(0,0)[c]{\scriptsize \textcolor{CourseBlue}{$\theta=0^\circ$}}}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(20.000,62.000)(20.192,61.695)(20.383,61.391)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(20.383,61.391)(20.575,61.090)(20.767,60.790)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(20.767,60.790)(20.958,60.493)(21.150,60.196)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(21.150,60.196)(21.342,59.904)(21.533,59.611)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(21.533,59.611)(21.725,59.322)(21.917,59.033)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(21.917,59.033)(22.108,58.748)(22.300,58.463)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(22.300,58.463)(22.492,58.182)(22.683,57.901)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(22.683,57.901)(22.875,57.623)(23.067,57.346)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(23.067,57.346)(23.258,57.072)(23.450,56.798)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(23.450,56.798)(23.642,56.528)(23.833,56.258)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(23.833,56.258)(24.025,55.991)(24.217,55.725)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(24.217,55.725)(24.408,55.462)(24.600,55.199)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(24.600,55.199)(24.792,54.939)(24.983,54.679)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(24.983,54.679)(25.175,54.423)(25.367,54.167)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(25.367,54.167)(25.558,53.914)(25.750,53.662)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(25.750,53.662)(25.942,53.412)(26.133,53.163)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(26.133,53.163)(26.325,52.917)(26.517,52.671)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(26.517,52.671)(26.708,52.428)(26.900,52.185)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(26.900,52.185)(27.092,51.945)(27.283,51.706)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(27.283,51.706)(27.475,51.469)(27.667,51.233)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(27.667,51.233)(27.858,50.999)(28.050,50.766)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(28.050,50.766)(28.242,50.536)(28.433,50.306)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(28.433,50.306)(28.625,50.078)(28.817,49.851)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(28.817,49.851)(29.008,49.627)(29.200,49.403)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(29.200,49.403)(29.392,49.182)(29.583,48.960)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(29.583,48.960)(29.775,48.742)(29.967,48.524)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(29.967,48.524)(30.158,48.308)(30.350,48.093)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(30.350,48.093)(30.542,47.881)(30.733,47.668)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(30.733,47.668)(30.925,47.458)(31.117,47.249)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(31.117,47.249)(31.308,47.042)(31.500,46.835)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(31.500,46.835)(31.692,46.631)(31.883,46.426)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(31.883,46.426)(32.075,46.225)(32.267,46.023)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(32.267,46.023)(32.458,45.825)(32.650,45.626)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(32.650,45.626)(32.842,45.429)(33.033,45.233)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(33.033,45.233)(33.225,45.040)(33.417,44.846)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(33.417,44.846)(33.608,44.655)(33.800,44.464)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(33.800,44.464)(33.992,44.276)(34.183,44.087)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(34.183,44.087)(34.375,43.901)(34.567,43.715)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(34.567,43.715)(34.758,43.531)(34.950,43.348)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(34.950,43.348)(35.142,43.167)(35.333,42.986)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(35.333,42.986)(35.525,42.807)(35.717,42.628)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(35.717,42.628)(35.908,42.452)(36.100,42.276)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(36.100,42.276)(36.292,42.102)(36.483,41.928)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(36.483,41.928)(36.675,41.756)(36.867,41.584)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(36.867,41.584)(37.058,41.415)(37.250,41.245)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(37.250,41.245)(37.442,41.078)(37.633,40.911)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(37.633,40.911)(37.825,40.746)(38.017,40.581)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(38.017,40.581)(38.208,40.418)(38.400,40.255)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(38.400,40.255)(38.592,40.095)(38.783,39.934)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(38.783,39.934)(38.975,39.776)(39.167,39.617)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(39.167,39.617)(39.358,39.461)(39.550,39.304)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(39.550,39.304)(39.742,39.150)(39.933,38.996)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(39.933,38.996)(40.125,38.843)(40.317,38.691)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(40.317,38.691)(40.508,38.541)(40.700,38.391)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(40.700,38.391)(40.892,38.242)(41.083,38.094)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(41.083,38.094)(41.275,37.948)(41.467,37.801)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(41.467,37.801)(41.658,37.657)(41.850,37.513)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(41.850,37.513)(42.042,37.370)(42.233,37.228)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(42.233,37.228)(42.425,37.087)(42.617,36.947)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(42.617,36.947)(42.808,36.808)(43.000,36.669)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(43.000,36.669)(43.192,36.532)(43.383,36.395)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(43.383,36.395)(43.575,36.260)(43.767,36.125)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(43.767,36.125)(43.958,35.992)(44.150,35.859)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(44.150,35.859)(44.342,35.727)(44.533,35.596)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(44.533,35.596)(44.725,35.466)(44.917,35.336)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(44.917,35.336)(45.108,35.208)(45.300,35.080)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(45.300,35.080)(45.492,34.954)(45.683,34.827)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(45.683,34.827)(45.875,34.703)(46.067,34.578)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(46.067,34.578)(46.258,34.455)(46.450,34.332)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(46.450,34.332)(46.642,34.210)(46.833,34.089)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(46.833,34.089)(47.025,33.969)(47.217,33.849)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(47.217,33.849)(47.408,33.731)(47.600,33.613)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(47.600,33.613)(47.792,33.496)(47.983,33.380)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(47.983,33.380)(48.175,33.265)(48.367,33.150)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(48.367,33.150)(48.558,33.036)(48.750,32.922)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(48.750,32.922)(48.942,32.810)(49.133,32.698)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(49.133,32.698)(49.325,32.588)(49.517,32.477)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(49.517,32.477)(49.708,32.368)(49.900,32.259)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(49.900,32.259)(50.092,32.151)(50.283,32.044)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(50.283,32.044)(50.475,31.937)(50.667,31.831)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(50.667,31.831)(50.858,31.726)(51.050,31.621)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(51.050,31.621)(51.242,31.518)(51.433,31.414)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(51.433,31.414)(51.625,31.312)(51.817,31.210)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(51.817,31.210)(52.008,31.110)(52.200,31.009)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(52.200,31.009)(52.392,30.909)(52.583,30.810)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(52.583,30.810)(52.775,30.712)(52.967,30.614)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(52.967,30.614)(53.158,30.517)(53.350,30.420)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(53.350,30.420)(53.542,30.325)(53.733,30.229)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(53.733,30.229)(53.925,30.135)(54.117,30.041)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(54.117,30.041)(54.308,29.948)(54.500,29.855)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(54.500,29.855)(54.692,29.763)(54.883,29.671)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(54.883,29.671)(55.075,29.581)(55.267,29.490)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(55.267,29.490)(55.458,29.401)(55.650,29.312)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(55.650,29.312)(55.842,29.224)(56.033,29.135)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(56.033,29.135)(56.225,29.048)(56.417,28.961)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(56.417,28.961)(56.608,28.876)(56.800,28.790)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(56.800,28.790)(56.992,28.705)(57.183,28.620)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(57.183,28.620)(57.375,28.537)(57.567,28.453)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(57.567,28.453)(57.758,28.371)(57.950,28.288)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(57.950,28.288)(58.142,28.207)(58.333,28.125)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(58.333,28.125)(58.525,28.045)(58.717,27.965)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(58.717,27.965)(58.908,27.886)(59.100,27.806)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(59.100,27.806)(59.292,27.728)(59.483,27.650)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(59.483,27.650)(59.675,27.573)(59.867,27.496)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(59.867,27.496)(60.058,27.420)(60.250,27.343)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(60.250,27.343)(60.442,27.268)(60.633,27.193)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(60.633,27.193)(60.825,27.119)(61.017,27.045)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(61.017,27.045)(61.208,26.972)(61.400,26.899)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(61.400,26.899)(61.592,26.827)(61.783,26.754)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(61.783,26.754)(61.975,26.683)(62.167,26.612)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(62.167,26.612)(62.358,26.542)(62.550,26.471)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(62.550,26.471)(62.742,26.402)(62.933,26.333)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(62.933,26.333)(63.125,26.264)(63.317,26.196)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(63.317,26.196)(63.508,26.128)(63.700,26.061)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(63.700,26.061)(63.892,25.994)(64.083,25.927)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.083,25.927)(64.275,25.862)(64.467,25.796)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.467,25.796)(64.658,25.731)(64.850,25.666)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(64.850,25.666)(65.042,25.602)(65.233,25.538)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.233,25.538)(65.425,25.475)(65.617,25.412)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(65.617,25.412)(65.808,25.350)(66.000,25.287)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.000,25.287)(66.192,25.226)(66.383,25.164)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.383,25.164)(66.575,25.104)(66.767,25.043)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(66.767,25.043)(66.958,24.983)(67.150,24.923)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(67.150,24.923)(67.342,24.864)(67.533,24.805)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(67.533,24.805)(67.725,24.747)(67.917,24.688)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(67.917,24.688)(68.108,24.631)(68.300,24.573)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(68.300,24.573)(68.492,24.516)(68.683,24.460)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(68.683,24.460)(68.875,24.404)(69.067,24.348)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(69.067,24.348)(69.258,24.292)(69.450,24.237)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(69.450,24.237)(69.642,24.182)(69.833,24.128)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(69.833,24.128)(70.025,24.074)(70.217,24.020)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(70.217,24.020)(70.408,23.967)(70.600,23.914)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(70.600,23.914)(70.792,23.862)(70.983,23.809)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(70.983,23.809)(71.175,23.758)(71.367,23.706)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(71.367,23.706)(71.558,23.655)(71.750,23.604)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(71.750,23.604)(71.942,23.553)(72.133,23.503)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(72.133,23.503)(72.325,23.453)(72.517,23.404)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(72.517,23.404)(72.708,23.355)(72.900,23.306)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(72.900,23.306)(73.092,23.257)(73.283,23.209)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(73.283,23.209)(73.475,23.161)(73.667,23.113)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(73.667,23.113)(73.858,23.066)(74.050,23.019)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(74.050,23.019)(74.242,22.973)(74.433,22.926)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(74.433,22.926)(74.625,22.880)(74.817,22.834)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(74.817,22.834)(75.008,22.789)(75.200,22.744)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(75.200,22.744)(75.392,22.699)(75.583,22.655)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(75.583,22.655)(75.775,22.611)(75.967,22.566)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(75.967,22.566)(76.158,22.523)(76.350,22.479)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(76.350,22.479)(76.542,22.437)(76.733,22.394)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(76.733,22.394)(76.925,22.351)(77.117,22.309)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(77.117,22.309)(77.308,22.267)(77.500,22.225)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(77.500,22.225)(77.692,22.184)(77.883,22.143)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(77.883,22.143)(78.075,22.102)(78.267,22.062)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(78.267,22.062)(78.458,22.021)(78.650,21.981)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(78.650,21.981)(78.842,21.942)(79.033,21.902)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(79.033,21.902)(79.225,21.863)(79.417,21.824)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(79.417,21.824)(79.608,21.785)(79.800,21.747)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(79.800,21.747)(79.992,21.709)(80.183,21.671)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(80.183,21.671)(80.375,21.633)(80.567,21.596)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(80.567,21.596)(80.758,21.559)(80.950,21.521)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(80.950,21.521)(81.142,21.485)(81.333,21.448)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(81.333,21.448)(81.525,21.412)(81.717,21.376)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(81.717,21.376)(81.908,21.341)(82.100,21.305)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(82.100,21.305)(82.292,21.270)(82.483,21.235)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(82.483,21.235)(82.675,21.200)(82.867,21.165)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(82.867,21.165)(83.058,21.131)(83.250,21.097)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(83.250,21.097)(83.442,21.063)(83.633,21.029)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(83.633,21.029)(83.825,20.996)(84.017,20.963)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(84.017,20.963)(84.208,20.930)(84.400,20.897)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(84.400,20.897)(84.592,20.865)(84.783,20.832)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(84.783,20.832)(84.975,20.800)(85.167,20.768)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(85.167,20.768)(85.358,20.737)(85.550,20.705)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(85.550,20.705)(85.742,20.674)(85.933,20.643)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(85.933,20.643)(86.125,20.612)(86.317,20.581)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(86.317,20.581)(86.508,20.551)(86.700,20.521)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(86.700,20.521)(86.892,20.491)(87.083,20.461)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(87.083,20.461)(87.275,20.431)(87.467,20.402)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(87.467,20.402)(87.658,20.372)(87.850,20.343)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(87.850,20.343)(88.042,20.315)(88.233,20.286)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(88.233,20.286)(88.425,20.257)(88.617,20.229)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(88.617,20.229)(88.808,20.201)(89.000,20.173)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(89.000,20.173)(89.192,20.145)(89.383,20.118)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(89.383,20.118)(89.575,20.090)(89.767,20.063)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(89.767,20.063)(89.958,20.036)(90.150,20.009)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(90.150,20.009)(90.342,19.983)(90.533,19.956)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(90.533,19.956)(90.725,19.930)(90.917,19.904)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(90.917,19.904)(91.108,19.878)(91.300,19.852)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(91.300,19.852)(91.492,19.827)(91.683,19.801)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(91.683,19.801)(91.875,19.776)(92.067,19.751)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(92.067,19.751)(92.258,19.726)(92.450,19.701)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(92.450,19.701)(92.642,19.677)(92.833,19.652)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(92.833,19.652)(93.025,19.628)(93.217,19.604)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(93.217,19.604)(93.408,19.580)(93.600,19.556)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(93.600,19.556)(93.792,19.532)(93.983,19.509)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(93.983,19.509)(94.175,19.486)(94.367,19.462)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(94.367,19.462)(94.558,19.440)(94.750,19.417)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(94.750,19.417)(94.942,19.394)(95.133,19.371)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(95.133,19.371)(95.325,19.349)(95.517,19.327)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(95.517,19.327)(95.708,19.305)(95.900,19.283)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(95.900,19.283)(96.092,19.261)(96.283,19.239)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(96.283,19.239)(96.475,19.218)(96.667,19.196)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(96.667,19.196)(96.858,19.175)(97.050,19.154)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(97.050,19.154)(97.242,19.133)(97.433,19.112)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(97.433,19.112)(97.625,19.092)(97.817,19.071)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(97.817,19.071)(98.008,19.051)(98.200,19.030)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(98.200,19.030)(98.392,19.010)(98.583,18.990)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(98.583,18.990)(98.775,18.970)(98.967,18.951)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(98.967,18.951)(99.158,18.931)(99.350,18.911)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(99.350,18.911)(99.542,18.892)(99.733,18.873)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(99.733,18.873)(99.925,18.854)(100.117,18.835)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(100.117,18.835)(100.308,18.816)(100.500,18.797)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(100.500,18.797)(100.692,18.779)(100.883,18.760)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(100.883,18.760)(101.075,18.742)(101.267,18.724)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(101.267,18.724)(101.458,18.706)(101.650,18.688)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(101.650,18.688)(101.842,18.670)(102.033,18.652)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(102.033,18.652)(102.225,18.634)(102.417,18.617)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(102.417,18.617)(102.608,18.600)(102.800,18.582)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(102.800,18.582)(102.992,18.565)(103.183,18.548)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(103.183,18.548)(103.375,18.531)(103.567,18.514)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(103.567,18.514)(103.758,18.498)(103.950,18.481)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(103.950,18.481)(104.142,18.465)(104.333,18.448)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(104.333,18.448)(104.525,18.432)(104.717,18.416)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(104.717,18.416)(104.908,18.400)(105.100,18.384)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(105.100,18.384)(105.292,18.368)(105.483,18.352)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(105.483,18.352)(105.675,18.337)(105.867,18.321)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(105.867,18.321)(106.058,18.306)(106.250,18.290)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(106.250,18.290)(106.442,18.275)(106.633,18.260)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(106.633,18.260)(106.825,18.245)(107.017,18.230)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(107.017,18.230)(107.208,18.215)(107.400,18.200)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(107.400,18.200)(107.592,18.186)(107.783,18.171)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(107.783,18.171)(107.975,18.157)(108.167,18.143)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(108.167,18.143)(108.358,18.128)(108.550,18.114)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(108.550,18.114)(108.742,18.100)(108.933,18.086)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(108.933,18.086)(109.125,18.072)(109.317,18.058)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(109.317,18.058)(109.508,18.045)(109.700,18.031)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(109.700,18.031)(109.892,18.018)(110.083,18.004)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(110.083,18.004)(110.275,17.991)(110.467,17.978)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(110.467,17.978)(110.658,17.965)(110.850,17.952)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(110.850,17.952)(111.042,17.939)(111.233,17.926)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(111.233,17.926)(111.425,17.913)(111.617,17.900)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(111.617,17.900)(111.808,17.888)(112.000,17.875)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(112.000,17.875)(112.192,17.863)(112.383,17.850)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(112.383,17.850)(112.575,17.838)(112.767,17.826)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(112.767,17.826)(112.958,17.814)(113.150,17.802)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(113.150,17.802)(113.342,17.790)(113.533,17.778)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(113.533,17.778)(113.725,17.766)(113.917,17.754)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(113.917,17.754)(114.108,17.743)(114.300,17.731)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(114.300,17.731)(114.492,17.719)(114.683,17.708)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(114.683,17.708)(114.875,17.697)(115.067,17.685)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(115.067,17.685)(115.258,17.674)(115.450,17.663)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(115.450,17.663)(115.642,17.652)(115.833,17.641)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(115.833,17.641)(116.025,17.630)(116.217,17.619)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(116.217,17.619)(116.408,17.609)(116.600,17.598)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(116.600,17.598)(116.792,17.587)(116.983,17.577)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(116.983,17.577)(117.175,17.566)(117.367,17.556)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(117.367,17.556)(117.558,17.545)(117.750,17.535)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(117.750,17.535)(117.942,17.525)(118.133,17.515)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(118.133,17.515)(118.325,17.505)(118.517,17.495)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(118.517,17.495)(118.708,17.485)(118.900,17.475)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(118.900,17.475)(119.092,17.465)(119.283,17.455)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(119.283,17.455)(119.475,17.446)(119.667,17.436)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(119.667,17.436)(119.858,17.427)(120.050,17.417)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(120.050,17.417)(120.242,17.408)(120.433,17.398)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(120.433,17.398)(120.625,17.389)(120.817,17.380)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(120.817,17.380)(121.008,17.371)(121.200,17.362)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(121.200,17.362)(121.392,17.353)(121.583,17.344)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(121.583,17.344)(121.775,17.335)(121.967,17.326)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(121.967,17.326)(122.158,17.317)(122.350,17.308)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(122.350,17.308)(122.542,17.300)(122.733,17.291)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(122.733,17.291)(122.925,17.282)(123.117,17.274)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(123.117,17.274)(123.308,17.265)(123.500,17.257)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(123.500,17.257)(123.692,17.249)(123.883,17.240)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(123.883,17.240)(124.075,17.232)(124.267,17.224)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(124.267,17.224)(124.458,17.216)(124.650,17.208)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(124.650,17.208)(124.842,17.200)(125.033,17.192)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(125.033,17.192)(125.225,17.184)(125.417,17.176)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(125.417,17.176)(125.608,17.168)(125.800,17.160)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(125.800,17.160)(125.992,17.153)(126.183,17.145)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(126.183,17.145)(126.375,17.137)(126.567,17.130)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(126.567,17.130)(126.758,17.122)(126.950,17.115)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(126.950,17.115)(127.142,17.107)(127.333,17.100)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(127.333,17.100)(127.525,17.093)(127.717,17.085)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(127.717,17.085)(127.908,17.078)(128.100,17.071)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(128.100,17.071)(128.292,17.064)(128.483,17.057)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(128.483,17.057)(128.675,17.050)(128.867,17.043)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(128.867,17.043)(129.058,17.036)(129.250,17.029)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(129.250,17.029)(129.442,17.022)(129.633,17.015)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(129.633,17.015)(129.825,17.009)(130.017,17.002)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(130.017,17.002)(130.208,16.995)(130.400,16.989)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(130.400,16.989)(130.592,16.982)(130.783,16.976)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(130.783,16.976)(130.975,16.969)(131.167,16.963)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(131.167,16.963)(131.358,16.956)(131.550,16.950)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(131.550,16.950)(131.742,16.944)(131.933,16.937)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(131.933,16.937)(132.125,16.931)(132.317,16.925)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(132.317,16.925)(132.508,16.919)(132.700,16.913)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(132.700,16.913)(132.892,16.907)(133.083,16.901)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(133.083,16.901)(133.275,16.895)(133.467,16.889)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(133.467,16.889)(133.658,16.883)(133.850,16.877)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(133.850,16.877)(134.042,16.871)(134.233,16.865)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(134.233,16.865)(134.425,16.860)(134.617,16.854)}%
+{\color{CourseGreen}\linethickness{.7pt}\qbezier(134.617,16.854)(134.808,16.848)(135.000,16.843)}%
+\put(89.000,25.000){\makebox(0,0)[c]{\scriptsize \textcolor{CourseGreen}{$\theta=60^\circ$}}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(20.000,62.000)(20.192,61.415)(20.383,60.830)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(20.383,60.830)(20.575,60.260)(20.767,59.690)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(20.767,59.690)(20.958,59.135)(21.150,58.579)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(21.150,58.579)(21.342,58.038)(21.533,57.497)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(21.533,57.497)(21.725,56.969)(21.917,56.441)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(21.917,56.441)(22.108,55.927)(22.300,55.413)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(22.300,55.413)(22.492,54.912)(22.683,54.411)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(22.683,54.411)(22.875,53.922)(23.067,53.434)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(23.067,53.434)(23.258,52.958)(23.450,52.482)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(23.450,52.482)(23.642,52.018)(23.833,51.554)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(23.833,51.554)(24.025,51.102)(24.217,50.650)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(24.217,50.650)(24.408,50.210)(24.600,49.769)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(24.600,49.769)(24.792,49.340)(24.983,48.910)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(24.983,48.910)(25.175,48.492)(25.367,48.073)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(25.367,48.073)(25.558,47.666)(25.750,47.258)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(25.750,47.258)(25.942,46.860)(26.133,46.463)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(26.133,46.463)(26.325,46.076)(26.517,45.688)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(26.517,45.688)(26.708,45.311)(26.900,44.933)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(26.900,44.933)(27.092,44.566)(27.283,44.198)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(27.283,44.198)(27.475,43.839)(27.667,43.481)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(27.667,43.481)(27.858,43.131)(28.050,42.782)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(28.050,42.782)(28.242,42.441)(28.433,42.101)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(28.433,42.101)(28.625,41.769)(28.817,41.437)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(28.817,41.437)(29.008,41.114)(29.200,40.790)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(29.200,40.790)(29.392,40.475)(29.583,40.160)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(29.583,40.160)(29.775,39.853)(29.967,39.545)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(29.967,39.545)(30.158,39.246)(30.350,38.947)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(30.350,38.947)(30.542,38.655)(30.733,38.363)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(30.733,38.363)(30.925,38.079)(31.117,37.795)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(31.117,37.795)(31.308,37.517)(31.500,37.240)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(31.500,37.240)(31.692,36.970)(31.883,36.700)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(31.883,36.700)(32.075,36.437)(32.267,36.174)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(32.267,36.174)(32.458,35.917)(32.650,35.661)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(32.650,35.661)(32.842,35.411)(33.033,35.161)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(33.033,35.161)(33.225,34.917)(33.417,34.674)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(33.417,34.674)(33.608,34.436)(33.800,34.199)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(33.800,34.199)(33.992,33.967)(34.183,33.736)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(34.183,33.736)(34.375,33.510)(34.567,33.285)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(34.567,33.285)(34.758,33.065)(34.950,32.845)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(34.950,32.845)(35.142,32.631)(35.333,32.417)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(35.333,32.417)(35.525,32.208)(35.717,32.000)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(35.717,32.000)(35.908,31.796)(36.100,31.593)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(36.100,31.593)(36.292,31.394)(36.483,31.196)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(36.483,31.196)(36.675,31.003)(36.867,30.810)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(36.867,30.810)(37.058,30.621)(37.250,30.433)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(37.250,30.433)(37.442,30.250)(37.633,30.066)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(37.633,30.066)(37.825,29.887)(38.017,29.708)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(38.017,29.708)(38.208,29.534)(38.400,29.360)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(38.400,29.360)(38.592,29.190)(38.783,29.020)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(38.783,29.020)(38.975,28.855)(39.167,28.689)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(39.167,28.689)(39.358,28.528)(39.550,28.366)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(39.550,28.366)(39.742,28.209)(39.933,28.052)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(39.933,28.052)(40.125,27.899)(40.317,27.745)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(40.317,27.745)(40.508,27.596)(40.700,27.447)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(40.700,27.447)(40.892,27.301)(41.083,27.156)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(41.083,27.156)(41.275,27.014)(41.467,26.872)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(41.467,26.872)(41.658,26.734)(41.850,26.596)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(41.850,26.596)(42.042,26.461)(42.233,26.326)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(42.233,26.326)(42.425,26.195)(42.617,26.064)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(42.617,26.064)(42.808,25.936)(43.000,25.808)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(43.000,25.808)(43.192,25.683)(43.383,25.558)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(43.383,25.558)(43.575,25.437)(43.767,25.315)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(43.767,25.315)(43.958,25.197)(44.150,25.078)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(44.150,25.078)(44.342,24.963)(44.533,24.847)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(44.533,24.847)(44.725,24.735)(44.917,24.622)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(44.917,24.622)(45.108,24.513)(45.300,24.403)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(45.300,24.403)(45.492,24.296)(45.683,24.190)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(45.683,24.190)(45.875,24.085)(46.067,23.981)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(46.067,23.981)(46.258,23.880)(46.450,23.778)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(46.450,23.778)(46.642,23.679)(46.833,23.581)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(46.833,23.581)(47.025,23.484)(47.217,23.388)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(47.217,23.388)(47.408,23.294)(47.600,23.200)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(47.600,23.200)(47.792,23.108)(47.983,23.017)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(47.983,23.017)(48.175,22.928)(48.367,22.838)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(48.367,22.838)(48.558,22.751)(48.750,22.664)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(48.750,22.664)(48.942,22.580)(49.133,22.495)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(49.133,22.495)(49.325,22.412)(49.517,22.330)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(49.517,22.330)(49.708,22.249)(49.900,22.169)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(49.900,22.169)(50.092,22.090)(50.283,22.012)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(50.283,22.012)(50.475,21.936)(50.667,21.859)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(50.667,21.859)(50.858,21.785)(51.050,21.710)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(51.050,21.710)(51.242,21.638)(51.433,21.565)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(51.433,21.565)(51.625,21.494)(51.817,21.423)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(51.817,21.423)(52.008,21.354)(52.200,21.286)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(52.200,21.286)(52.392,21.218)(52.583,21.151)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(52.583,21.151)(52.775,21.086)(52.967,21.020)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(52.967,21.020)(53.158,20.956)(53.350,20.892)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(53.350,20.892)(53.542,20.830)(53.733,20.768)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(53.733,20.768)(53.925,20.707)(54.117,20.647)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(54.117,20.647)(54.308,20.588)(54.500,20.529)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(54.500,20.529)(54.692,20.471)(54.883,20.413)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(54.883,20.413)(55.075,20.357)(55.267,20.301)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(55.267,20.301)(55.458,20.247)(55.650,20.192)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(55.650,20.192)(55.842,20.139)(56.033,20.085)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(56.033,20.085)(56.225,20.033)(56.417,19.981)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(56.417,19.981)(56.608,19.931)(56.800,19.880)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(56.800,19.880)(56.992,19.831)(57.183,19.781)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(57.183,19.781)(57.375,19.733)(57.567,19.685)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(57.567,19.685)(57.758,19.638)(57.950,19.592)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(57.950,19.592)(58.142,19.546)(58.333,19.500)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(58.333,19.500)(58.525,19.456)(58.717,19.411)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(58.717,19.411)(58.908,19.368)(59.100,19.325)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(59.100,19.325)(59.292,19.282)(59.483,19.240)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(59.483,19.240)(59.675,19.199)(59.867,19.158)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(59.867,19.158)(60.058,19.117)(60.250,19.077)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(60.250,19.077)(60.442,19.038)(60.633,18.999)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(60.633,18.999)(60.825,18.961)(61.017,18.923)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(61.017,18.923)(61.208,18.886)(61.400,18.848)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(61.400,18.848)(61.592,18.812)(61.783,18.776)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(61.783,18.776)(61.975,18.741)(62.167,18.705)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(62.167,18.705)(62.358,18.671)(62.550,18.637)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(62.550,18.637)(62.742,18.603)(62.933,18.570)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(62.933,18.570)(63.125,18.537)(63.317,18.504)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(63.317,18.504)(63.508,18.472)(63.700,18.441)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(63.700,18.441)(63.892,18.410)(64.083,18.378)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(64.083,18.378)(64.275,18.348)(64.467,18.318)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(64.467,18.318)(64.658,18.289)(64.850,18.259)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(64.850,18.259)(65.042,18.230)(65.233,18.202)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(65.233,18.202)(65.425,18.174)(65.617,18.146)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(65.617,18.146)(65.808,18.118)(66.000,18.091)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(66.000,18.091)(66.192,18.064)(66.383,18.038)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(66.383,18.038)(66.575,18.012)(66.767,17.986)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(66.767,17.986)(66.958,17.961)(67.150,17.936)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(67.150,17.936)(67.342,17.911)(67.533,17.886)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(67.533,17.886)(67.725,17.862)(67.917,17.838)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(67.917,17.838)(68.108,17.815)(68.300,17.792)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(68.300,17.792)(68.492,17.769)(68.683,17.746)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(68.683,17.746)(68.875,17.724)(69.067,17.702)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(69.067,17.702)(69.258,17.680)(69.450,17.658)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(69.450,17.658)(69.642,17.637)(69.833,17.616)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(69.833,17.616)(70.025,17.596)(70.217,17.575)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(70.217,17.575)(70.408,17.555)(70.600,17.535)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(70.600,17.535)(70.792,17.516)(70.983,17.496)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(70.983,17.496)(71.175,17.477)(71.367,17.458)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(71.367,17.458)(71.558,17.439)(71.750,17.421)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(71.750,17.421)(71.942,17.403)(72.133,17.385)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(72.133,17.385)(72.325,17.367)(72.517,17.350)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(72.517,17.350)(72.708,17.332)(72.900,17.315)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(72.900,17.315)(73.092,17.299)(73.283,17.282)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(73.283,17.282)(73.475,17.266)(73.667,17.249)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(73.667,17.249)(73.858,17.233)(74.050,17.217)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(74.050,17.217)(74.242,17.202)(74.433,17.186)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(74.433,17.186)(74.625,17.171)(74.817,17.156)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(74.817,17.156)(75.008,17.142)(75.200,17.127)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(75.200,17.127)(75.392,17.113)(75.583,17.098)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(75.583,17.098)(75.775,17.084)(75.967,17.070)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(75.967,17.070)(76.158,17.057)(76.350,17.043)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(76.350,17.043)(76.542,17.030)(76.733,17.017)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(76.733,17.017)(76.925,17.004)(77.117,16.991)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(77.117,16.991)(77.308,16.978)(77.500,16.966)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(77.500,16.966)(77.692,16.953)(77.883,16.941)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(77.883,16.941)(78.075,16.929)(78.267,16.917)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(78.267,16.917)(78.458,16.905)(78.650,16.894)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(78.650,16.894)(78.842,16.882)(79.033,16.871)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(79.033,16.871)(79.225,16.860)(79.417,16.849)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(79.417,16.849)(79.608,16.838)(79.800,16.827)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(79.800,16.827)(79.992,16.817)(80.183,16.806)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(80.183,16.806)(80.375,16.796)(80.567,16.786)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(80.567,16.786)(80.758,16.776)(80.950,16.766)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(80.950,16.766)(81.142,16.756)(81.333,16.746)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(81.333,16.746)(81.525,16.737)(81.717,16.727)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(81.717,16.727)(81.908,16.718)(82.100,16.709)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(82.100,16.709)(82.292,16.700)(82.483,16.691)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(82.483,16.691)(82.675,16.682)(82.867,16.673)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(82.867,16.673)(83.058,16.665)(83.250,16.656)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(83.250,16.656)(83.442,16.648)(83.633,16.639)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(83.633,16.639)(83.825,16.631)(84.017,16.623)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(84.017,16.623)(84.208,16.615)(84.400,16.607)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(84.400,16.607)(84.592,16.600)(84.783,16.592)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(84.783,16.592)(84.975,16.584)(85.167,16.577)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(85.167,16.577)(85.358,16.569)(85.550,16.562)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(85.550,16.562)(85.742,16.555)(85.933,16.548)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(85.933,16.548)(86.125,16.541)(86.317,16.534)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(86.317,16.534)(86.508,16.527)(86.700,16.520)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(86.700,16.520)(86.892,16.514)(87.083,16.507)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(87.083,16.507)(87.275,16.501)(87.467,16.494)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(87.467,16.494)(87.658,16.488)(87.850,16.482)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(87.850,16.482)(88.042,16.476)(88.233,16.469)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(88.233,16.469)(88.425,16.463)(88.617,16.457)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(88.617,16.457)(88.808,16.452)(89.000,16.446)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(89.000,16.446)(89.192,16.440)(89.383,16.434)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(89.383,16.434)(89.575,16.429)(89.767,16.423)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(89.767,16.423)(89.958,16.418)(90.150,16.413)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(90.150,16.413)(90.342,16.407)(90.533,16.402)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(90.533,16.402)(90.725,16.397)(90.917,16.392)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(90.917,16.392)(91.108,16.387)(91.300,16.382)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(91.300,16.382)(91.492,16.377)(91.683,16.372)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(91.683,16.372)(91.875,16.368)(92.067,16.363)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(92.067,16.363)(92.258,16.358)(92.450,16.354)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(92.450,16.354)(92.642,16.349)(92.833,16.345)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(92.833,16.345)(93.025,16.340)(93.217,16.336)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(93.217,16.336)(93.408,16.332)(93.600,16.327)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(93.600,16.327)(93.792,16.323)(93.983,16.319)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(93.983,16.319)(94.175,16.315)(94.367,16.311)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(94.367,16.311)(94.558,16.307)(94.750,16.303)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(94.750,16.303)(94.942,16.299)(95.133,16.295)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(95.133,16.295)(95.325,16.291)(95.517,16.288)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(95.517,16.288)(95.708,16.284)(95.900,16.280)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(95.900,16.280)(96.092,16.277)(96.283,16.273)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(96.283,16.273)(96.475,16.270)(96.667,16.266)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(96.667,16.266)(96.858,16.263)(97.050,16.260)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(97.050,16.260)(97.242,16.256)(97.433,16.253)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(97.433,16.253)(97.625,16.250)(97.817,16.247)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(97.817,16.247)(98.008,16.243)(98.200,16.240)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(98.200,16.240)(98.392,16.237)(98.583,16.234)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(98.583,16.234)(98.775,16.231)(98.967,16.228)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(98.967,16.228)(99.158,16.225)(99.350,16.222)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(99.350,16.222)(99.542,16.220)(99.733,16.217)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(99.733,16.217)(99.925,16.214)(100.117,16.211)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(100.117,16.211)(100.308,16.209)(100.500,16.206)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(100.500,16.206)(100.692,16.203)(100.883,16.201)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(100.883,16.201)(101.075,16.198)(101.267,16.196)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(101.267,16.196)(101.458,16.193)(101.650,16.191)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(101.650,16.191)(101.842,16.188)(102.033,16.186)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(102.033,16.186)(102.225,16.183)(102.417,16.181)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(102.417,16.181)(102.608,16.179)(102.800,16.176)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(102.800,16.176)(102.992,16.174)(103.183,16.172)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(103.183,16.172)(103.375,16.170)(103.567,16.168)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(103.567,16.168)(103.758,16.165)(103.950,16.163)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(103.950,16.163)(104.142,16.161)(104.333,16.159)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(104.333,16.159)(104.525,16.157)(104.717,16.155)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(104.717,16.155)(104.908,16.153)(105.100,16.151)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(105.100,16.151)(105.292,16.149)(105.483,16.147)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(105.483,16.147)(105.675,16.145)(105.867,16.144)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(105.867,16.144)(106.058,16.142)(106.250,16.140)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(106.250,16.140)(106.442,16.138)(106.633,16.136)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(106.633,16.136)(106.825,16.135)(107.017,16.133)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(107.017,16.133)(107.208,16.131)(107.400,16.129)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(107.400,16.129)(107.592,16.128)(107.783,16.126)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(107.783,16.126)(107.975,16.125)(108.167,16.123)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(108.167,16.123)(108.358,16.121)(108.550,16.120)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(108.550,16.120)(108.742,16.118)(108.933,16.117)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(108.933,16.117)(109.125,16.115)(109.317,16.114)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(109.317,16.114)(109.508,16.112)(109.700,16.111)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(109.700,16.111)(109.892,16.110)(110.083,16.108)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(110.083,16.108)(110.275,16.107)(110.467,16.105)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(110.467,16.105)(110.658,16.104)(110.850,16.103)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(110.850,16.103)(111.042,16.101)(111.233,16.100)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(111.233,16.100)(111.425,16.099)(111.617,16.098)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(111.617,16.098)(111.808,16.096)(112.000,16.095)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(112.000,16.095)(112.192,16.094)(112.383,16.093)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(112.383,16.093)(112.575,16.091)(112.767,16.090)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(112.767,16.090)(112.958,16.089)(113.150,16.088)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(113.150,16.088)(113.342,16.087)(113.533,16.086)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(113.533,16.086)(113.725,16.085)(113.917,16.084)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(113.917,16.084)(114.108,16.083)(114.300,16.081)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(114.300,16.081)(114.492,16.080)(114.683,16.079)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(114.683,16.079)(114.875,16.078)(115.067,16.077)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(115.067,16.077)(115.258,16.076)(115.450,16.075)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(115.450,16.075)(115.642,16.074)(115.833,16.073)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(115.833,16.073)(116.025,16.073)(116.217,16.072)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(116.217,16.072)(116.408,16.071)(116.600,16.070)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(116.600,16.070)(116.792,16.069)(116.983,16.068)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(116.983,16.068)(117.175,16.067)(117.367,16.066)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(117.367,16.066)(117.558,16.065)(117.750,16.065)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(117.750,16.065)(117.942,16.064)(118.133,16.063)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(118.133,16.063)(118.325,16.062)(118.517,16.061)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(118.517,16.061)(118.708,16.061)(118.900,16.060)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(118.900,16.060)(119.092,16.059)(119.283,16.058)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(119.283,16.058)(119.475,16.058)(119.667,16.057)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(119.667,16.057)(119.858,16.056)(120.050,16.055)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(120.050,16.055)(120.242,16.055)(120.433,16.054)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(120.433,16.054)(120.625,16.053)(120.817,16.053)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(120.817,16.053)(121.008,16.052)(121.200,16.051)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(121.200,16.051)(121.392,16.051)(121.583,16.050)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(121.583,16.050)(121.775,16.049)(121.967,16.049)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(121.967,16.049)(122.158,16.048)(122.350,16.047)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(122.350,16.047)(122.542,16.047)(122.733,16.046)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(122.733,16.046)(122.925,16.046)(123.117,16.045)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(123.117,16.045)(123.308,16.044)(123.500,16.044)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(123.500,16.044)(123.692,16.043)(123.883,16.043)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(123.883,16.043)(124.075,16.042)(124.267,16.042)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(124.267,16.042)(124.458,16.041)(124.650,16.041)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(124.650,16.041)(124.842,16.040)(125.033,16.040)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(125.033,16.040)(125.225,16.039)(125.417,16.039)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(125.417,16.039)(125.608,16.038)(125.800,16.038)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(125.800,16.038)(125.992,16.037)(126.183,16.037)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(126.183,16.037)(126.375,16.036)(126.567,16.036)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(126.567,16.036)(126.758,16.035)(126.950,16.035)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(126.950,16.035)(127.142,16.034)(127.333,16.034)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(127.333,16.034)(127.525,16.033)(127.717,16.033)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(127.717,16.033)(127.908,16.033)(128.100,16.032)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(128.100,16.032)(128.292,16.032)(128.483,16.031)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(128.483,16.031)(128.675,16.031)(128.867,16.031)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(128.867,16.031)(129.058,16.030)(129.250,16.030)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(129.250,16.030)(129.442,16.029)(129.633,16.029)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(129.633,16.029)(129.825,16.029)(130.017,16.028)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(130.017,16.028)(130.208,16.028)(130.400,16.028)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(130.400,16.028)(130.592,16.027)(130.783,16.027)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(130.783,16.027)(130.975,16.027)(131.167,16.026)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(131.167,16.026)(131.358,16.026)(131.550,16.026)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(131.550,16.026)(131.742,16.025)(131.933,16.025)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(131.933,16.025)(132.125,16.025)(132.317,16.024)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(132.317,16.024)(132.508,16.024)(132.700,16.024)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(132.700,16.024)(132.892,16.023)(133.083,16.023)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(133.083,16.023)(133.275,16.023)(133.467,16.022)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(133.467,16.022)(133.658,16.022)(133.850,16.022)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(133.850,16.022)(134.042,16.022)(134.233,16.021)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(134.233,16.021)(134.425,16.021)(134.617,16.021)}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(134.617,16.021)(134.808,16.021)(135.000,16.020)}%
+\put(56.000,21.000){\makebox(0,0)[c]{\scriptsize \textcolor{CourseOrange}{$\theta=75^\circ$}}}%
+\end{picture}\endgroup%
+\caption{平行平面、无源直接光束模型$\mathcal T=\exp[-\mathcal D_v/\cos\theta]$。同一大气柱，斜路径更长，直接透过更低。曲线不表示全部漫射透射，也不表示有源介质的总观测信号。}%
+\label{fig:transmission}%
+\end{figure}
+
+\subsection{大气散射：移出一个方向，也移入另一个方向}
+分子和密度涨落可产生\textbf{Rayleigh散射（Rayleigh scattering）}。在小尺寸且响应光谱变化相对缓慢的条件下，其强弱近似随$\lambda^{-4}$变化，因此蓝光比红光受分子散射影响更明显。
+
+\textbf{气溶胶（aerosol）}包含悬浮液滴或固体颗粒，粒径、形状、成分和湿度状态各不相同。尺寸参数$x=2\pi a/\lambda_m$比较半径$a$与背景介质波长$\lambda_m$。当Rayleigh小粒子近似不充分时，球形均匀粒子可用\textbf{Mie理论（Mie theory）}计算，常出现明显前向散射；实际非球形尘埃、粒径分布与吸湿增长会造成不同角分布。不能把所有气溶胶套成同一个$\lambda^{-4}$定律。
+
+对于到地表的太阳直射束，散射移出原方向会减弱直接辐照度；部分移出的能量却从天空其他方向到达地表，形成\textbf{漫射辐照度（diffuse irradiance）}。对于朝卫星传播的视线，原本来自太阳、其他天空方向或其他地物的辐射又可被散射进来，增加观测辐亮度。两个效应同时发生，没有矛盾。
+
+\textbf{路径辐射（path radiance）}指沿目标到传感器路径加入的辐射贡献。太阳反射波段中常主要由大气散射产生；热红外中常主要由大气热发射产生。单次散射示意并不保证只与太阳直射一次作用，真实路径辐射可包含多次散射及不同来源。研究中还需交代是否将地表--大气耦合项单独列出，避免与“纯大气路径项”重复计数。
+
+\subsection{从衰减到辐射传输：为什么需要源项？}
+无源指数式只追踪原光束存活。若一段大气自己发射，或其他方向的辐射散射进视线，即使边界没有原光束，末端也可收到信号。因此必须把\textbf{移出和加入}放进同一个微分方程。
+
+在稳态、非相干辐射、近似无折射、弹性散射的标量描述中，沿实际传播方向$\Omega$可写\textbf{辐射传输方程（radiative transfer equation, RTE）}：
+\[
+\boxed{\begin{aligned}
+\frac{dL_\lambda(s,\Omega)}{ds}={}&-\beta_{a,\lambda}L_\lambda(s,\Omega)
+-\beta_{s,\lambda}L_\lambda(s,\Omega)\\
+&+\beta_{a,\lambda}B_\lambda[T(s)]\\
+&+\beta_{s,\lambda}\int_{4\pi}p_\lambda(\Omega'\!\to\!\Omega)
+L_\lambda(s,\Omega')\,d\Omega'.
+\end{aligned}}
+\]
+所有系数与场可随位置变化，为清楚省略部分下标$s$。$B_\lambda$是第三章的Planck光谱辐亮度，单位与$L_\lambda$相同；热发射写为$\beta_aB_\lambda$使用了\textbf{局地热平衡（LTE）}与相应吸收--发射关系。无LTE时需使用正确的非平衡发射系数。
+
+这里的\textbf{散射相函数（scattering phase function）}$p(\Omega'\to\Omega)$为从入射传播方向$\Omega'$散射到出射传播方向$\Omega$的角概率密度，单位$\mathrm{sr^{-1}}$，对每个固定$\Omega'$有$\int_{4\pi}p(\Omega'\to\Omega)\,d\Omega=1$。积分包含所有可能向当前视线提供辐射的来向。其他文献若令相函数积分为$4\pi$，就需在散射积分前除以$4\pi$；不能混用归一化。
+
+逐项看物理意义：
+\begin{enumerate}
+\item $-\beta_aL$：吸收从当前传播方向取走辐射能量。
+\item $-\beta_sL$：散射把当前方向的辐射移走，其他方向可能得到它。
+\item $+\beta_aB(T)$：材料的热激发向当前方向发射辐射。
+\item $+\beta_s\int pL'\,d\Omega'$：其他方向的辐射经散射进入当前方向。
+\end{enumerate}
+左端单位为$L_\lambda$每米；前三个右端项都是$\mathrm{m^{-1}}$乘辐亮度。散射积分中$p\,d\Omega'$为无量纲角权重，因此最后一项也同单位。图\ref{fig:processes}把这四项画在同一条路径上。
+
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+{\color{CourseBlue}\put(6,43){\vector(1,0){137}}}%
+\put(75.000,76.000){\makebox(0,0)[c]{\scriptsize 当前传播方向 $+s$}}%
+\put(7.000,49.000){\makebox(0,0)[l]{\scriptsize $L_{\rm in}$}}%
+\put(139.000,49.000){\makebox(0,0)[r]{\scriptsize $L_{\rm out}$}}%
+\put(32,43){\circle*{1.5}}%
+{\color{CourseOrange}\put(32,42){\vector(0,-1){23}}}%
+\put(32.000,12.000){\makebox(0,0)[c]{\scriptsize 吸收：进入材料}}%
+\put(32.000,7.000){\makebox(0,0)[c]{\scriptsize $-\beta_aL$}}%
+\put(57,43){\circle*{1.5}}%
+{\color{CourseOrange}\put(57,44){\vector(1,1){18}}}%
+\put(57.000,68.000){\makebox(0,0)[c]{\scriptsize 出散射}}%
+\put(57.000,61.000){\makebox(0,0)[c]{\scriptsize $-\beta_sL$}}%
+{\color{CourseGreen}\put(91,18){\vector(0,1){23}}}%
+\put(91.000,12.000){\makebox(0,0)[c]{\scriptsize 热发射}}%
+\put(91.000,7.000){\makebox(0,0)[c]{\scriptsize $+\beta_a B$}}%
+{\color{CourseGreen}\put(124,69){\vector(0,-1){24}}}%
+\put(124,43){\circle*{1.5}}%
+\put(126.000,74.000){\makebox(0,0)[c]{\scriptsize 入散射}}%
+\put(124.000,31.000){\makebox(0,0)[c]{\scriptsize $+\beta_s\int pL^\prime d\Omega^\prime$}}%
+\end{picture}\endgroup%
+\caption{沿一条实际传播射线的四项过程。吸收与出散射移走当前方向辐射；热发射与来自其他方向的散射加入辐射。散射入箭头只是所有来向之一，真正源项要对全空间方向积分。}%
+\label{fig:processes}%
+\end{figure}
+
+\subsection{散射为何不创造能量？标量方程又省略了什么？}
+将散射出和散射入两项对全部出射方向积分，利用相函数对出射方向归一化，出散射总量与入散射总量相消。弹性散射只是重新分配方向；某一视线变亮并不表示整个大气凭空增加辐射能量。吸收、热发射则与材料的能量收支相联系。
+
+标量RTE平均掉了光学载波相位，适合处理许多不要求相干干涉的太阳与热红外观测。它也没有显式保留偏振；需要精确偏振信息时应使用Stokes向量和散射矩阵。光学相干干涉、雷达相干成像、非弹性频率转换或极小尺度近场问题，不能仅靠这个单波长标量方程完整描述。
+
+\subsection{源函数与光学厚度形式}
+令$\beta_e=\beta_a+\beta_s$，并定义每单位路径长度增加的辐亮度$j_\lambda$为热发射与入散射之和。若$\beta_e>0$，\textbf{源函数（source function）}为：
+\[
+\boxed{S_\lambda=\frac{j_\lambda}{\beta_e}},\qquad
+\frac{dL_\lambda}{ds}=-\beta_eL_\lambda+\beta_eS_\lambda.
+\]
+$j_\lambda$单位为辐亮度每米，$S_\lambda$单位与辐亮度相同。它不是“每秒新发的总能量”，而是以消光归一化的局部方向源量。
+
+定义\textbf{单次散射反照率（single-scattering albedo）}$\omega_0=\beta_s/\beta_e$，则：
+\[
+S_\lambda=(1-\omega_0)B_\lambda(T)
++\omega_0\int_{4\pi}p_\lambda(\Omega'\to\Omega)L_\lambda(\Omega')\,d\Omega'.
+\]
+纯吸收LTE介质有$\omega_0=0$、$S=B(T)$；没有热发射的纯散射问题中源来自其他方向的辐射。$\omega_0$不是地表反射率，也不是整层大气反照率。
+
+沿传播方向取$d\mathcal D=\beta_e ds$，便有：
+\[
+\boxed{\frac{dL_\lambda}{d\mathcal D}=-L_\lambda+S_\lambda}.
+\]
+这里$\mathcal D$始终沿当前射线从起点增加。若文献把垂直光学厚度定义为从大气顶向下增加，而射线向上，方程的正负号及方向余弦会相应改变；不能忽略坐标约定只比较符号。若$\beta_e=0$而仍存在独立发射，应回到$dL/ds=j$，不能除以零定义源函数。
+
+\subsection{解析解：边界光与沿途源项各占多少？}
+把$L'+\beta_eL=\beta_eS$乘以积分因子$\exp[\int_0^s\beta_e(u)du]$，左侧变成一个乘积的导数。从0到$\ell$积分得：
+\[
+\boxed{\begin{aligned}
+L_\lambda(\ell)={}&L_\lambda(0)e^{-\mathcal D(0,\ell)}\\
+&+\int_0^\ell \beta_e(s')S_\lambda(s')
+\,e^{-\mathcal D(s',\ell)}\,ds'.
+\end{aligned}}
+\]
+第一项是起点边界辐射经过整条路径后的存活贡献；第二项是每个位置提供的源，乘以从该位置到传感器的剩余透过率，再全部相加。单位为“每米辐亮度$\times$米”。光学厚度大的前方介质会遮住较深来源，因此不同波长可能主要看到不同高度。
+
+若$S_\lambda$沿路径恒定，而总光学厚度为$\mathcal D$：
+\[
+\boxed{L_{\rm out}=L_{\rm in}e^{-\mathcal D}+S(1-e^{-\mathcal D})}.
+\]
+当$\mathcal D\to0$，输出趋向边界输入；当$\mathcal D\gg1$，输入几乎被抹去，输出趋向$S$。若$L_{\rm in}=S$，输出不随厚度改变；若$S>L_{\rm in}$，传播后反而更亮。\textbf{恒定源函数}不意味着真实复杂散射场天然恒定，它是可解析的特定假设。
+
+\subsection{边界条件与数值解：为什么不能只给一个气体浓度？}
+大气顶需要给定进入大气的太阳直射束、其他外来辐射及相应方向；底边界需要地表如何反射下行辐射、怎样热发射。沿向下和向上射线的入口不同。若没有这些条件，仅给微分方程不能确定唯一观测辐亮度。
+
+散射源函数依赖其他所有方向的$L$，而那些方向又依赖散射回来的辐射；地面反射还把上行与下行联系起来。这使问题成为耦合系统。实际大气温度、气体、气溶胶随高度变化，云和非均匀地表又加入空间结构，因此需要离散路径、方向与光谱并求数值解，或使用预计算查找表与经过验证的近似。
+
+植被冠层同样需要传输框架，但介质元素变为叶片、枝干和孔隙，其散射、吸收与几何结构可能更强烈非均匀。冠层“消光”可包含遮挡及叶片作用，不应直接把大气分子参数照搬过去。\href{https://www.ecmwf.int/sites/default/files/elibrary/2015/12924-overview-status-radiative-transfer-models-satellite-data-assimilation.pdf}{ECMWF的辐射传输模型综述}可对照源函数与数值模型的关系。
+
+
+\subsection{BRDF：地表怎样把下行辐射分配到方向？}
+在地表位置，来自方向$\Omega_i$的微小入射光谱辐照度$dE_{\mathrm e,\lambda}$，使方向$\Omega_v$出现反射光谱辐亮度$dL_{r,\lambda}$。\textbf{双向反射分布函数（bidirectional reflectance distribution function, BRDF）}定义为：
+\[
+\boxed{f_r(\lambda,\Omega_i,\Omega_v)=\frac{dL_{r,\lambda}(\Omega_v)}{dE_{\mathrm e,\lambda}(\Omega_i)}},
+\qquad [f_r]=\mathrm{sr^{-1}}.
+\]
+这是局部、指定入射与出射方向的反射性质。若实际天空照明来自许多方向，总反射为：
+\[
+\boxed{L_{r,\lambda}(\Omega_v)=
+\int_{2\pi}f_r(\lambda,\Omega_i,\Omega_v)
+L_{\downarrow,\lambda}(\Omega_i)\cos\theta_i\,d\Omega_i}.
+\]
+此处$\Omega_i$指从地表指向来光位置的方向，$L_\downarrow$表示沿反向传播到表面的入射场。积分单位为$\mathrm{sr^{-1}}\times L_\lambda\times\mathrm{sr}=L_\lambda$。直射太阳可作为非常窄方向分量处理，漫射天空需要更广角积分。
+
+图\ref{fig:brdf}用局部法线、太阳方向和观察方向表示BRDF所需几何。相同波长与材料，改变$\theta_s,\theta_v,\Delta\phi$就可能采样到不同$f_r$。
+
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+{\color{CourseGray}\linethickness{.7pt}\qbezier(37.000,17.000)(72.000,17.000)(107.000,17.000)}%
+{\color{CourseGray}\linethickness{.7pt}\qbezier(107.000,17.000)(119.500,26.000)(132.000,35.000)}%
+{\color{CourseGray}\linethickness{.7pt}\qbezier(132.000,35.000)(97.000,35.000)(62.000,35.000)}%
+{\color{CourseGray}\linethickness{.7pt}\qbezier(62.000,35.000)(49.500,26.000)(37.000,17.000)}%
+{\color{CourseGray}\linethickness{.4pt}\qbezier(80.000,27.000)(80.000,48.500)(80.000,70.000)}%
+\put(80,27){\circle*{1.5}}%
+{\color{CourseOrange}\put(40,65){\vector(1,-1){36}}}%
+{\color{CourseBlue}\put(80,27){\vector(1,1){37}}}%
+{\color{CourseOrange}\linethickness{.4pt}\qbezier(80.000,27.000)(60.000,23.000)(40.000,19.000)}%
+{\color{CourseBlue}\linethickness{.4pt}\qbezier(80.000,27.000)(99.500,24.500)(119.000,22.000)}%
+\put(34.000,71.000){\makebox(0,0)[c]{\scriptsize 太阳}}%
+\put(122.000,69.000){\makebox(0,0)[c]{\scriptsize 传感器}}%
+\put(83.000,74.000){\makebox(0,0)[l]{\scriptsize 局部法线}}%
+\put(66.000,50.000){\makebox(0,0)[c]{\scriptsize $\theta_s$}}%
+\put(95.000,49.000){\makebox(0,0)[c]{\scriptsize $\theta_v$}}%
+\put(82.000,17.000){\makebox(0,0)[c]{\scriptsize $\Delta\phi$}}%
+\put(78.000,7.000){\makebox(0,0)[c]{\scriptsize $f_r(\lambda,\theta_s,\theta_v,\Delta\phi)$}}%
+\end{picture}\endgroup%
+\caption{BRDF观测几何的三维投影示意。天顶角从局部法线测量，相对方位角由水平投影决定。图中入射箭头表示光子朝地表传播，太阳几何方向则从地表指向太阳；平面投影线不表示额外光路。}%
+\label{fig:brdf}%
+\end{figure}
+
+\subsection{Lambert反射与真实地物的差别}
+理想\textbf{Lambert表面（Lambertian surface）}在给定波长的BRDF为$f_r=\rho_\lambda/\pi$，不随入射与出射方向改变。于是：
+\[
+\boxed{L_{r,\lambda}=\frac{\rho_\lambda}{\pi}E_{\mathrm e,\lambda}},
+\qquad \rho_\lambda=\frac{\pi L_{r,\lambda}}{E_{\mathrm e,\lambda}}.
+\]
+在这个模型中$\rho_\lambda$既是相容条件下的反射功率比例，也等于相对理想完全漫反射参考的反射因子。真实表面这两种解释可能分开：\textbf{双向反射因子（BRF）}$\pi f_r$为无量纲方向归一化量，镜面附近可超过1；方向--半球反射率$\rho_{\rm dh}=\int f_r\cos\theta_vd\Omega_v$才对应总反射功率比例。
+
+植被冠层有叶片取向、层间散射与遮阴。观察者接近太阳来向时，阴影可能被投影物体遮住，形成\textbf{热点效应（hot-spot effect）}；其他方向看到不同阴影比例。粗糙土壤受颗粒坡向、沟垄和遮挡影响，太阳和观察方位相对沟垄改变时信号可不同。水面由Fresnel反射和波面坡向分布控制，可形成高度定向的太阳耀斑；离水辐射还含水体内部贡献。
+
+因而“地表反射率”不能脱离几何解释。把太阳余弦除掉，只校正部分照明投影，并没有自动消除地表方向性或太阳斜路径的大气影响。跨轨影像、宽幅影像不同位置、跨季节观测都可能有几何差异。
+
+\subsection{TOA光学观测：四个位置与来源不要混合}
+\textbf{大气顶（top of atmosphere, TOA）}是给辐射量指定的参考位置。实际卫星接收器在其轨道处，经过地理与辐射处理后常把对应信号称为TOA辐亮度。它并不意味着辐射全部产生于大气顶，也不意味着已去除大气。
+
+取太阳反射为主的波段、忽略表面和大气热发射，先用一个\textbf{只保留目标上行直达分量及另列路径项}的入门模型：
+\[
+\boxed{L_{\lambda,\rm TOA}\simeq
+L_{\lambda,\rm path}+\mathcal T_{v,\lambda}L_{r,\lambda}}.
+\]
+若进一步将地表视为Lambert，并写地表总下行辐照度：
+\[
+E_{\lambda,s}=E_{0,\lambda}\mu_s\mathcal T_{s,\lambda}+E_{\lambda,\rm diffuse},
+\]
+则有：
+\[
+\boxed{L_{\lambda,\rm TOA}\simeq L_{\lambda,\rm path}
++\mathcal T_{v,\lambda}\frac{\rho_\lambda}{\pi}
+\left[E_{0,\lambda}\mu_s\mathcal T_{s,\lambda}+E_{\lambda,\rm diffuse}\right]}.
+\]
+$E_{0,\lambda}$为当次日地距离处、大气外垂直太阳光束平面的光谱辐照度，常用$\mathrm{W\,m^{-2}\,\mu m^{-1}}$；$\mu_s=\cos\theta_s$；$\mathcal T_s,\mathcal T_v$为相应路径的直接透过率。$E_{\rm diffuse}$是地表水平面实际收到的漫射辐照度。$L_{\rm path}$与$L_{\rm TOA}$单位均为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。
+
+这些量分别位于大气外、地表入射侧、地表出射侧和传感器，不要把同一个$E$沿途不加区分地重复使用。若$E_0$已含日地距离修正，就不应再重复乘同一个距离因子。
+
+\textbf{模型限制：}它未显式计算地表--大气的反复反射、目标上行辐射散射后再入视线、邻近地表贡献和复杂方向照明。若将这些作用并入“有效透过率”或“路径项”，必须重新定义参数，不能仍声称它们都是直接Beer--Lambert量。真实大气校正通常以更完整耦合模型、查找表或相应近似计算。
+
+图\ref{fig:chain}把太阳至地表、地表至卫星及大气新增贡献画在一起。请逐条指出哪个项受入射几何控制，哪个项受观测几何控制。
+
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,80)%
+\put(3,60){\framebox(25,12){\shortstack{太阳}}}%
+\put(114,60){\framebox(32,12){\shortstack{卫星传感器}}}%
+{\color{black}\linethickness{1pt}\qbezier(5.000,21.000)(75.000,21.000)(145.000,21.000)}%
+\put(77.000,12.000){\makebox(0,0)[c]{\scriptsize 地表：BRDF反射；热红外另有自身发射}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(15.000,60.000)(31.000,41.000)(47.000,22.000)}%
+{\color{CourseOrange}\put(33,39){\vector(1,-1){13}}}%
+\put(27.000,48.000){\makebox(0,0)[l]{\scriptsize 直射衰减}}%
+{\color{CourseBlue}\linethickness{.7pt}\qbezier(71.000,22.000)(99.000,41.000)(127.000,60.000)}%
+{\color{CourseBlue}\put(96,40){\vector(3,2){15}}}%
+\put(112.000,36.000){\makebox(0,0)[c]{\scriptsize 上行透过}}%
+\put(78,49){\circle{5}}%
+{\color{CourseOrange}\linethickness{.7pt}\qbezier(25.000,64.000)(50.500,56.500)(76.000,49.000)}%
+{\color{CourseGreen}\put(80,50){\vector(3,1){29}}}%
+\put(88.000,59.000){\makebox(0,0)[c]{\scriptsize 路径辐射}}%
+{\color{CourseGreen}\put(58,55){\vector(0,-1){30}}}%
+\put(50.000,46.000){\makebox(0,0)[r]{\scriptsize 天空漫射}}%
+\put(89.000,25.000){\makebox(0,0)[r]{\scriptsize 目标出射}}%
+\put(78.000,4.000){\makebox(0,0)[c]{\scriptsize 非按比例；多次散射、邻近效应与环境反射可形成更多路径}}%
+\end{picture}\endgroup%
+\caption{太阳--大气--地表--卫星的入门观测链。直射光受吸收与出散射，天空漫射参与地表照明；大气也可将非目标路径辐射加入传感器。上行目标项不是传感器全部信号。热红外需用自身发射与环境长波项替代相应太阳反射链，不能把两种模型重复相加。}%
+\label{fig:chain}%
+\end{figure}
+
+\subsection{TOA反射量与地表反射量：相同单位仍不相同}
+常用的\textbf{TOA反射量（TOA reflectance）}归一化形式为：
+\[
+\boxed{\rho_{\lambda,\rm TOA}=\frac{\pi L_{\lambda,\rm TOA}}{E_{0,\lambda}\mu_s}}.
+\]
+它无量纲，通常可看作将TOA辐亮度按太阳照明归一化的反射因子。真正产品按波段响应和约定计算，太阳光谱与距离归一化可藏在产品系数中。该式不证明整个地球--大气系统是Lambert，也不是向上半球功率比。
+
+\textbf{地表反射率／反射量（surface reflectance）}则是去除相应大气作用后，对地表反射性质的估计。其严格含义仍受BRDF、照明和算法定义影响。无量纲的TOA与地表产品不是因为单位相同就可以直接互换。将上面的观测式代入可见：
+\[
+\rho_{\rm TOA}\simeq\frac{\pi L_{\rm path}}{E_0\mu_s}
++\mathcal T_v\rho\left(\mathcal T_s+\frac{E_{\rm diffuse}}{E_0\mu_s}\right).
+\]
+即使地表$\rho$不变，大气路径项和照明项都能改变TOA反射量。太阳接近地平线时，分母$\mu_s$小，归一化与误差可能变得不稳定，更需注意适用范围。
+
+\subsection{为什么大气校正不是简单除以透过率？}
+在上述简化模型中，若所有参数已知且条件成立：
+\[
+\boxed{\rho\simeq\frac{\pi(L_{\rm TOA}-L_{\rm path})}
+{\mathcal T_v[E_0\mu_s\mathcal T_s+E_{\rm diffuse}]}}.
+\]
+必须先处理\textbf{加性的路径辐射}，再处理\textbf{乘性的上行传输}与\textbf{实际地表照明}。只将$L_{\rm TOA}$除以$\mathcal T_v$，会把路径辐射也错误放大，还没有恢复地表接收的能量。
+
+进一步，漫射照明可受地表反射反馈影响，路径项也可能受气溶胶类型与周边地物作用，不一定是独立常数。某些均匀Lambert大气校正近似使用$\rho/(1-s\rho)$一类耦合项，其中$s$代表相应大气反照或反馈量；这个分母体现反复地表--大气交换，不是另一个可任意命名的直接透过率。这里不要求记忆特定算法形式，而要理解额外耦合来自哪些路径。
+
+“大气校正”也不等于对厚云下地表进行可靠复原。若地表信号几乎未穿过云，单次光学观测缺少所需信息；算法不能凭除法创造被遮挡的地表证据。
+
+\subsection{热红外传输：吸收与大气发射共同决定观测}
+在地表不透明、近似Lambert、像元等温，热红外散射与反射太阳贡献可忽略时，第三章模型在本章可由RTE解释为：
+\[
+\boxed{L_{\lambda,\rm TOA}=\mathcal T_{v,\lambda}
+\left[\epsilon_\lambda B_\lambda(T_s)
++(1-\epsilon_\lambda)L_{\lambda,\downarrow}^{\rm eq}\right]
++L_{\lambda,\uparrow}}.
+\]
+$T_s$为表面物理温度（K），$\epsilon_\lambda$为无量纲光谱发射率，$L_{\downarrow}^{\rm eq}=E_{\downarrow}/\pi$是以地表下行半球辐照度定义的等效辐亮度，$L_\uparrow$为大气上行路径发射。所有谱辐亮度必须用相同波长单位。
+
+其三种传感器贡献为：经过大气的地表自身发射、经过大气的地表反射环境辐射，以及沿途直接加入的大气发射。LTE纯吸收大气中，$L_\uparrow$来自形式解中的$\int\beta_aB[T(s')]e^{-\mathcal D(s',\ell)}ds'$。它与透过率共享同一吸收物理，但还依赖整条路径的温度分布，\textbf{不能仅由透过率一个数唯一决定}。
+
+理想等温、无散射层有$L_{\rm out}=L_{\rm in}\mathcal T+B(T_a)(1-\mathcal T)$。这是恒定源函数解的直接应用：地表信号越被遮挡，传感器越趋向看到大气层本身的热状态。实际分层温度、云和湿度使这个简单“一个大气温度”近似有局限。
+
+\subsection{发射率校正、下行环境与LST}
+在所有参数已知的上述模型中：
+\[
+B_\lambda(T_s)=\frac{(L_{\rm TOA}-L_\uparrow)/\mathcal T_v
+-(1-\epsilon_\lambda)L_\downarrow^{\rm eq}}{\epsilon_\lambda}.
+\]
+再按Planck函数或波段响应求逆，才得到表面温度估计。亮温只是直接令$B(T_b)=L_{\rm TOA}$，并未完成这个恢复。
+
+低发射率不仅使自身热发射减少，也使对环境长波的反射比例增加。因此不同材料不能只用同一个“加几度”补偿。非Lambert低发射率材料可能映出局部暖物体或冷天空，其环境项应按方向积分，而不是套同一个半球平均数。
+
+LST仍是表面辐射皮肤温度估计，不是空气温度。多温度像元、材料发射率未知、大气廓线不准都会产生多解与误差；云下LST与晴空采样偏差也需在研究中单独处理。
+
+\subsection{模型边界：邻近效应与非均匀场景}
+\textbf{邻近效应（adjacency effect）}指其他地表区域的辐射经大气横向散射后进入目标像元方向，使测得信号受周边亮暗分布影响。例如暗水体邻近亮沙滩或亮云时，即使几何配准没有错，水像元也可能被额外辐射增亮。
+
+这与仪器点扩散、光学杂散光或重采样造成的混合不是同一个过程，虽然它们在影像中可能表现相似。只给每个像元一个独立透过率，无法完整表达来自周边的空间耦合。需要场景结构、大气散射和仪器响应的共同检查。
+
+\subsection{什么时候简化模型值得信任？}
+平行平面、一维模型适合水平结构相对均匀、天顶角不过大、边界明确的近似；复杂云边缘、山地阴影、城市峡谷与破碎冠层可能需要三维信息。清洁大气并不意味着零误差，高气溶胶也不意味着所有波段同样受影响。
+
+模型输入的不确定性包括气溶胶光学厚度与类型、垂直分布、吸湿状态、水汽、臭氧、温度廓线、地形及观测角度。暗目标的地表项本来就小，路径项误差可能相对占比很大。强吸收带$\mathcal T\to0$时，逆问题中的除法会放大噪声，不应把数值可计算等同于物理可可靠恢复。
+
+判断一项校正是否充分，应检查目标精度、质量标志、参数敏感性、模型适用条件和独立验证；不能仅以图像“颜色更自然”证明物理反演准确。
+
+
+\clearpage
+\section[Mathematical and Physical Reasoning｜数学与物理推理]{Mathematical and Physical Reasoning\\[1pt]\large 数学与物理推理}
+本节的数值为教学设定，除非另行注明，不代表某次真实卫星反演。所有数值题都先固定波段与几何，再计算；这种习惯比记住一个无条件转换公式更重要。
+
+\Needspace{14\baselineskip}
+\subsection{例题1：倾斜光束照到水平面}
+\paragraph{问题}
+在地面同一位置，一束准直太阳直射光在垂直光束平面上的辐照度为$800\ \mathrm{W\,m^{-2}}$。忽略天空漫射，分别求太阳天顶角$30^\circ$与$60^\circ$时水平面的直接辐照度，以及$2.0\ \mathrm{m^2}$水平面接收的功率。
+\paragraph{求解}
+\[
+E_{30}=800\cos30^\circ\simeq692.8\ \mathrm{W\,m^{-2}},
+\quad E_{60}=800\cos60^\circ=400.0\ \mathrm{W\,m^{-2}}.
+\]
+功率为$\Phi=EA$，故分别约1386 W和800 W。后者为前者的$\cos60^\circ/\cos30^\circ\simeq0.577$，不是因为材料吸收率变成了57.7\%，而是截获面积投影改变。
+\paragraph{限定条件}
+本题故意把\textbf{地面处光束法向辐照度}固定为800，以单独考察几何。真实同一天两个太阳角度的地面直射法向辐照度也会因大气路径改变；此外天空漫射和地形遮挡必须另计，不能只凭上面余弦比预测全天照明。
+
+\Needspace{14\baselineskip}
+\subsection{例题2：光学厚度与两段路径透过率}
+\paragraph{问题}
+某波长均匀大气层厚1000 m，消光系数$2.0\times10^{-4}\ \mathrm{m^{-1}}$。求垂直直接透过率及$60^\circ$斜路径直接透过率。若太阳天顶角$60^\circ$、卫星近似天底观测，纯直达太阳--地表--卫星两段透过率乘积是多少？
+\paragraph{求解}
+垂直光学厚度$\mathcal D_v=\beta_eH=0.20$，因此：
+\[
+\mathcal T_0=e^{-0.20}\simeq0.8187.
+\]
+斜路径厚度为$0.20/\cos60^\circ=0.40$，故$\mathcal T_{60}=e^{-0.40}\simeq0.6703$。两段直接透过率乘积：
+\[
+\mathcal T_s\mathcal T_v=e^{-0.40}e^{-0.20}=e^{-0.60}\simeq0.5488.
+\]
+光学厚度相加，透过率相乘，不能把0.6703和0.8187相加当作两段透过率。
+\paragraph{解释}
+结果只说明某条直接光路的生存比例。大气散射到地面的漫射光和散射进卫星的路径辐射没有包括在0.5488里。若消光全是散射，丢失的直接能量也没有因此全部变成热。
+
+\Needspace{14\baselineskip}
+\subsection{例题3：辐亮度如何成为探测功率？}
+\paragraph{问题}
+一块理想接收平面面积$A_d=1.0\ \mathrm{cm^2}$，从$0.020\ \mathrm{sr}$的小方向锥收到近似均匀光谱辐亮度$L_\lambda=20\ \mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。该方向锥轴线与平面法线夹角$60^\circ$，锥内余弦可近似取0.50。通道带宽$0.050\ \mathrm{\mu m}$，响应为理想等权，效率1。求通道辐照度、功率和10 ms收到的能量。
+\paragraph{求解}
+先对方向与波长积分：
+\[
+E_b\simeq L_\lambda\cos60^\circ\,\Delta\Omega\,\Delta\lambda
+=20\times0.50\times0.020\times0.050=0.010\ \mathrm{W\,m^{-2}}.
+\]
+$A_d=10^{-4}\ \mathrm{m^2}$，所以$\Phi_b=0.010\times10^{-4}=10^{-6}\ \mathrm W=1.0\ \mathrm{\mu W}$。10 ms为$0.010$ s，收到$Q_e=10^{-6}\times0.010=10^{-8}\ \mathrm J$。
+
+单位逐步消去：$L_\lambda$中的$\mathrm{sr^{-1}}$由方向积分消去，$\mathrm{\mu m^{-1}}$由带宽消去，$\mathrm{m^{-2}}$由接收面积消去，W再乘s得到J。
+\paragraph{条件}
+这是一块接收平面的直接积分，不是把实际卫星所有光学结构简化为焦面像元面积。若场和响应在锥内或波段内变化，必须使用相应积分。若整个入射半球均匀辐亮度为同一个$L_b$，才能使用$E_b=\pi L_b$；本题小锥不能套该式。
+
+\Needspace{14\baselineskip}
+\subsection{例题4：有大气时TOA为什么反而更亮？}
+\paragraph{问题}
+某窄太阳反射波段有$E_0=1000\ \mathrm{W\,m^{-2}\,\mu m^{-1}}$、$\mu_s=0.50$，Lambert地表$\rho=0.20$。设$\mathcal T_s=0.70$、地表漫射辐照度$E_{\rm diffuse}=50$（同辐照度单位），上行$\mathcal T_v=0.80$、路径辐亮度$L_{\rm path}=15\ \mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。按入门观测式计算TOA辐亮度，并与无大气理想情形比较。
+\paragraph{求解}
+地表实际下行辐照度为$E_s=1000\times0.50\times0.70+50=400$。地表反射辐亮度：
+\[
+L_s=\frac{0.20\times400}{\pi}\simeq25.465.
+\]
+其上行直达贡献为$0.80L_s\simeq20.372$，加路径项后：
+\[
+L_{\rm TOA}\simeq20.372+15=35.372.
+\]
+上述$L$均使用每微米光谱辐亮度单位。无大气且保持相同太阳几何时，$L_{\rm clear}=0.20\times500/\pi\simeq31.831$。尽管地表直达贡献被削弱，大气新增项使本例TOA比无大气还亮。
+\paragraph{反演与误差}
+正确按该模型恢复：$\rho=\pi(35.372-15)/(0.80\times400)=0.20$。若只除以上行透过率、再用实际地表辐照度归一化，会得到$\pi\times35.372/(0.80\times400)\simeq0.347$，明显偏高。
+
+TOA反射量为$\pi\times35.372/500\simeq0.222$，也不等于地表0.20。这组输入是满足入门模型的教学假设，不宣称任意气溶胶状态都恰好对应它们。真正观测应由相容的大气模型共同约束各项。
+
+\Needspace{14\baselineskip}
+\subsection{例题5：几何变化能否伪装成地表变化？}
+\paragraph{问题}
+在同一波长、相同太阳照明与地表状态下，总地表辐照度固定为400。两个观测方向的有效BRDF分别为$f_1=0.050\ \mathrm{sr^{-1}}$与$f_2=0.080\ \mathrm{sr^{-1}}$；假设直射方向占主导，可用$L_s=fE_s$。求地表反射信号比。若第一方向为天底、第二为$60^\circ$，大气垂直直接透过率为0.80，在忽略路径新增项的比较中，TOA目标直达贡献比是多少？
+\paragraph{求解}
+$L_{s,1}=20$、$L_{s,2}=32$，故反射辐亮度增加60\%。材料没有改变，只是采样的反射方向不同。上行斜路径透过率为$\mathcal T_2=0.80^{1/\cos60^\circ}=0.64$，于是两方向的目标直达贡献分别为16与20.48，比值为1.28。
+\paragraph{物理判断}
+BRDF效应增强某方向信号，斜路径衰减同时压低它，二者共同使本例只增加28\%。真实两方向的路径辐射也会变化，本题为了分清效应暂不加入。若把这28\%全当作含水量、叶绿素或覆盖度改变，就跳过了几何解释。
+
+如果表面确为Lambert，同照明下地表辐亮度应与观察角无关；但传感器功率仍涉及投影、视场和仪器响应，不能从“辐亮度相同”推出所有原始计数必然相同。
+
+\Needspace{14\baselineskip}
+\subsection{例题6：恒定源函数如何改变输出？}
+\paragraph{问题}
+在固定窄波段与方向上，一层介质输入辐亮度$L_{\rm in}=2.0$，恒定源函数$S=8.0$，光学厚度$\mathcal D=0.50$，辐亮度和源函数采用同一单位。求输出，并比较无源情形。
+\paragraph{求解}
+\[
+L_{\rm out}=2e^{-0.5}+8(1-e^{-0.5})
+\simeq1.213+3.148=4.361.
+\]
+若没有源项，则仅$2e^{-0.5}\simeq1.213$。输出比输入高，是介质提供了来自发射或其他方向散射的辐射。光学厚度更大时输出趋向8，而不是趋向无穷。
+\paragraph{推理}
+若输入改为12，源仍为8，输出就位于8与12之间并随厚度增加而减弱；若输入恰为8，输出始终为8。可见只知道透过率不足以判断某次传播变亮还是变暗，还需要边界辐射和源函数。
+
+\Needspace{14\baselineskip}
+\subsection{例题7：不同发射率如何改变热红外校正？}
+\paragraph{问题}
+两个表面真实温度同为300 K，10微米发射率分别0.98与0.80。用$B_{10}(300)=9.924$、$L_\downarrow^{\rm eq}=5.0$、$\mathcal T_v=0.80$、$L_\uparrow=1.50$，所有谱辐亮度单位为$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。比较传感器辐亮度，并说明如何恢复相同表温。
+\paragraph{求解}
+\[
+L_1=0.80[0.98\times9.924+0.02\times5.0]+1.50\simeq9.360,
+\]
+\[
+L_2=0.80[0.80\times9.924+0.20\times5.0]+1.50\simeq8.651.
+\]
+同一温度有不同辐亮度，因此黑体亮温也不同。分别使用自身发射率反演：
+\[
+B_i=\frac{(L_i-1.50)/0.80-(1-\epsilon_i)5.0}{\epsilon_i},
+\]
+两者都回到约9.924，再反解Planck得到300 K。
+\paragraph{限制}
+这个一致性来自输入参数准确且使用同一模型。若忽略环境反射，第二块表面遗漏的地表出射项为1.0，第一块只有0.10，低发射率者更敏感。若暖环境或方向性很强，偏差符号也可能改变，因此不能制定普遍的固定温度补偿。
+
+\clearpage
+\section[Connections to Remote Sensing｜与遥感的联系]{Connections to Remote Sensing\\[1pt]\large 与遥感的联系}
+\subsection{从传感器记录到科研结论的四层结构}
+卫星直接产生的是电子响应与数字记录。经过仪器定标，才能估计带有位置、方向和波段定义的辐亮度。大气与几何校正进一步估计地表反射量或LST。最后，植被状态、水质、矿物或空气热环境才作为研究变量被推断。
+\begin{center}\small
+\begin{tabular}{@{}p{0.25\textwidth}p{0.66\textwidth}@{}}\toprule
+层次 & 本章对应信息\\\midrule
+仪器响应 & 计数、增益、曝光和光学响应，尚不是地表性质。\\
+定标或归一化量 & TOA辐亮度、TOA反射量、亮温；仍保留大气和几何作用。\\
+模型校正／反演量 & 地表方向反射估计、LST、气溶胶与水汽参数等。\\
+科研解释或代理量 & NDVI变化、水分胁迫、地表分类、蒸散发等，仍需过程和验证。\\\bottomrule
+\end{tabular}\end{center}
+例如NDVI在共同乘性照明缩放下可能不变，但路径辐射是加性且具有波长依赖，BRDF在红光与近红外也可能不同，故不能据“做了归一化”就断言指数不受大气和几何影响。
+
+\subsection{为什么校正产品仍需要质量筛选？}
+大气校正依赖大气状态与表面模型。气溶胶类型、水汽或薄云估计错误时，即使软件成功输出“surface reflectance”，误差仍在。云掩膜、阴影、饱和、无效值和输入资料完整性都应检查。
+
+校正后负的反射量可能来自低信号和估计残差，不应自动解读为真实负反射；方向因子大于1可能来自强定向反射，也可能是问题像元。必须依据定义与质量信息判断，而不能只把全部值裁到0--1后宣称物理一致。
+
+\subsection{跨日期和跨传感器比较需要控制什么？}
+需要核对光谱响应、太阳与观测几何、空间分辨率和足迹、产品级别、定标版本与大气处理。将影像重采样到同一网格，并没有统一BRDF采样或大气路径；相同波段名称也没有保证同一SRF。
+
+\textbf{BRDF归一化}尝试用模型把不同几何观测映射到共同参考；\textbf{大气校正}处理大气传播；\textbf{地形校正}处理局地照明与地形影响。它们可在某些处理器中耦合，但概念上解决的问题不同，不应把完成其中一项当作完成全部。
+
+\subsection{用敏感性分析评价模型，而不是只看校正前后颜色}
+可改变气溶胶、水汽、发射率或几何输入，在合理范围内比较反演结果变化，并用地面辐射、光谱或温度观测检验。对于暗水体，应特别关注路径项绝对误差；对于低发射率表面，应关注环境反射；对于厚云，应先判断目标是否仍可观测。
+
+一个物理上充分的科研方法应说明：输入来自哪里、方程省略了什么、质量标志怎样筛选，以及剩余误差是否会改变研究结论。算法名本身不能替代这些说明。
+
+\clearpage
+\section[Real-World Remote Sensing Cases｜真实遥感案例]{Real-World Remote Sensing Cases\\[1pt]\large 真实遥感案例}
+\subsection{案例一：Sentinel-2 L1C至L2A为什么是模型转换？}
+\paragraph{研究问题与真实产品}
+同一片植被在有薄霾与较清洁日期的影像上，反射差异有多少来自大气而非植被？Sentinel-2产品说明区分L1C的TOA反射量和L2A的大气校正地表反射量。Sen2Cor处理结合场景分类、气溶胶、水汽等估计与辐射传输相关计算。\href{https://sentiwiki.copernicus.eu/web/s2-products}{产品定义}；\href{https://sentiwiki.copernicus.eu/web/s2-processing}{官方处理说明}。
+\paragraph{物理联系}
+L1C的太阳归一化并没有移除$L_{\rm path}$或恢复$E_s$。L2A尝试根据大气与地表模型恢复相应地表量，因此两者之间不仅是存储缩放变化。蓝光常更易受分子和气溶胶路径散射影响，暗目标误差尤需关注。
+\paragraph{数据局限与合理设计}
+薄云、云边和阴影残留、气溶胶估计、山地照明和方向性都会影响比较。Sen2Cor输出不应被描述为“可靠看穿厚云”；用于时间序列的清晰像元还需筛选和验证。若需要固定几何反射，常规大气校正也未必已完成全面BRDF归一化。这里解释真实产品的测量链，不编造某地校正后的精度。
+
+\subsection{案例二：MODIS MCD43怎样控制方向反射？}
+\paragraph{研究问题与产品结构}
+同一地表多次观测角度不同，怎样比较其反射变化或估计半球反照率？MODIS Terra与Aqua的MCD43系列利用多角度观测及核驱动半经验BRDF模型，模型含各向同性、体散射与几何结构相关核的权重。MCD43A1提供模型参数，MCD43A3提供相关反照率产品，MCD43A4提供\textbf{天底BRDF调整反射量（nadir BRDF-adjusted reflectance, NBAR）}。\href{https://www.umb.edu/spectralmass/terra-aqua-modis/modis-brdf-albedo-product-mcd43/}{团队产品介绍}。
+\paragraph{为什么NBAR不等于“永远同一种太阳照明”？}
+NBAR把观察方向调整到天底，并使用目标日期当地太阳正午的太阳天顶角。季节改变时，这个太阳角度仍可变化，因此不能笼统说它把所有照明季节效应全部消掉。\href{https://www.umb.edu/spectralmass/modis-user-guide-v006-and-v0061/introduction/}{v006/v006.1用户指南}说明了参考几何。
+\paragraph{局限与科研判断}
+产品由一段时间窗口内的观测支持，质量受云、可用角度、雪和地表快速变化影响。模型拟合参数不是逐个叶片几何的直接测量，半经验核也不保证适用于所有异常材料。分析物候或扰动时需查当前版本的时间支持与质量标志，不能把标为“daily”的产品理解为仅由当天一次独立观测构成。
+
+\subsection{案例三：Landsat地表温度为何需要大气廓线？}
+\paragraph{研究问题}
+热红外辐亮度怎样成为LST，而不仅是大气顶亮温？USGS的Landsat Collection 2地表温度处理使用热波段、发射率相关资料和温度、湿度等大气廓线。\href{https://www.usgs.gov/landsat-missions/landsat-collection-2-atmospheric-auxiliary-data}{官方大气辅助资料说明}；\href{https://pubs.usgs.gov/fs/2021/3055/fs20213055.pdf}{Collection 2 Level-2技术资料}。
+\paragraph{传输链解释}
+水汽与温度廓线共同影响$\mathcal T_v$、$L_\uparrow$和下行环境项。知道一个透过率并不足以计算发射，因为相同吸收量可以分布在不同温度层。发射率资料再约束地表自身热发射和反射环境的比例，才能估计$T_s$。
+\paragraph{数据局限}
+大气辅助资料有时空分辨率与误差，发射率数据库与实际表面状态未必完全一致；云附近、混合像元与低信号透过条件也会造成问题。验证应匹配地面辐射温度与卫星足迹、过境时刻和观测方向，不能拿气象站空气温度当作未经模型连接的同一个真值。
+
+
+\clearpage
+\section[Common Misconceptions｜常见误解]{Common Misconceptions\\[1pt]\large 常见误解}
+\subsection*{误解1：辐照度与辐亮度只是同一个量的不同单位。}
+辐照度对入射方向求和，辐亮度保留方向分布。积分会丢失信息，无法仅靠换单位恢复。只有特定均匀半球条件下才有$E=\pi L$。
+\subsection*{误解2：卫星收到的辐射全部来自目标地表。}
+大气可以把太阳光、其他方向的光或周边地物的光散射进视线，热红外中还加入大气自身发射。目标可能只贡献总信号的一部分。
+\subsection*{误解3：大气影响只会让信号减弱。}
+消光削弱原方向，入散射和发射却能增加该方向信号。结果取决于边界辐亮度、源函数和光学厚度，不能只由透过率判断。
+\subsection*{误解4：TOA反射量就是地表反射率。}
+太阳归一化没有自动去除路径辐射、地表照明变化与上行衰减。两者都无量纲并不代表位于同一测量层级。
+\subsection*{误解5：知道透过率就能准确消除全部大气影响。}
+路径项是加性的，漫射照明与多次散射还存在耦合。热红外发射也依赖温度廓线，无法由单个透过率唯一恢复。
+\subsection*{误解6：所有地表都可视为Lambert面。}
+真实冠层有热点与阴影，土壤有坡向和沟垄，水面有耀斑。Lambert模型可在某些精度需求下近似，却需检验，不能作为材料的普遍定律。
+\subsection*{误解7：热红外只包含地表自身发射。}
+传感器还可能收到地表反射的下行长波和大气路径发射。低发射率表面尤其需要考虑环境反射。
+\subsection*{误解8：半球立体角是$2\pi$，所以任何半球都有$E=2\pi L$。}
+辐照度积分还包含$\cos\theta$投影。均匀半球辐亮度给出$E=\pi L$，非均匀半球则必须按方向积分。
+\subsection*{误解9：Lambert余弦定律说明辐亮度向边缘按余弦降低。}
+Lambert面保持方向无关辐亮度，降低的是固定实际面积向单位立体角给出的功率。把辐亮度再乘一次余弦会重复投影。
+\subsection*{误解10：直接光束消失多少，就吸收了多少。}
+消光包含出散射。多次散射可能把一部分能量改道送回地面或传感器；只有能量收支和方向收集定义一致时才能推断吸收。
+\subsection*{误解11：校正后图像颜色正常，就证明地表量准确。}
+视觉外观不能替代物理验证。路径项小误差可显著影响暗水体，发射率误差可影响热红外温度；结果需要质量标志、误差和独立证据。
+\subsection*{误解12：给每个像元单独校正就能处理所有空间影响。}
+邻近效应通过大气在不同地面区域间耦合，云边、山地和城市结构还会造成三维照明和散射。独立一维像元模型可能漏掉这些路径。
+
+\clearpage
+\section[Key Concepts and Equations｜关键概念与公式]{Key Concepts and Equations\\[1pt]\large 关键概念与公式}
+\subsection{双语术语表}
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule 中文 & English & 含义与单位\\\midrule\endfirsthead
+\toprule 中文 & English & 含义与单位\\\midrule\endhead
+\midrule\multicolumn{3}{r}{续下页}\\\endfoot\bottomrule\endlastfoot
+辐射度学 & Radiometry & 按辐射能量定义物理量，不按视觉加权。\\
+辐射能 & Radiant energy & 指定过程的能量，J。\\
+辐射通量／功率 & Radiant flux / power & 能量传递速率，W。\\
+辐照度 & Irradiance & 单位实际面积入射功率，$\mathrm{W\,m^{-2}}$。\\
+辐射出射度 & Radiant exitance & 单位实际面积出射功率，$\mathrm{W\,m^{-2}}$。\\
+辐射强度 & Radiant intensity & 整个源单位立体角功率，$\mathrm{W\,sr^{-1}}$。\\
+辐亮度 & Radiance & 每投影面积、每立体角功率，$\mathrm{W\,m^{-2}\,sr^{-1}}$。\\
+光谱辐亮度 & Spectral radiance & 再除以指定波长或频率区间，必须注明单位。\\
+立体角 & Solid angle & 方向范围大小，sr。\\
+投影面积 & Projected area & 对传播方向垂直平面的面积投影，$\mathrm{m^2}$。\\
+太阳天顶角 & Solar zenith angle & 地表法线与指向太阳方向的夹角。\\
+观测天顶角 & View zenith angle & 地表法线与指向传感器方向的夹角。\\
+光学厚度 & Optical depth & 沿路径消光积分，无量纲。\\
+直接透过率 & Direct transmittance & 未相互作用原光束的存活比例，无量纲。\\
+消光系数 & Extinction coefficient & 单位路径从原方向移出的比例尺度，$\mathrm{m^{-1}}$。\\
+路径辐射 & Path radiance & 沿目标--传感器路径加入的辐射贡献。\\
+漫射辐照度 & Diffuse irradiance & 来自扩展方向分布的入射功率密度。\\
+相函数 & Phase function & 散射角概率密度，此处归一化积分为1。\\
+源函数 & Source function & 每路径源项除以消光，单位与辐亮度相同。\\
+辐射传输方程 & Radiative transfer equation & 沿路径平衡损失与增加辐射。\\
+边界条件 & Boundary conditions & 进入模型的太阳、天空及表面响应等约束。\\
+平行平面大气 & Plane-parallel atmosphere & 物性只随高度变，水平面近似平行。\\
+双向反射分布函数 & BRDF & 指定入射、出射方向的反射关系，$\mathrm{sr^{-1}}$。\\
+大气顶 & Top of atmosphere, TOA & 辐射量的参考位置，非辐射唯一来源。\\
+地表反射量 & Surface reflectance & 根据模型去除大气作用后的地表量估计。\\
+邻近效应 & Adjacency effect & 周边地表辐射经大气散射进入目标方向。\\
+天底BRDF调整反射量 & Nadir BRDF-adjusted reflectance & 映射到规定天底参考几何的反射估计。\\
+\end{longtable}\endgroup
+
+\Needspace{12\baselineskip}\subsection{定义、模型与单位汇总}
+表中“定义”与“模型”特意分开：定义说明量是什么，模型在给定假设下连接这些量。
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.51\textwidth}@{}}
+\toprule 公式 & 类型、单位及条件\\\midrule\endfirsthead
+\toprule 公式 & 类型、单位及条件\\\midrule\endhead
+\midrule\multicolumn{2}{r}{续下页}\\\endfoot\bottomrule\endlastfoot
+$\Phi_e=dQ_e/dt$ & 定义；W，$Q_e$为J、$t$为s。\\
+$E_{\mathrm e}=d\Phi_{\rm in}/dA$ & 定义；$\mathrm{W\,m^{-2}}$，实际接收面积。\\
+$M_e=d\Phi_{\rm out}/dA$ & 定义；$\mathrm{W\,m^{-2}}$，说明出射过程与谱范围。\\
+$d\Omega=dA_{\rm sphere}/r^2$ & 定义；sr，球面面积对应观察点球心。\\
+$d\Omega\simeq dA\cos\psi/r^2$ & 小平面斑块几何近似，距离与角度变化可忽略。\\
+$I_e=d\Phi_e/d\Omega$ & 定义；$\mathrm{W\,sr^{-1}}$，未保留源内部面积分布。\\
+$L=d^2\Phi_e/(dA\cos\theta\,d\Omega)$ & 定义；$\mathrm{W\,m^{-2}\,sr^{-1}}$，局部方向量。\\
+$L_\lambda=\partial L/\partial\lambda$ & 定义；每m、每微米或每nm须说明，数值不同。\\
+$A_\perp=A\cos\theta$ & 几何关系；$\mathrm{m^2}$。\\
+$E_{\rm direct}=E_\perp\cos\theta$ & 准直光束照无遮挡平面，单位$\mathrm{W\,m^{-2}}$。\\
+$E_{\mathrm e}=\int L_{\rm in}\cos\theta\,d\Omega$ & 从方向辐射积分到辐照度；非任意常数换算。\\
+$E=\pi L_0$ & 模型条件：半球辐亮度均匀。\\
+$\mathcal D=\int\beta_e ds$ & 定义；无量纲，$\beta_e$单位$\mathrm{m^{-1}}$。\\
+$\mathcal T_{\rm direct}=e^{-\mathcal D}$ & 无源原光束生存模型，含散射时不等于总能量透射。\\
+$\mathcal D_{\rm slant}=\mathcal D_v/|\cos\theta|$ & 平行平面、直线路径、同一高度范围。\\
+$\beta_e=\beta_a+\beta_s$ & 系数均为$\mathrm{m^{-1}}$，区分吸收与出散射。\\
+$dL/ds=-\beta_eL+\beta_e S$ & 沿实际传播方向，$S$与$L$同单位；源项定义见正文。\\
+$S=j/\beta_e$ & $\beta_e>0$；$j$为辐亮度每米。\\
+$L_{\rm out}=L_{\rm in}e^{-\mathcal D}+S(1-e^{-\mathcal D})$ & 模型解：源函数沿路径恒定。\\
+$f_r=dL_r/dE_{\mathrm e}$ & BRDF定义，$\mathrm{sr^{-1}}$，给定谱与双方向。\\
+$L_r=(\rho/\pi)E_s$ & Lambert反射模型，$\rho$无量纲。\\
+$L_{\rm TOA}\simeq L_{\rm path}+\mathcal T_v L_r$ & 目标上行直达项与指定路径项的入门近似，省略耦合需说明。\\
+$\rho_{\rm TOA}=\pi L_{\rm TOA}/(E_0\mu_s)$ & 常见归一化定义，无量纲；并非半球能量比。\\
+$\rho\simeq\pi(L_{\rm TOA}-L_{\rm path})/(\mathcal T_v E_s)$ & Lambert、相容照明与简化模型成立，$E_s$不是任意大气外辐照度。\\
+\end{longtable}\endgroup
+
+热红外观测模型另列，防止把它与太阳反射模型混用：
+\[
+L_{\rm TOA}=\mathcal T_v[\epsilon B(T_s)+(1-\epsilon)L_\downarrow^{\rm eq}]+L_\uparrow.
+\]
+光谱下所有$L$与$B$须使用相同谱密度单位；$\epsilon,\mathcal T_v$无量纲；$T_s$为K。模型条件为不透明、近似Lambert、等温地表，热红外散射和反射太阳项可忽略，或已由更完整模型另行处理。
+
+\clearpage
+\section[Exercises｜思考题]{Exercises\\[1pt]\large 思考题}
+题解集中放在下一节。小数计算保留三位有效数字即可。
+\subsection{基础概念解释题}
+\subsubsection*{第1题：相同辐照度是否等于相同辐亮度？}
+两块平面收到相同的全谱辐照度：一块主要来自窄太阳直射束，另一块来自宽方向天空照明。能否说两个辐射场只差一个单位，或对任何BRDF表面产生同样的反射辐亮度？说明理由，并区分辐射强度与辐亮度。
+\subsubsection*{第2题：直接光束少了，能量去了哪里？}
+一层几乎无吸收的散射介质使狭视场探测器收到的原光束降低一半。有人据此断言介质吸收了入射能量的一半。解释错误，并说明如果把接收方向扩大，可能看到什么变化。
+\subsubsection*{第3题：用四项过程解释RTE}
+不用只复述公式，分别说明吸收、出散射、热发射与入散射对同一方向辐亮度的作用。源函数的单位是什么？为什么弹性散射可以让一个方向变亮却不创造总辐射能量？
+
+\subsection{物理推理题}
+\subsubsection*{第4题：同样透过率，为什么输出可以不同？}
+两层介质的直接透过率都为0.60，边界输入均为相同辐亮度。第一层没有源，第二层有显著热发射或入散射。比较输出，并解释为什么仅知道透过率不能完成大气校正。再讨论强吸收带逆问题为何不稳定。
+\subsubsection*{第5题：水体邻近沙滩为什么变亮？}
+清澈暗水体邻近明亮沙滩，卫星水像元比远离岸线的同类水体更亮。提出一个大气传播解释和一个仪器或空间采样解释，并说明它们为何不能仅靠地理配准区分。怎样增加证据来检验？
+
+\subsection{定量与公式理解题}
+\subsubsection*{第6题：方向积分、面积与曝光}
+理想接收面面积为$2.0\ \mathrm{cm^2}$，从$0.025\ \mathrm{sr}$小方向锥接收均匀$L_\lambda=40\ \mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。平均入射余弦0.80，等权带宽$0.10\ \mathrm{\mu m}$，效率1，曝光20 ms。求通道辐照度、功率及能量，并明确每次积分消去了哪个单位。
+\subsubsection*{第7题：斜路径与源函数}
+某层垂直光学厚度0.30。在平行平面近似下，$60^\circ$射线的直接透过率是多少？若该射线入口辐亮度10.0、沿射线恒定源函数4.0，求输出。若观察者错误地只采用无源衰减，差额是多少？所有辐亮度和源函数采用同一单位。
+
+\subsection{遥感应用与科研判断题}
+\subsubsection*{第8题：从TOA推地表，路径误差有多重要？}
+一个Lambert近似场景有$L_{\rm TOA}=30$、$L_{\rm path}=10$，单位$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$，$\mathcal T_v=0.80$，地表实际总辐照度$E_s=400\ \mathrm{W\,m^{-2}\,\mu m^{-1}}$。求地表反射量。若路径项被高估2，其余输入准确，地表结果如何变化？除数值外，再说明两个此简化模型可能遗漏的过程。
+\subsubsection*{第9题：热红外除以透过率就得到温度吗？}
+研究者把热红外辐亮度除以大气透过率，直接反解黑体温度，再把城区与植被间差值解释为空气温差。指出其遗漏的辐射项、材料条件和目标变量问题，并提出合理的验证对象。
+
+\clearpage
+\section[Solutions｜题解]{Solutions\\[1pt]\large 题解}
+\Needspace{8\baselineskip}
+\subsection{第1题解析}
+不能。辐照度只规定$\int L\cos\theta d\Omega$的结果，不规定方向分布。窄直射束与扩展天空可以有相同辐照度，却对方向敏感的BRDF给出不同$\int f_rL\cos\theta d\Omega$。若表面确为Lambert、波长分布也相容，才可在同总辐照度下得到同样反射辐亮度；只给全谱相同仍不能保证每个波段相同。
+
+辐射强度是源向单位立体角的功率，单位$\mathrm{W\,sr^{-1}}$；辐亮度还除以局部投影面积，单位$\mathrm{W\,m^{-2}\,sr^{-1}}$。二者保留的面积信息不同。
+
+\textbf{易错点：}只说“单位不一样”，却不能解释何种信息被积分掉；或把窄束与整片天空都无条件用$E=\pi L$转换。
+
+\Needspace{8\baselineskip}
+\subsection{第2题解析}
+题设几乎无吸收，原方向减少的辐射主要被重新分配到其他方向。狭视场探测器漏掉这些光，不能把漏收等同于转成内能。扩大接收方向范围，可能收回部分散射能量；若要测总透过和反射，需要明确覆盖两侧出射范围，仍不能假设所有散射都朝前。
+
+\textbf{易错点：}认为“散射不吸收”就保证每个方向的辐亮度不变；守恒约束的是全部方向合计。
+
+\Needspace{8\baselineskip}
+\subsection{第3题解析}
+吸收把当前传播能量转移到材料，出散射把当前方向的能量移向其他方向；热发射从材料热激发向该方向加入辐射，入散射则把其他方向已有的辐射改道进入该方向。前两项减少，后两项增加，单位都必须是每路径长度的辐亮度变化。
+
+源函数$S=j/\beta_e$与辐亮度同单位，不是W。相函数对出射方向归一化，全部方向上散射出与散射入积分相消，所以局部方向增强可与整体能量守恒同时成立。
+
+\textbf{易错点：}把入散射项叫作吸收后全部立即同方向再发射，忽略其他方向辐射场的独立作用。
+
+\Needspace{8\baselineskip}
+\subsection{第4题解析}
+第一层输出为$0.60L_{\rm in}$。第二层还要加经后续路径衰减的源积分；若源函数恒定，为$0.60L_{\rm in}+0.40S$。只知道透过率没有告诉我们$S$、路径发射、地表漫射照明或环境反射，因而不能恢复完整目标量。
+
+当透过率很小时，目标贡献接近零，反演要减去相对很大的路径项再除以小透过率，输入与噪声误差被放大。数学上可以写出一个数，不代表信息上仍能可靠辨认地表。
+
+\textbf{易错点：}认为两个大气层只要总透过率相同，其温度廓线和出射谱也必然相同。
+
+\Needspace{8\baselineskip}
+\subsection{第5题解析}
+大气解释是邻近效应：沙滩反射的辐射经空气散射后进入原本指向暗水体的方向。仪器或采样解释包括点扩散、杂散光、有限足迹混合与重采样。即使位置配准正确，光子来源和实际空间响应仍可跨越几何像元边界，因此配准不能自动排除这些解释。
+
+可比较离岸距离剖面、不同波段与气溶胶条件、不同观测几何，结合仪器点扩散资料、辐射传输模拟和近地面水体光谱；同时排查真实浅水底部、浑浊度变化、耀斑及云边。单一“岸边更亮”不是邻近效应的唯一证据。
+
+\textbf{易错点：}把所有邻近污染都归为像元重采样，或认为经过大气校正就必然已完全去除空间耦合。
+
+\Needspace{8\baselineskip}
+\subsection{第6题解析}
+\[
+E_b=40\times0.025\times0.80\times0.10=0.080\ \mathrm{W\,m^{-2}}.
+\]
+$A=2.0\times10^{-4}\ \mathrm{m^2}$，因此：
+\[
+\Phi_b=0.080\times2.0\times10^{-4}=1.60\times10^{-5}\ \mathrm W=16.0\ \mathrm{\mu W},
+\]
+\[
+Q_e=1.60\times10^{-5}\times0.020=3.20\times10^{-7}\ \mathrm J.
+\]
+方向积分消去$\mathrm{sr^{-1}}$，波长积分消去$\mathrm{\mu m^{-1}}$，实际面积消去$\mathrm{m^{-2}}$，时间把W转换为J。余弦无量纲但不可漏掉。
+
+\textbf{易错点：}$\mathrm{cm^2}$到$\mathrm{m^2}$只除100；用半球公式$\pi L$替代题设小锥；遗漏谱带宽。
+
+\Needspace{8\baselineskip}
+\subsection{第7题解析}
+\[
+\mathcal D_{\rm slant}=\frac{0.30}{\cos60^\circ}=0.60,
+\quad \mathcal T=e^{-0.60}\simeq0.5488.
+\]
+使用恒定源函数解：
+\[
+L_{\rm out}=10.0\times0.5488+4.0(1-0.5488)
+\simeq5.488+1.805=7.293.
+\]
+无源估计为5.488，比正确输出少约1.805。输出仍比10低，因为源函数4小于边界输入，随光学厚度增加它向4靠近，而不是向0靠近。
+
+\textbf{易错点：}将垂直0.30直接用于斜路；把$S$当成不经后续衰减、可直接加4的外部常数。
+
+\Needspace{8\baselineskip}
+\subsection{第8题解析}
+\[
+\rho=\frac{\pi(30-10)}{0.80\times400}=\frac{20\pi}{320}\simeq0.1963.
+\]
+路径项若高估为12，结果变为$18\pi/320\simeq0.1767$，降低约0.0196，即约两个百分点的反射量，不能把这个绝对差称成2\%相对误差；相对本例0.1963为10\%。
+
+模型可能遗漏BRDF与非均匀天空照明、地表--大气多次反射、上行散射回视线、邻近效应、云或复杂地形等。给出其中两个并解释对应路径即可。暗目标的地表项小，同样路径绝对误差可形成更大的相对误差。
+
+\textbf{易错点：}先除透过率再忽略路径项；把光学厚度当作透过率；将百分点与相对百分比混同。
+
+\Needspace{8\baselineskip}
+\subsection{第9题解析}
+只除透过率没有去除大气上行辐射，反而会把它放大；也未扣除地表反射的下行环境辐射，未根据材料发射率恢复自身黑体基准。不同材料发射率、方向性和像元内多温度混合可能不同，不能用同一常数补偿。
+
+恢复LST还需发射率、大气与环境信息及适用的波段响应，输出首先代表表面辐射皮肤温度。空气温度是不同体积与高度的状态量，需额外气象模型或独立观测。验证LST应尽量用匹配足迹、视角和过境时间的地面辐射表温；空气热环境则需相应气象记录，明确二者之间的模型关系。
+
+\textbf{易错点：}把“有K单位”当作真实地表温度已被直接测量，或把辐射温标转换与大气校正当成同一步。
+
+\clearpage
+\section[Further Reading｜延伸阅读]{Further Reading\\[1pt]\large 延伸阅读}
+\begingroup\small\linespread{1.08}\selectfont
+
+\subsection*{1. 核心参考：NIST，\textit{Spectrophotometry: Accurate Measurement of Optical Properties of Materials}}
+对应辐亮度、辐照度、反射量、立体角与测量几何。重点对照投影面积和方向积分，不要求完整阅读所有仪器章节。\href{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=915098}{NIST公开文本}。
+
+\subsection*{2. 核心参考：ECMWF，Vidot，辐射传输模型综述（2015）}
+\textit{Overview of the Status of Radiative Transfer Models for Satellite Data Assimilation}。对应沿路消光、源函数及不同数值模型。注意文献可能用$I$或$R$表示辐亮度、以波数标记光谱，先核对符号和单位。\href{https://www.ecmwf.int/sites/default/files/elibrary/2015/12924-overview-status-radiative-transfer-models-satellite-data-assimilation.pdf}{官方讲义}。
+
+\subsection*{3. 核心参考：Copernicus，Sentinel-2产品与处理说明}
+对应TOA与地表产品、场景分类、大气校正和质量局限。阅读时追踪哪些输入决定气溶胶、水汽与地形处理，确认所用版本。\href{https://sentiwiki.copernicus.eu/web/s2-products}{产品定义}；\href{https://sentiwiki.copernicus.eu/web/s2-processing}{处理说明}。
+
+\subsection*{4. 补充参考：MODIS MCD43 v006/v006.1用户指南}
+对应核驱动BRDF、NBAR、黑天空与白天空反照率及质量控制。重点比较“观察方向归一化”与“对所有入射方向归一化”的区别。\href{https://www.umb.edu/spectralmass/modis-user-guide-v006-and-v0061/introduction/}{团队用户指南}。
+
+\subsection*{5. 补充参考：USGS，Landsat Collection 2大气辅助数据与Level-2资料}
+对应热红外传输中的温度湿度廓线、发射率与LST链条。重点解释同样透过率为何不保证相同路径发射。\href{https://www.usgs.gov/landsat-missions/landsat-collection-2-atmospheric-auxiliary-data}{辅助数据说明}；\href{https://pubs.usgs.gov/fs/2021/3055/fs20213055.pdf}{Level-2技术资料}。
+
+\Needspace{9\baselineskip}\bigskip\noindent\rule{\textwidth}{0.4pt}\par\medskip
+\textbf{本章小结。}画出太阳、两段大气、地表和卫星，给每条路径标出辐射量的位置、方向、谱单位及可能的源项；然后解释为什么一次“变亮”既可能来自地表，也可能来自散射、几何或环境发射。用同一套定义解释光学反射和热红外测量，并指出反演中缺少哪些条件，就是读懂定标与大气校正论文的主要物理语言。
+
+\endgroup
+\end{document}

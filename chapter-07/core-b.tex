@@ -1,0 +1,147 @@
+\subsection{微波与SAR应用}
+\subsubsection{后向散射的三个物理控制因素}
+\textbf{现象。}SAR影像中平静水面几乎全黑，城市建筑非常亮，森林呈中等亮度且质感粗糙，雨后农田比干燥时更亮。
+
+\textbf{机制。}\textbf{合成孔径雷达（synthetic aperture radar, SAR）}侧视发射微波脉冲并接收\textbf{后向散射（backscatter）}。定标后的\textbf{后向散射系数（backscatter coefficient）}$\sigma^0$表示单位地面面积的雷达截面，无量纲，常用$\sigma^0_{\rm dB}=10\log_{10}\sigma^0$。$\sigma^0$由三组因素控制：
+
+(1)\textbf{介电性质（dielectric properties）}。相对复介电常数$\epsilon_r=\epsilon'-i\epsilon''$决定材料对电场的响应。液态水$\epsilon'$在C波段约70--80，干燥土壤约3--5，湿土随含水量升至20以上。法向入射时光滑平面的功率反射率（第2章Fresnel关系）为
+\begin{equation}\label{eq:fresnel}
+\Gamma=\left|\frac{1-\sqrt{\epsilon_r}}{1+\sqrt{\epsilon_r}}\right|^2 .
+\end{equation}
+取$\epsilon_r=4$得$\Gamma=0.11$，取$\epsilon_r=20$得$\Gamma\approx0.40$。含水量越高，界面反射越强，可被散射回天线的能量越多。微波穿透深度可近似为
+\begin{equation}\label{eq:penetration}
+\delta_p\approx\frac{\lambda\sqrt{\epsilon'}}{2\pi\epsilon''},
+\end{equation}
+它在$\epsilon''\ll\epsilon'$时适用。湿土$\epsilon''$大，穿透深度只有几厘米；波长越长穿透越深，因此L波段比C波段感知更深的土层和更多的森林枝干。
+
+(2)\textbf{表面粗糙度（surface roughness）}。若表面起伏均方根高度$h$远小于波长，表面近似镜面，能量沿镜面方向反射而离开雷达，回波很弱；若起伏与波长相当，能量向各方向散射，后向分量增加。Rayleigh判据把表面视为光滑的条件写作$h<\lambda/(8\cos\theta)$。对C波段$\lambda=5.55$ cm、入射角$\theta=35^\circ$，阈值约0.85 cm：平静水面是光滑的，翻耕土壤是粗糙的。风浪使水面变粗糙时，水体会变亮，这是SAR洪水制图的误差来源之一。
+
+(3)\textbf{几何结构与散射机制}。\textbf{面散射（surface scattering）}来自地表界面；\textbf{体散射（volume scattering）}来自冠层中众多叶片、枝条的多次散射，常使交叉极化（VH或HV）增强；\textbf{二面角散射（double-bounce scattering）}发生在两个垂直面之间（墙面与地面、树干与水面），能量经两次镜面反射返回雷达，极强。城市和被淹没的森林因此非常亮。
+
+\textbf{推理。}被洪水淹没的农田（水面光滑）变暗；被淹没的森林（树干与水面形成二面角）反而变亮；被淹没的城市（建筑墙与水面）可能更亮。所以“暗=水”只适用于开阔地。
+
+\subsubsection{土壤水分、洪水、粗糙度与植被结构}
+\textbf{土壤水分。}裸土或稀疏植被下，后向散射随表层含水量增加。但粗糙度与含水量对$\sigma^0$的影响相似，单次观测难以分离；常用多时相变化检测（假设粗糙度在短时间内不变）、多入射角、多极化或被动微波辅助。植被含水量也增加散射与衰减，C波段在密集作物和森林中主要感知冠层而非土壤。
+
+\textbf{洪水淹没。}开阔水面的镜面反射使$\sigma^0$通常低至约$-20$ dB以下，与周围陆地对比强烈，且SAR不受云影响。限制包括：风浪粗糙化、沙地和柏油路面等光滑表面造成误判、雷达阴影区也很暗、淹没植被与城市产生二面角增强。
+
+\textbf{森林与农业结构。}体散射与生物量相关，但对C波段在较低生物量时就趋于饱和；长波长（L、P波段）穿透更深、饱和点更高。交叉极化比与作物生长阶段相关，可用于作物分类和物候监测。
+
+\subsubsection{InSAR与干涉相位}
+\textbf{现象。}两次过境之间地面下沉了几厘米，SAR强度图看不出差别，但相位图出现彩色条纹。
+
+\textbf{机制与数学。}SAR记录复数回波，包含幅度与相位。往返路径长度为$2R$，回波相位与之成正比；本书取$\phi=4\pi R/\lambda+\phi_{\rm scat}$（有的软件取负号）。若两次观测之间散射特性不变（$\phi_{\rm scat}$相同），干涉相位差
+\begin{equation}\label{eq:insar}
+\Delta\phi=\frac{4\pi}{\lambda}\Delta R+\Delta\phi_{\rm topo}+\Delta\phi_{\rm atm}+\Delta\phi_{\rm orb}+\Delta\phi_{\rm noise},
+\end{equation}
+其中$\Delta R$为沿\textbf{视线向（line of sight, LOS）}的距离变化（m）。符号约定因软件和论文而异，本书取$\Delta R>0$表示远离卫星。一个完整条纹（$2\pi$）对应$\Delta R=\lambda/2$：Sentinel-1 C波段$\lambda\approx5.55$ cm，一个条纹约2.8 cm。
+
+\textbf{假设与限制。}(1)\textbf{相干性（coherence）}：两次观测的散射体要保持稳定，植被生长、耕作和积雪会导致\textbf{失相干（decorrelation）}；(2)地形相位需用DEM去除；(3)大气水汽造成的路径延迟可达厘米级，空间上与形变信号相似；(4)相位只在$2\pi$内已知，需\textbf{相位解缠（phase unwrapping）}；(5)只测到视线向分量，单一几何无法分解三维运动，需升降轨组合。时间序列方法（如永久散射体）利用稳定点降低大气误差。
+
+\subsubsection{雷达几何畸变}
+SAR按到雷达的斜距排列像元，而不是按地面水平位置。设入射角为$\theta$，坡度为$\alpha$：
+\begin{itemize}
+\item \textbf{透视收缩（foreshortening）}：面向雷达的坡（$\alpha<\theta$）被压缩，显得短而亮；
+\item \textbf{叠掩（layover）}：面向雷达的坡（$\alpha\ge\theta$）坡顶比坡底更早被接收，二者位置颠倒并叠加；
+\item \textbf{阴影（radar shadow）}：背向雷达的坡$\alpha\ge90^\circ-\theta$时，雷达波照不到，没有回波。
+\end{itemize}
+城市高楼也产生叠掩：楼顶回波与前方街道重叠。地形校正（terrain correction）可以校正位置并归一化亮度，但叠掩和阴影区的信息丢失无法恢复。
+
+\subsubsection{复杂地物散射}
+真实地物往往同时存在多种散射机制。\textbf{极化分解（polarimetric decomposition）}把全极化观测分解为面散射、体散射和二面角散射分量，用于识别地物类型。但大多数业务SAR（包括Sentinel-1常规模式）只提供双极化，不能进行完整分解。斑点噪声（speckle）是相干成像的固有特性：一个像元内众多散射体的回波相干叠加，使强度随机起伏，需要多视或滤波，以空间分辨率换取辐射稳定性。
+
+\subsection{LiDAR与三维遥感}
+\subsubsection{测距原理与多次回波}
+\textbf{激光雷达（light detection and ranging, LiDAR）}发射短激光脉冲，测量往返时间$t$：
+\begin{equation}\label{eq:lidar}
+R=\frac{ct}{2}.
+\end{equation}
+除以2是因为脉冲往返。由卫星或飞机的精确位置与姿态，可把距离换算为地面点三维坐标。时间测量精度1 ns对应距离约15 cm。脉冲宽度$\tau_p$限制可区分的两个表面最小间距$\Delta R\approx c\tau_p/2$。
+
+激光照射到森林时，一部分能量被冠层顶反射，一部分穿过空隙到达中层枝叶和地面。\textbf{离散回波（discrete return）}系统记录几个峰值作为“首次回波”“末次回波”等点；\textbf{全波形（full waveform）}系统记录整个回波能量随时间的变化。冠层高度约等于首次显著回波与地面回波之间的时间差乘以$c/2$。
+
+\subsubsection{冠层高度、地形与城市三维结构}
+冠层高度来自顶部回波与地面回波之差；\textbf{数字地形模型（digital terrain model, DTM）}由地面点插值；\textbf{数字表面模型（digital surface model, DSM）}包含建筑和树冠顶；二者之差为\textbf{冠层高度模型（canopy height model, CHM）}或建筑高度。城市中，建筑三维形态决定天空视角因子、阴影和通风条件，对热环境研究很有价值。
+
+\subsubsection{星载与机载LiDAR的采样差异}
+\textbf{机载LiDAR}点密度高（每平方米数个到数十个点），可生成连续DTM和CHM，但覆盖范围小、成本高、重复观测少。\textbf{GEDI}是安装在国际空间站上的全波形LiDAR，约25 m足迹沿多条轨迹离散分布，提供垂直结构统计（如相对高度RH指标）；轨迹之间有数百米空白。\textbf{ICESat-2}使用532 nm单光子计数，沿轨采样密集但为沿轨线状采样，需从大量背景光子中识别地表与冠层。
+
+斜坡对大足迹LiDAR影响显著：足迹直径$D$内的地面高差约为$D\tan s$（$s$为坡度），地面回波展宽并与低矮植被回波混合，使冠层高度和地面高程估计产生偏差。
+
+\subsubsection{与光学和SAR的互补性}
+LiDAR直接测量垂直结构，但空间覆盖稀疏或范围有限；光学和SAR提供连续覆盖，却只能间接感知高度。因此常用“LiDAR样本＋连续影像＋统计模型”的方式：以LiDAR足迹为训练或参考，用多光谱时间序列或SAR特征外推到全区。外推结果是模型估计，其精度在LiDAR足迹稀少、森林类型与训练样本不同的地区会下降。
+
+\subsection{时间序列遥感与变化检测}
+\subsubsection{重访周期与有效观测}
+\textbf{重访周期（revisit period）}是卫星再次能够观测同一地点的时间间隔；\textbf{有效观测（valid observation）}是满足无云、无阴影、质量合格条件的观测。二者可能相差很多。若名义上每5天一景，云概率为$p$，且各次独立，则$T$天内期望晴空观测数为$(T/5)(1-p)$。实际云在时间上相关（雨季连续数周阴雨），有效观测更少，并且缺失往往集中在研究最关心的时段。
+
+\subsubsection{季节性、物候与变化检测}
+植被反射率每年有规律的季节变化。\textbf{变化检测（change detection）}的核心问题是：观测到的差异是真实地表变化，还是季节、观测条件或噪声？方法包括双时相差值（如dNBR）、时间序列拟合（用谐波函数描述季节周期，检测残差是否持续超出阈值）和轨迹分析。若两时相差值$\Delta$的不确定度为$u_\Delta=\sqrt{u_1^2+u_2^2}$，则只有当$|\Delta|$大于约$2u_\Delta$至$3u_\Delta$时才有理由认为变化显著；季节差异必须先去除。
+
+\subsubsection{极端事件观测}
+极端事件（洪水、火灾、热浪）持续时间短，观测窗口与事件峰值不一定重合。热浪中最高温通常在午后，Landsat上午过境；洪峰可能在夜间，光学观测在云散去后才可用。因此极端事件研究需评估“观测到的状态”与“事件峰值状态”之间的时间偏差。
+
+\subsubsection{长期一致性与跨传感器协调}
+长期研究常跨越多个传感器（Landsat 5、7、8、9）。波段响应函数、定标、过境时间和几何不同，会造成跨传感器的系统差异。\textbf{协调（harmonization）}通过光谱波段调整、BRDF归一化、共配准和统一大气校正，使不同传感器数据可比；最简单的形式是线性调整$\rho_{\rm target}=a\rho_{\rm source}+b$，系数由同步观测估计。NASA的HLS（Harmonized Landsat and Sentinel-2）产品即为此类协调数据。协调减小但不能消除差异；趋势分析中，传感器交接时刻的跳变需要特别检验。
+
+\subsubsection{数据缺失与观测时间偏差}
+卫星轨道会逐渐漂移，过境地方时改变（例如Terra与Aqua晚期），即使地表不变，太阳角度与LST也会改变，可能被误判为趋势。数据缺失不是随机的：云多的季节缺失多，若直接平均有效观测，会偏向晴天条件。时间合成（如取一个月最大NDVI）可减少云影响，但也改变了时间支持和统计含义。
+
+\subsection{阅读科学论文中的遥感方法}
+阅读遥感应用论文时，可以按八个环节追踪方法链。每个环节都有需要找到的信息和需要追问的问题。
+
+% FIG_READING
+
+\paragraph{A. 研究问题（Research question）。}作者想解释什么环境现象？问题是描述性的（某地发生了什么）、比较性的（哪里更强）还是因果性的（为什么）？因果问题对数据和设计的要求最高。
+
+\paragraph{B. 传感器与数据（Sensor and data）。}用了什么卫星、什么传感器、哪些波段、哪个产品与版本、哪段时间？是否说明了处理层次（L1/L2）、空间分辨率和云筛选标准？若只写“Landsat影像”而无产品与版本，后续方法难以复现。
+
+\paragraph{C. 物理可观测性（Physical observability）。}传感器实际测量的是什么信号？为什么这个信号与研究变量有关？作者是否给出了物理机制或引用了支持这种联系的研究？若研究变量是代理指标，作者是否说明并检验了代理关系？
+
+\paragraph{D. 处理（Processing）。}进行了哪些定标、大气校正、几何校正、云掩膜、重采样、时间合成？这些步骤会改变什么？例如，把热红外重采样到30 m是否被误认为细化？多年合成是否掩盖了年际变化？
+
+\paragraph{E. 估计（Estimation）。}使用了光谱指数、分类、回归、物理反演还是机器学习？模型输入是否物理合理？训练样本来自哪里、数量多少、是否代表研究区？机器学习的特征重要性不等于物理机制。
+
+\paragraph{F. 验证（Validation）。}使用了什么参考数据？参考数据在变量定义、空间支持和时间上与遥感量是否匹配？验证是否独立于训练（空间分块、不同年份）？报告了哪些指标？
+
+\paragraph{G. 解释（Interpretation）。}研究结果支持怎样的结论？相关性是否被表述为因果？过境瞬时观测是否被推广到全天？研究区结论是否被推广到其他地区？
+
+\paragraph{H. 局限（Limitations）。}作者承认了哪些限制？还有哪些未提及的物理模型、尺度、时间、样本或验证限制？这些限制会如何改变结论？
+
+\textbf{使用方法。}第一遍读摘要、图表和结论，写下作者的主张；第二遍精读Data与Methods，按A--H填表；第三遍对照结果与讨论，判断主张是否超出证据。一个好的阅读记录不是挑错清单，而是清楚说明“哪些结论有强证据、哪些依赖未检验的假设、哪些需要其他数据才能支持”。
+
+\subsection{科研讨论能力}
+\subsubsection{清楚解释传感器选择}
+解释选择时，按“目标变量→物理机制→尺度要求→候选比较→取舍”的顺序说明，而不是“因为大家都用”。例如：
+\begin{quote}\small\itshape
+We chose Sentinel-1 because the study period falls in the monsoon season, when optical observations are largely cloud-covered. C-band backscatter from open water is low because of specular reflection, which gives strong contrast with the surrounding fields. The trade-off is that flooded vegetation and urban areas may appear bright rather than dark, so we treat those areas separately.
+\end{quote}
+
+\subsubsection{区分物理观测与模型估计}
+在写作和讨论中，用动词区分层次：传感器\emph{measures}或\emph{records}辐亮度与后向散射；算法\emph{retrieves}或\emph{estimates} LST与土壤水；指标\emph{is used as a proxy for}某种生态概念。例如：
+\begin{quote}\small\itshape
+The map shows retrieved land surface temperature at the Landsat overpass time, not air temperature. We use it as one indicator of the thermal environment, and we do not interpret it directly as heat exposure.
+\end{quote}
+
+\subsubsection{提出物理与数据层面的问题}
+好的问题指向具体环节并可以回答。比较以下两种提问：泛泛的“你们的数据可靠吗？”与具体的
+\begin{quote}\small\itshape
+Your study area is dominated by row crops in July. How did you separate changes in soil moisture from changes in vegetation water content in the C-band signal? Did the validation probes measure the same depth that C-band is sensitive to?
+\end{quote}
+后者指出了物理机制（植被与土壤贡献混合）、尺度（感知深度与探头深度），作者可以给出明确回答。
+
+\subsubsection{评价研究假设}
+每个方法都有假设，关键在于假设是否在研究条件下合理、是否被检验、违反时结论会如何变化。例如“粗糙度在两次观测间不变”在雨后数天内可能成立，但若中间有翻耕就不成立。评价时说明\emph{在什么条件下}假设可能失效以及\emph{会导致什么方向的偏差}，比笼统地说“假设太强”更有价值。
+
+\subsubsection{提出替代传感器或多源融合建议}
+建议应针对具体的限制，并说明能解决什么、带来什么新问题。例如：
+\begin{quote}\small\itshape
+Since the thermal pixels are larger than most street canyons, one option would be to compare the Landsat results with ECOSTRESS acquisitions in the afternoon. That would not improve the spatial resolution much, but it would show whether the pattern you see at 10:30 holds closer to the daily maximum.
+\end{quote}
+
+\subsubsection{避免未经证据支持的批判}
+批评需要依据。不要因为方法“简单”就认为它不对，也不要因为使用了机器学习就认为它更好。若怀疑某个误差源，先估计其可能大小与方向：它足以改变结论吗？如果不能确定，可以把它表述为问题而非断言：
+\begin{quote}\small\itshape
+I may have missed this, but I could not find how cloud shadows were handled. Since shadows lower NIR reflectance, could they contribute to the apparent decline in NDVI along the forest edge?
+\end{quote}
+这种表达承认了自己可能遗漏，指出了具体机制和可能影响，给对方留下回答空间。同样重要的是承认研究的长处：若验证设计严谨，应当明确说出。

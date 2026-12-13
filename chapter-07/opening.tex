@@ -1,0 +1,61 @@
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont CHAPTER 7\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{25}{33}\selectfont Remote Sensing in\par Scientific Research\par}
+\vspace{5mm}{\sffamily\fontsize{15}{21}\selectfont Sensor Selection, Interpretation and Critical Reading\par}
+\vspace{11mm}{\heiti\fontsize{23}{32}\selectfont 科学研究中的遥感\par}
+\vspace{4mm}{\heiti\fontsize{15}{22}\selectfont 传感器选择、结果解释与批判性阅读\par}
+\vspace{16mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 物理原理如何指导传感器选择与研究设计？\par 怎样批判性地解释使用遥感数据的研究？\par}
+\vfill\end{titlepage}
+\frontmatter\begingroup\small\linespread{1.0}\selectfont\tableofcontents\endgroup\mainmatter\setcounter{chapter}{6}
+\chapter{科学研究中的遥感}
+\begin{center}\large\sffamily\color{CourseBlue}Remote Sensing in Scientific Research:\\ Sensor Selection, Interpretation and Critical Reading\end{center}
+\noindent\textbf{核心问题：How can physical principles guide sensor selection, research design and critical interpretation of studies using remote sensing data?}
+
+一位生态学家说：“我想知道这片草原是否正在退化。”一位城市规划研究者说：“哪些社区的居民暴露在更强的热风险下？”一位水文学者说：“昨晚的暴雨淹没了哪些农田？”这些都是有价值的科学问题，但没有一颗卫星能直接测量“退化”“热风险”或“农田受灾”。传感器测量的是到达仪器的电磁能量、回波的时间、振幅和相位。研究问题与传感器读数之间，隔着一整条由物理机制、数据处理、模型假设和验证证据组成的链条。
+
+前六章分别建立了这条链上的各个环节：第1章说明电磁辐射是什么、为什么能携带远处物体的信息；第2章解释材料如何吸收、反射、散射和透射辐射；第3章讨论热辐射与光谱特征；第4章建立辐射度学和辐射传输；第5章讲解传感器怎样采样信号；第6章讨论定标、产品和反演。本章不再引入大量新物理定律，而是把这些原理组织成一套\textbf{研究判断方法}：把研究问题翻译成可观测的物理变量，从物理机制出发选择传感器，读懂数据产品，追踪方法链，识别假设与不确定性，最后能够独立阅读和讨论使用遥感数据的论文。
+
+贯穿本章的四个问题：\textbf{传感器实际测到了什么？这个信号为什么与研究变量有关？中间做了哪些假设？结论是否超出了证据？}这四个问题贯穿本章所有小节，也是阅读任何遥感论文时最有用的工具。
+
+\section{Key Points｜本章要点}
+本章要点：
+\begin{enumerate}
+\item 把一个环境科学问题分解为科学问题、测量问题、目标物理变量和可观测信号，并判断该变量是直接观测、物理反演还是代理指标。
+\item 按十步判断流程，从物理机制、空间尺度、时间尺度和信号质量出发比较至少三种传感器，并说明选择理由与不可解决的限制。
+\item 解释可见光、近红外、短波红外、热红外、微波后向散射、干涉相位与激光测距分别对哪些地表性质敏感，并推断它们在新情境中的响应。
+\item 计算光谱指数及其不确定度、混合像元辐射温度、InSAR视线向形变、LiDAR冠层高度、晴空观测概率和吸收深度，并说明每个计算的适用条件。
+\item 比较Landsat、Sentinel-2、Sentinel-1、MODIS、VIIRS、AVIRIS、EMIT、EnMAP、ECOSTRESS、GEDI和ICESat-2的观测机制、尺度特征、典型应用、代表产品与主要限制。
+\item 按“问题—数据—可观测性—处理—估计—验证—解释—局限”八个环节，评价一篇遥感应用论文的方法链与结论边界。
+\item 用准确的英文术语解释传感器选择，区分物理观测与模型估计，并提出有依据、不过度的科学质疑和替代设计。
+\end{enumerate}
+
+\section{Background｜背景知识}
+本章综合前六章内容。下面只回顾后文反复用到的概念；若某一条感到陌生，请回到对应章节复习。
+
+\subsection{电磁波段与相互作用（第1--3章）}
+电磁波在真空中满足$c=\lambda\nu$，其中$c\approx2.998\times10^8\ \mathrm{m\,s^{-1}}$为光速，$\lambda$为波长（m），$\nu$为频率（Hz）。遥感常用的区间可粗分为：\textbf{可见光（visible, VIS）}约0.4--0.7 $\mu$m；\textbf{近红外（near infrared, NIR）}约0.7--1.3 $\mu$m；\textbf{短波红外（shortwave infrared, SWIR）}约1.3--2.5 $\mu$m；\textbf{热红外（thermal infrared, TIR）}在遥感中常指约8--14 $\mu$m的大气窗口；\textbf{微波（microwave）}约1 mm--1 m。边界是约定，不是物理突变。
+
+在VIS--SWIR，白天地表信号以反射太阳辐射为主；物质的电子跃迁、分子振动的倍频与合频吸收、颗粒与细胞结构的多次散射决定光谱形状。在TIR，地表自身的热发射占主导，信号由温度和发射率共同决定。在微波，主动雷达自己发射脉冲，回波取决于介电性质（主要受液态水含量影响）、表面粗糙度、几何结构和观测几何。LiDAR主动发射激光脉冲，主要利用往返时间测距。
+
+\subsection{辐射量与观测层次（第4、6章）}
+\textbf{光谱辐亮度（spectral radiance）}$L_\lambda$（$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$）是传感器最接近直接测量的辐射量；\textbf{辐照度（irradiance）}$E$（$\mathrm{W\,m^{-2}}$）是对入射方向积分的功率面密度。\textbf{反射率（reflectance）}$\rho$是反射与入射之比，无量纲，必须说明方向定义和波段。\textbf{发射率（emissivity）}$\varepsilon$是实际发射与同温黑体发射之比。\textbf{亮温（brightness temperature）}$T_b$是让黑体产生相同辐亮度所需的温度；\textbf{地表温度（land surface temperature, LST）}是经过发射率和大气校正后估计的地表辐射温度。二者都用K表示，但物理含义不同。
+
+第6章把数据分为四个层次：仪器记录（DN、复数采样、光子时间）；校正后的观测量（辐亮度、TOA反射率、地表反射率、定标后向散射系数）；反演物理变量（LST、LAI、土壤含水量、冠层高度）；代理或解释结果（植被指数表示的“绿度”、分类标签、旱情等级）。本章所有讨论都要求明确数值处于哪一层。
+
+\subsection{传感器分辨率与采样（第5章）}
+\textbf{空间分辨率（spatial resolution）}描述能区分的最小地面细节，与\textbf{地面采样距离（ground sampling distance, GSD）}、点扩散函数和输出网格相关但不等同。\textbf{光谱分辨率（spectral resolution）}描述波段宽度与采样间隔；\textbf{辐射分辨率（radiometric resolution）}描述可分辨的最小信号变化，常以位数、信噪比（SNR）或噪声等效温差（NE$\Delta$T）表示；\textbf{时间分辨率（temporal resolution）}常用重访周期表示，但有效观测次数还受云、光照、观测几何和任务规划影响。
+
+\subsection{反演、验证与不确定性（第6章）}
+\textbf{正向模型（forward model）}由状态预测观测；\textbf{反演（inversion）}由观测估计状态。若不同状态产生几乎相同的观测，反演不唯一，需要先验信息、额外观测或约束。验证需要与研究用途相匹配的独立参考数据，并在空间支持、时间和定义上与遥感量相容。常用指标为偏差$\mathrm{bias}=\frac1n\sum(\hat y_i-y_i)$和均方根误差$\mathrm{RMSE}=\sqrt{\frac1n\sum(\hat y_i-y_i)^2}$，二者单位与被估计量相同。
+
+对函数$y=f(x_1,\ldots,x_k)$，若各输入误差独立且足够小，一阶误差传播为
+\begin{equation}\label{eq:prop}
+u_y^2\simeq\sum_{j=1}^{k}\left(\frac{\partial f}{\partial x_j}\right)^2u_{x_j}^2,
+\end{equation}
+其中$u$为标准不确定度。若输入误差相关，还需加入协方差项。本章例题会多次用到此式。
+
+\subsection{概率与对数的最小工具}
+若每次观测被云遮挡的概率为$p$，且各次观测\emph{相互独立}，则$N$次观测全部被遮挡的概率为$p^N$，至少一次晴空的概率为$1-p^N$。实际天气在时间上相关，连续阴雨会使真实概率低于该式。分贝（dB）表示功率比的对数：$x_{\rm dB}=10\log_{10}x$。线性量相加对应的是功率相加，dB值不能直接做算术平均后再解释为平均功率。

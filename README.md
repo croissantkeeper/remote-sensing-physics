@@ -1,43 +1,36 @@
-# 遥感物理基础 · Physical Principles of Remote Sensing
+# 遥感物理笔记 · Physical Principles of Remote Sensing
 
-从电磁场、物质相互作用、热辐射与辐射传输，到传感器成像、遥感数据定标与反演的中文教材。每章提供完整正文、物理机制、数学推理、适用条件、遥感案例、自测和详细解析。
+遥感物理原理的中文笔记，共七章，从电磁波讲到传感器、数据反演和科研应用。每章提供排好版的 PDF 和完整的 LaTeX 源文件。
 
-## 已完成章节
+## 七章内容
 
-| 章节 | 内容 | 阅读版 | LaTeX 源文件 |
+| 章 | 主题 | 涉及知识 | PDF |
 | --- | --- | --- | --- |
-| Day 1 | Electromagnetic Fields, Waves and Light · 电磁场、波动与光 | [PDF](remote-sensing-day01/Day01_Electromagnetic_Fields_Waves_and_Light.pdf) | [main.tex](remote-sensing-day01/main.tex) |
-| Day 2 | Interaction of Electromagnetic Radiation with Matter · 电磁辐射与物质的相互作用 | [PDF](remote-sensing-day02/Day02_Interaction_of_Electromagnetic_Radiation_with_Matter.pdf) | [main.tex](remote-sensing-day02/main.tex) |
-| Day 3 | Thermal Radiation and Spectroscopy · 热辐射与光谱学 | [PDF](remote-sensing-day03/Day03_Thermal_Radiation_and_Spectroscopy.pdf) | [main.tex](remote-sensing-day03/main.tex) |
-| Day 4 | Radiometry, Atmospheric Effects and Radiative Transfer · 辐射度学、大气效应与辐射传输 | [PDF](remote-sensing-day04/Day04_Radiometry_Atmospheric_Effects_and_Radiative_Transfer.pdf) | [main.tex](remote-sensing-day04/main.tex) |
-| Day 5 | Sensor Physics and Imaging Systems · 传感器物理与成像系统 | [PDF](remote-sensing-day05/Day05_Sensor_Physics_and_Imaging_Systems.pdf) | [main.tex](remote-sensing-day05/main.tex) |
-| Day 6 | Remote Sensing Data, Calibration and Inversion · 遥感数据、定标与反演 | [PDF](remote-sensing-day06/Day06_Remote_Sensing_Data_Calibration_and_Inversion.pdf) | [main.tex](remote-sensing-day06/main.tex) |
+| 1 | 电磁场、波动与光 | 电荷与电场、磁场、Maxwell 方程组、电磁波传播、波长与频率、相位、干涉、衍射、偏振、光子能量、SAR 相位 | [Chapter 1](chapter-01/Chapter01_Electromagnetic_Fields_Waves_and_Light.pdf) |
+| 2 | 电磁辐射与物质的相互作用 | 折射率、Snell 定律、Fresnel 反射、Beer–Lambert 定律、Rayleigh 与 Mie 散射、植被/土壤/水/雪/矿物光谱、NDVI、NDWI | [Chapter 2](chapter-02/Chapter02_Interaction_of_Electromagnetic_Radiation_with_Matter.pdf) |
+| 3 | 热辐射与光谱学 | 黑体辐射、Planck 定律、Wien 位移定律、Stefan–Boltzmann 定律、发射率、Kirchhoff 定律、能级跃迁、分子光谱、亮温与地表温度 | [Chapter 3](chapter-03/Chapter03_Thermal_Radiation_and_Spectroscopy.pdf) |
+| 4 | 辐射度学、大气效应与辐射传输 | 辐射通量、辐照度、辐亮度、立体角、大气吸收与散射、光学厚度、辐射传输方程、BRDF、TOA 反射率、大气校正、热红外观测方程 | [Chapter 4](chapter-04/Chapter04_Radiometry_Atmospheric_Effects_and_Radiative_Transfer.pdf) |
+| 5 | 传感器物理与成像系统 | 探测器与噪声、SNR、量化、PSF 与 GSD、多光谱与高光谱、热红外仪器、SAR、InSAR、LiDAR、轨道与四种分辨率 | [Chapter 5](chapter-05/Chapter05_Sensor_Physics_and_Imaging_Systems.pdf) |
+| 6 | 遥感数据、定标与反演 | DN 与辐射定标、产品等级、几何与大气校正、混合像元、正向模型与反演、雅可比矩阵、正则化、机器学习、验证、空间泄漏、误差传播 | [Chapter 6](chapter-06/Chapter06_Remote_Sensing_Data_Calibration_and_Inversion.pdf) |
+| 7 | 科学研究中的遥感 | 可观测变量与代理变量、传感器选择流程、光学/热红外/SAR/LiDAR 应用、时间序列与变化检测、传感器速查（Landsat、Sentinel-1/2、MODIS、VIIRS、AVIRIS、EMIT、EnMAP、ECOSTRESS、GEDI、ICESat-2）、论文阅读框架 | [Chapter 7](chapter-07/Chapter07_Remote_Sensing_in_Scientific_Research.pdf) |
 
-目前已收录 Day 1–6 的可独立编译 LaTeX 源文件和 PDF。后续章节完成后继续加入。参考资料与产品文档链接保留在各章正文中。
+## 每章包含
 
-## 编译单章
+- 本章要点与背景知识
+- 核心原理：现象、机制、公式和适用条件
+- 例题与推导
+- 与遥感观测的联系，以及基于真实传感器和产品的案例
+- 常见误解、双语术语表和公式表
+- 思考题与题解
+- 延伸阅读
 
-使用 **XeLaTeX**，源文件编码为 UTF-8。推荐完整 TeX Live、MiKTeX，或在 Overleaf 中选择 XeLaTeX。
+第 7 章末尾附全书知识图谱、综合公式表和中英文术语索引，可作为整套笔记的速查页。
 
-进入任意章节目录，运行两次：
+## 用法
 
-```sh
-xelatex main.tex
-xelatex main.tex
-```
+- **系统阅读**：按第 1 到第 7 章的顺序读，每章开头有前置内容的简短回顾。
+- **查询概念或公式**：打开对应章节的 PDF，目录、章节和公式引用都可以点击跳转；也可以从第 7 章的术语索引和公式表入手。
+- **做课题或读论文**：从第 7 章的传感器选择流程和论文阅读框架开始，遇到物理细节再回到前面的章节。
+- **修改内容**：每章目录中的 `main.tex` 是完整源文件，其余 `.tex` 片段和脚本用于维护。
 
-每个 `main.tex` 都可独立编译，正文和矢量图已内嵌，不需要其他章节或 Python。
-
-主要 LaTeX 依赖：`ctexbook`、`xeCJK`、Fandol 中文字体、`geometry`、`amsmath`、`amssymb`、`array`、`booktabs`、`longtable`、`tabularx`、`xcolor`、`enumitem`、`fancyhdr`、`needspace`、`hyperref`。
-
-## 文件结构与维护
-
-- `remote-sensing-day01/` 至 `remote-sensing-day06/`：独立源文件、PDF、章节说明、维护用正文片段及图示脚本。
-- `figures/`：相应章节的矢量图维护片段。图为理论计算或明确标注的示意，不冒充实测数据。
-- `make_figures.py`：重建理论曲线或机制图；只使用 Python 标准库。
-- `assemble.py`：将维护片段组装为独立的 `main.tex`。第二章起的维护脚本引用第一章共用排版设置，因此修改片段时应保留完整仓库。
-- `check_layout.py`：PDF 页面渲染后的检查与联系表脚本，需要 Pillow、pypdf、pdfplumber；页面 PNG 可用 Poppler 的 `pdftoppm` 生成。
-- `update_covers.py`：统一封面。
-- [课程排版约定](课程排版约定.md)：后续章节的排版与交付规则。
-
-本地 TeX 运行环境、下载的第三方包、编译缓存和页面检查中间文件不纳入版本控制。章节目录根部的最终 PDF 纳入版本控制，便于直接阅读。
+传感器状态和参数核对至 2026 年 12 月，使用数据时以官方最新说明为准。欢迎提 issue 或 PR。

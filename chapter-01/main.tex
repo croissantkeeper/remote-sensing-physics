@@ -1,0 +1,2155 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Self-contained source. Compile twice with XeLaTeX (TeX Live / MiKTeX).
+% Chinese fonts: Fandol, distributed with TeX Live. No external figures required.
+\documentclass[UTF8,a4paper,zihao=-4,oneside,openany,fontset=fandol]{ctexbook}
+\usepackage[top=23mm,bottom=23mm,left=24mm,right=24mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[unicode,colorlinks=true,linktoc=all,bookmarksnumbered=true]{hyperref}
+\definecolor{CourseBlue}{HTML}{173E59}
+\definecolor{CourseGray}{HTML}{63717C}
+\hypersetup{
+  linkcolor=CourseBlue,urlcolor=CourseBlue,citecolor=CourseBlue,
+  pdftitle={Electromagnetic Fields, Waves and Light — 电磁场、波动与光},
+  pdfsubject={Physical Principles of Remote Sensing: Notes / Chapter 1},
+  pdfauthor={},pdfcreator={XeLaTeX},
+  pdfdisplaydoctitle=true
+}
+\urlstyle{same}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em plus 0.1em minus 0.1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTpre}{0.7em}
+\setlength{\LTpost}{0.7em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\abovedisplayskip}{0.7em plus 0.2em minus 0.1em}
+\setlength{\belowdisplayskip}{0.7em plus 0.2em minus 0.1em}
+\allowdisplaybreaks[1]
+\setlist{leftmargin=2em,itemsep=0.25em,topsep=0.4em,parsep=0.1em}
+\setlist[enumerate,1]{label=\arabic*.,labelsep=0.5em}
+\setlist[itemize,1]{label=\textcolor{CourseBlue}{\textbullet}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\ctexset{
+  chapter={format=\Huge\bfseries\sffamily\color{CourseBlue},
+    beforeskip=8pt,afterskip=14pt},
+  section={format=\Large\bfseries\sffamily\color{CourseBlue},
+    beforeskip=1.5ex plus 0.4ex,afterskip=0.9ex},
+  subsection={format=\large\bfseries\sffamily\color{CourseBlue},
+    beforeskip=1.4ex plus 0.3ex,afterskip=0.6ex},
+  subsubsection={format=\normalsize\bfseries\color{CourseBlue},
+    beforeskip=1.0ex plus 0.2ex,afterskip=0.4ex},
+  paragraph={format=\normalsize\bfseries,beforeskip=0.8ex,afterskip=0.3ex}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{CourseGray} 遥感物理笔记\enspace /\enspace Chapter 1}
+\fancyhead[R]{\small\color{CourseGray} 电磁场、波动与光}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+
+
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}
+\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont CHAPTER 1\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{27}{35}\selectfont Electromagnetic Fields,\par Waves and Light\par}
+\vspace{12mm}{\heiti\fontsize{24}{33}\selectfont 电磁场、波动与光\par}
+\vspace{22mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 什么是电磁辐射？\par 它为什么能够携带远处物体的信息？\par}
+\vfill
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+\mainmatter
+\chapter[电磁场、波动与光]{电磁场、波动与光}
+\begin{center}
+\large\sffamily\color{CourseBlue} Electromagnetic Fields, Waves and Light
+\end{center}
+\vspace{2mm}
+\noindent\textbf{核心问题：什么是电磁辐射？它为什么能够携带远处物体的信息？}
+
+当你看到一棵树时，眼睛没有触碰树叶，却能感知它的颜色、位置和形状。树叶与眼睛之间，确实有物理过程发生：太阳辐射与树叶相互作用，部分辐射离开树叶，经过空气进入眼睛，最终被转换为神经信号。
+
+卫星观测地球遵循同样的基本逻辑，但它接收的未必是可见光，也未必来自太阳。有些仪器接收地表自身发出的热辐射，有些仪器主动发射微波，再接收返回的信号。
+
+因此，理解遥感首先需要回答：\textbf{在物体与传感器之间传播的究竟是什么？它如何产生，如何变化，又如何被测量？}
+
+本章从电荷开始，逐步建立电场、磁场、电磁波和遥感观测之间的联系。
+
+\Needspace{8\baselineskip}
+\section[Key Points｜本章要点]{Key Points\\[1pt]\large 本章要点}
+本章要点：
+\begin{enumerate}
+\item \textbf{解释}电荷、电场、磁场和力之间的关系，并区分场本身与描述场的图线。
+\item \textbf{用自己的语言解释}Maxwell方程组表达的四项物理事实，以及变化的电磁场为什么能够在真空中传播。
+\item \textbf{计算}波长、频率、周期、波速和相位差，并从正弦行波表达式判断传播方向。
+\item \textbf{比较}反射、折射、干涉、衍射和偏振的物理机制，推断改变波长、孔径或观测几何后的结果。
+\item \textbf{区分}电场振幅、平均能量通量和单个光子的能量，说明三者之间的联系与区别。
+\item \textbf{解释}光学传感器和合成孔径雷达分别保留了电磁信号的哪些信息，以及这些信息为何有科研价值。
+\item \textbf{评价}从卫星信号推断植被状态或地表位移时所需的假设、校正和独立证据。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\section[Background｜背景知识]{Background\\[1pt]\large 背景知识}
+\subsection{从“一个物体的属性”到“空间中的场”}
+温度可以是一个房间某处的数值，也可以是整个房间每个位置、每个时刻的数值集合：
+\[
+T=T(x,y,z,t).
+\]
+这种随位置和时间分布的物理量称为\textbf{场（field）}。
+
+温度只有数值，没有方向，是标量场。风速既有大小又有方向，是矢量场：
+\[
+\mathbf v=\mathbf v(x,y,z,t).
+\]
+电场和磁场也是矢量场。描述它们时，不仅要问“多强”，还要问“在哪里”“朝哪个方向”“是否随时间变化”。
+
+场并不一定意味着有某种物质像空气一样充满空间。电磁场可以存在于真空中，并具有能量和动量。
+
+\subsection{力、能量与功率}
+\textbf{力（force）}描述物体运动状态如何改变，SI单位为牛顿：
+\[
+1\ \mathrm N=1\ \mathrm{kg\,m\,s^{-2}}.
+\]
+力沿位移方向做功，传递能量。能量的单位是焦耳：
+\[
+1\ \mathrm J=1\ \mathrm{N\,m}.
+\]
+\textbf{功率（power）}是单位时间传递的能量：
+\[
+P=\frac{dU}{dt}.
+\]
+其中$U$为能量，单位$\mathrm J$；$t$为时间，单位$\mathrm s$；$P$的单位为瓦特：
+\[
+1\ \mathrm W=1\ \mathrm{J\,s^{-1}}.
+\]
+遥感探测器接收的是有限时间内到达的辐射能量。不能把“能量很多”与“单位时间内到达的能量很多”混为一谈。
+
+\subsection{点积、叉积与方向}
+点积用于提取一个矢量沿指定方向的分量：
+\[
+\mathbf a\cdot\mathbf b=ab\cos\theta.
+\]
+例如，一个场穿过表面的程度，取决于它沿表面法线的分量。
+
+叉积$\mathbf a\times\mathbf b$的方向同时垂直于两个矢量，大小为：
+\[
+|\mathbf a\times\mathbf b|=ab\sin\theta.
+\]
+方向按右手规则确定。后面磁力和电磁能量传播方向都要用到叉积。
+
+\subsection{正弦函数与相位}
+在
+\[
+q(t)=A\cos(\omega t+\phi_0)
+\]
+中，$A$控制变化幅度；括号内的量控制振动进行到周期中的哪个阶段，称为\textbf{相位（phase）}。
+
+余弦函数的自变量必须是无量纲的。相位通常以弧度$\mathrm{rad}$表示；一个完整周期对应$2\pi\ \mathrm{rad}$。
+
+偏导数$\partial q/\partial t$表示在其他变量不变时，$q$随时间变化的快慢。对于空间中的波，“固定位置看时间变化”和“固定时刻看空间变化”是两种不同观察。
+
+
+\clearpage
+\section[Core Physical Principles｜核心物理原理]{Core Physical Principles\\[1pt]\large 核心物理原理}
+
+\subsection{电荷：电磁相互作用的起点}
+
+\subsubsection{什么是电荷？}
+
+摩擦后的塑料尺能够吸引细小纸屑；某些带电物体相互排斥，另一些相互吸引。这些现象说明，物质除了质量，还具有一种决定电磁相互作用的性质：\textbf{电荷（electric charge）}。
+
+电荷有正、负两种符号。电子带负电，质子带正电。普通原子整体上常呈电中性，因为正负电荷相互抵消。
+
+电中性不等于内部没有电荷。一个中性物体中的正、负电荷仍可能在外电场作用下发生微小的相对位移，这为后面理解光与物质的相互作用提供了基础。
+
+电荷量记为 \(q\)，SI 单位为库仑 \(\mathrm C\)。电子电荷为 \(-e\)，其中
+\[
+e=1.602\,176\,634\times10^{-19}\ \mathrm C.
+\]
+
+摩擦通常是在物体之间转移电子，并不是凭空创造净电荷。
+
+\subsubsection{电荷守恒}
+
+\textbf{电荷守恒（conservation of charge）}意味着：孤立系统的总电荷不变。
+
+如果某个区域的净电荷减少，那么一定有净电荷流出了该区域。电荷可以重新分布，正、负电荷也可以成对产生，但总净电荷仍必须守恒。
+
+\textbf{电流（electric current）}描述电荷通过某一截面的速率：
+\[
+I_{\mathrm{el}}=\frac{dQ}{dt}.
+\]
+
+这里 \(Q\) 是通过截面的电荷量，单位 \(\mathrm C\)；\(I_{\mathrm{el}}\) 的单位为安培：
+\[
+1\ \mathrm A=1\ \mathrm{C\,s^{-1}}.
+\]
+
+约定电流方向为正电荷运动方向。金属中电子的定向运动方向与约定电流方向相反。
+
+\subsubsection{Coulomb 定律}
+
+对于真空中两个静止点电荷：
+\[
+\mathbf F_{1\to2}
+=
+\frac{1}{4\pi\varepsilon_0}
+\frac{q_1q_2}{r^2}\hat{\mathbf r}_{12}.
+\]
+
+其中：
+\begin{itemize}
+\item \(\mathbf F_{1\to2}\)：电荷 1 对电荷 2 的力，单位 \(\mathrm N\)；
+\item \(q_1,q_2\)：两个电荷量，单位 \(\mathrm C\)；
+\item \(r\)：两电荷间距离，单位 \(\mathrm m\)；
+\item \(\hat{\mathbf r}_{12}\)：从电荷 1 指向电荷 2 的单位矢量，无量纲；
+\item \(\varepsilon_0\)：真空介电常数，
+\[
+\varepsilon_0\approx8.854\times10^{-12}\ \mathrm{F\,m^{-1}}.
+\]
+\end{itemize}
+
+单位中的 \(\mathrm F\) 表示法拉。对于本章，也可使用等价单位：
+\[
+[\varepsilon_0]=\mathrm{C^2\,N^{-1}\,m^{-2}}.
+\]
+
+因此公式右端的量纲确实是力：
+\[
+\frac{\mathrm{N\,m^2}}{\mathrm{C^2}}
+\frac{\mathrm{C^2}}{\mathrm{m^2}}
+=\mathrm N.
+\]
+
+同号电荷相斥，异号电荷相吸；距离增大到原来的两倍，力的大小变为四分之一。
+
+\textbf{适用条件：}该式直接适用于静止点电荷。物体尺寸远小于彼此间距时，可以近似视为点电荷。复杂介质、快速运动电荷或随时间剧烈变化的电荷分布，需要更完整的电磁描述。
+
+\subsection{电场：把“源”和“受到作用的物体”分开}
+
+\subsubsection{为什么需要电场概念？}
+
+只写两个电荷之间的力，可以计算一个静态问题，却不便描述空间中其他位置会发生什么，也不便解释电荷运动后的影响如何传播。
+
+电场概念把问题分成两步：
+\begin{enumerate}
+\item 电荷及其他电磁过程在空间中建立电场；
+\item 放在某处的电荷受到该处电场的作用。
+\end{enumerate}
+
+\textbf{电场强度（electric field）}定义为：
+\[
+\mathbf E=\lim_{q_{\mathrm{test}}\to0}
+\frac{\mathbf F_{\mathrm{electric}}}{q_{\mathrm{test}}}.
+\]
+
+这里使用足够小的正试探电荷，是为了避免它明显改变原有电荷分布。
+
+电场的单位是：
+\[
+[\mathbf E]=\mathrm{N\,C^{-1}}=\mathrm{V\,m^{-1}}.
+\]
+
+其中 \(\mathrm V\) 为伏特，\(1\ \mathrm V=1\ \mathrm{J\,C^{-1}}\)。
+
+一个电荷 \(q\) 在给定电场中受到的电力为：
+\[
+\mathbf F_{\mathrm{electric}}=q\mathbf E.
+\]
+
+正电荷受力与电场同向，负电荷受力与电场反向。\textbf{某处没有试探电荷，不等于该处没有电场。}
+
+\subsubsection{电场的空间分布}
+
+真空中静止点电荷的电场为：
+\[
+\mathbf E(\mathbf r)=
+\frac{q}{4\pi\varepsilon_0r^2}\hat{\mathbf r}.
+\]
+
+正电荷的场向外，负电荷的场向内。
+
+多个电荷产生的电场按矢量叠加：
+\[
+\mathbf E_{\mathrm{total}}=\sum_i\mathbf E_i.
+\]
+
+因此，两个很强的电场也可能在某处相互抵消。抵消的是该位置的矢量和，而不是源电荷消失了。
+
+\subsubsection{场线是什么，不是什么？}
+
+\textbf{电场线（electric field lines）}是一种绘图工具：
+\begin{itemize}
+\item 场线上每一点的切线方向表示电场方向；
+\item 在约定一致的图中，线越密通常表示场越强；
+\item 静电场线从正电荷出发，终止于负电荷，或者延伸至无穷远。
+\end{itemize}
+
+场线不是空间中的实体细线，也不一定是粒子的运动轨迹。粒子的轨迹还取决于初速度、惯性和其他力。
+
+更不能把“场线弯曲”直接理解为“光线弯曲”。场线描述某时刻场矢量的分布；光线描述一定近似下波的传播路径，两者不是同一种对象。
+
+\subsection{磁场：运动电荷及物质磁性的表现}
+
+把指南针放在通电导线旁，指针会偏转。这说明电荷的定向运动与另一种矢量场有关：\textbf{磁场（magnetic field）}。
+
+本章用 \(\mathbf B\) 表示磁感应强度，简称磁场，SI 单位为特斯拉：
+\[
+1\ \mathrm T=1\ \mathrm{N\,A^{-1}\,m^{-1}}.
+\]
+
+长直导线中的稳定电流，在导线外产生环绕导线的磁场。真空中理想无限长直导线的磁场大小为：
+\[
+B=\frac{\mu_0I_{\mathrm{el}}}{2\pi r}.
+\]
+
+其中 \(r\) 为到导线的垂直距离，单位 \(\mathrm m\)；\(\mu_0\) 为真空磁导率，近似为：
+\[
+\mu_0\approx1.257\times10^{-6}\ \mathrm{N\,A^{-2}}.
+\]
+
+该式适合导线足够长、远离端点且电流稳定的情况。真实短导线周围的分布会不同。
+
+永久磁铁的磁场来自物质内部的微观磁矩，包括电子的轨道运动与自旋相关贡献。电子自旋是量子性质，不能严格理解为小球绕自身轴机械旋转。
+
+\paragraph{磁场如何产生力？}
+
+电荷同时处于电场和磁场中时，受到\textbf{Lorentz 力（Lorentz force）}：
+\[
+\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B).
+\]
+
+其中 \(\mathbf v\) 是电荷相对于所选参考系的速度，单位 \(\mathrm{m\,s^{-1}}\)。
+
+磁力大小为：
+\[
+F_{\mathrm B}=|q|vB\sin\theta,
+\]
+\(\theta\) 为速度与磁场的夹角。
+
+静止电荷不受磁力；沿磁场方向运动的电荷也不受磁力。磁力垂直于速度，因此它本身不改变点电荷的动能，但能改变运动方向。电场则可以沿速度方向做功。
+
+\textbf{磁感线（magnetic field lines）}同样只是表征工具。在通常电磁理论中，没有孤立磁荷作为磁感线起点或终点。条形磁铁外部的磁感线从北极指向南极，内部继续连接，并不是在南极突然消失。
+
+电场与磁场也不是绝对独立的两类实体：观察者的运动状态改变时，电场和磁场的分解可能改变。它们是同一电磁场的两个相互联系的方面。
+
+\subsection{静态场与变化场：区别不只是“数值是否变化”}
+
+静止电荷可以建立不随时间变化的电场；稳定电流可以建立不随时间变化的磁场。
+
+但“存在场”不等于“存在向外传播的辐射”。一块静止磁铁周围有磁场，并不因此持续向外发射电磁波。
+
+当电荷分布或电流随时间变化时，场之间会出现新的联系：
+\begin{itemize}
+\item 变化的磁场与具有环流性质的电场相联系；
+\item 电流以及变化的电场与具有环流性质的磁场相联系。
+\end{itemize}
+
+理解这些联系，需要先区分两种积分。
+
+\paragraph{穿过一个面的“通量”}
+
+对有方向的表面元 \(d\mathbf A=\hat{\mathbf n}\,dA\)：
+\[
+\Phi_E=\int_S\mathbf E\cdot d\mathbf A,
+\qquad
+\Phi_B=\int_S\mathbf B\cdot d\mathbf A.
+\]
+
+点积只计入场沿表面法线的分量。
+\begin{itemize}
+\item 电通量 \(\Phi_E\) 的单位为 \(\mathrm{V\,m}\)；
+\item 磁通量 \(\Phi_B\) 的单位为 \(\mathrm{T\,m^2}\)，也叫韦伯 \(\mathrm{Wb}\)。
+\end{itemize}
+
+这里的“通量”是数学上的穿面积分。\textbf{电通量、磁通量不是辐射功率，也不是能量流。}
+
+\paragraph{沿一条闭合曲线的“环流”}
+
+\[
+\oint_C\mathbf E\cdot d\boldsymbol\ell
+\]
+表示沿闭合路径累加电场的切向分量。它的单位为伏特。
+
+静电场沿闭合路径的这个积分为零；感应电场则可以不为零。这是两者的实质区别之一。
+
+\subsection{Maxwell 方程组：四条方程，四项物理事实}
+
+以下写法采用 SI 单位，以总电荷和总电流作为源。讨论真空区域时最直接；处理物质内部时，还需描述物质的极化、磁化和导电响应。
+
+\paragraph{第一条：电荷是电场的源}
+
+\[
+\boxed{
+\oint_{\partial V}\mathbf E\cdot d\mathbf A
+=\frac{Q_{\mathrm{enc}}}{\varepsilon_0}
+}
+\]
+
+这是\textbf{电场 Gauss 定律（Gauss's law for electricity）}。
+
+闭合表面向外的净电通量，由包围的净电荷 \(Q_{\mathrm{enc}}\) 决定。
+
+如果包围的净电荷为零，净通量为零，但表面上的电场未必为零：进入的通量可以与离开的通量相互抵消。
+
+对于球对称点电荷，电场处处沿球面法线且大小相同：
+\[
+E(4\pi r^2)=\frac{q}{\varepsilon_0},
+\]
+于是得到点电荷的反平方电场。
+
+这也说明反平方关系与三维空间中球面面积随 \(r^2\) 增长有关。
+
+\paragraph{第二条：没有磁场的净源或净汇}
+
+\[
+\boxed{
+\oint_{\partial V}\mathbf B\cdot d\mathbf A=0
+}
+\]
+
+这是\textbf{磁场 Gauss 定律（Gauss's law for magnetism）}。
+
+穿入闭合表面的磁通量与穿出的磁通量相等。通常电磁理论不包含磁单极子；实验上也尚未确证孤立磁单极子。
+
+这并不意味着磁场为零，而是意味着它没有类似孤立电荷那样的净源或净汇。
+
+\paragraph{第三条：变化的磁通量对应感应电场}
+
+\[
+\boxed{
+\oint_C\mathbf E\cdot d\boldsymbol\ell
+=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf A
+}
+\]
+
+这是\textbf{Faraday 电磁感应定律（Faraday's law of induction）}，这里假设回路和积分面固定不动，\(C\) 是表面 \(S\) 的边界。
+
+把磁铁靠近线圈，线圈中可能出现电流。关键并不是磁铁“存在”，而是穿过线圈的磁通量随时间变化。
+
+更基本的结论是：即使移走导线，变化的磁场仍与空间中的感应电场相联系。导线只是让电场能够驱动可测的电流。
+
+负号体现 \textbf{Lenz 定律（Lenz's law）}：在普通被动导电回路中，感应电流产生的磁效应反抗原磁通量的变化。
+
+如果感应效应无限增强原变化而无需能量输入，就会违反能量守恒。实际发电机必须输入机械功。
+
+对于移动导线，还需要计入 \(\mathbf v\times\mathbf B\) 引起的作用，不能机械套用固定回路版本。
+
+\paragraph{第四条：电流与变化的电场都参与建立磁场}
+
+\[
+\boxed{
+\oint_C\mathbf B\cdot d\boldsymbol\ell
+=
+\mu_0I_{\mathrm{enc}}
++
+\mu_0\varepsilon_0
+\frac{d}{dt}\int_S\mathbf E\cdot d\mathbf A
+}
+\]
+
+这是 \textbf{Maxwell--Ampère 定律（Ampère--Maxwell law）}。
+
+第一项来自通过表面的电流，第二项来自电通量的时间变化。
+
+定义：
+\[
+I_{\mathrm d}
+=\varepsilon_0\frac{d\Phi_E}{dt},
+\]
+称为\textbf{位移电流（displacement current）}。它的单位也是安培，但不意味着真空中有电子像在导线里一样穿行。
+
+为什么必须有这一项？
+
+考虑正在充电的电容器：
+\begin{itemize}
+\item 导线里有电流；
+\item 两金属板之间的真空间隙没有传导电流；
+\item 但板间电场正在增强。
+\end{itemize}
+
+对于同一条闭合曲线，可以选择穿过导线的积分面，也可以选择绕开导线、穿过板间间隙的积分面。如果只计传导电流，同一条曲线会得出不同磁场环流，理论就自相矛盾。
+
+在忽略边缘效应的平行板电容器中：
+\[
+E=\frac{Q}{\varepsilon_0A},
+\qquad
+\Phi_E=EA=\frac Q{\varepsilon_0}.
+\]
+
+所以：
+\[
+I_{\mathrm d}
+=\varepsilon_0\frac{d}{dt}
+\left(\frac Q{\varepsilon_0}\right)
+=\frac{dQ}{dt}
+=I_{\mathrm{el}}.
+\]
+
+变化的电场补上了缺失的一项，使不同积分面的结果一致，并与电荷守恒协调。
+
+Maxwell 方程组的积分形式及电容器例子可对照 \href{https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves}{OpenStax：Maxwell's Equations and Electromagnetic Waves}。
+
+\subsection{为什么电磁扰动能传播？为什么不需要空气？}
+
+机械波依赖物质的某种集体运动，例如空气中的压力与密度变化。
+
+电磁波中发生变化的是电磁场本身。真空中虽然没有传导电流，Maxwell--Ampère 定律中的变化电场项仍然存在；Faraday 定律也仍成立。因此，真空并不阻止电磁场的动态传播。
+
+但“电场产生磁场、磁场再产生电场”只是简略说法，容易让人误以为两种场轮流出现。实际上，传播解中的电场和磁场同时存在，并共同满足一组耦合方程。
+
+下面用一个简化几何看出传播速度。
+
+假设：
+\begin{itemize}
+\item 空间中无电荷、无电流；
+\item 波沿 \(+x\) 方向传播；
+\item 电场只有 \(y\) 分量 \(E_y(x,t)\)；
+\item 磁场只有 \(z\) 分量 \(B_z(x,t)\)；
+\item 场在 \(y,z\) 方向上均匀。
+\end{itemize}
+
+对很小的矩形回路应用前两条动态定律，可以得到：
+\[
+\frac{\partial E_y}{\partial x}
+=-\frac{\partial B_z}{\partial t},
+\]
+\[
+\frac{\partial B_z}{\partial x}
+=-\mu_0\varepsilon_0
+\frac{\partial E_y}{\partial t}.
+\]
+
+对第一式再求一次空间导数，并代入第二式：
+\[
+\frac{\partial^2 E_y}{\partial x^2}
+=
+\mu_0\varepsilon_0
+\frac{\partial^2 E_y}{\partial t^2}.
+\]
+
+标准一维波动方程为：
+\[
+\frac{\partial^2\psi}{\partial x^2}
+=
+\frac1{v^2}\frac{\partial^2\psi}{\partial t^2}.
+\]
+
+比较系数：
+\[
+\boxed{
+c=\frac1{\sqrt{\mu_0\varepsilon_0}}
+}
+\]
+
+其中 \(c\) 为真空电磁波速度：
+\[
+c=299\,792\,458\ \mathrm{m\,s^{-1}}
+\approx3.00\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+由于
+\[
+[\mu_0\varepsilon_0]=\mathrm{s^2\,m^{-2}},
+\]
+其平方根的倒数确实具有速度单位。
+
+这组关系意味着：场的空间变化与时间变化受到局部方程约束，扰动不能任意瞬间传遍空间，而是以有限速度传播。
+
+源附近的加速电荷或时变电流可以激发向外传播的电磁辐射。例如天线中的高频交流电流产生微波。辐射携带的能量来自驱动天线的电源，不是电磁场“相互生成”出免费能量。
+
+\textbf{限定条件：}上述推理针对真空中的简单传播波。近场、驻波、波导和复杂介质中的场结构可能更复杂，不能一概套用“电场、磁场、传播方向两两垂直”的图像。
+
+\subsection{振动与波动：一个地点变化，不等于扰动传播}
+
+\textbf{振动（oscillation）}是某个物理量随时间往复变化。
+
+\textbf{周期运动（periodic motion）}是经过固定时间后状态重复的运动。振动可以是周期性的，也可能是不规则或衰减的。
+
+\textbf{波动（wave motion）}是扰动在空间中的传播。
+
+绳子上的标记点主要上下运动，波峰却沿绳子向前移动。这说明波的传播不要求介质整体随波峰移动。
+
+声波中空气微团主要在平衡位置附近往复运动；声音从扬声器传到远处，不等于原来靠近扬声器的同一团空气整体飞到听者耳边。
+
+现实波可以伴随平均流动或漂移，但这些效应不应与基本波动概念混为一谈。
+
+电磁波更直接：真空中没有需要整体输送的物质介质，传播的是场的变化、能量和动量。
+
+\paragraph{横波与纵波}
+
+\begin{itemize}
+\item \textbf{横波（transverse wave）}：振动方向垂直于传播方向；
+\item \textbf{纵波（longitudinal wave）}：振动方向平行于传播方向。
+\end{itemize}
+
+空气中的普通声波主要是纵波。真空中的平面电磁传播波是横波。
+
+横波、纵波描述的是扰动的方向关系，并不是“沿水平传播”或“沿竖直传播”。
+
+\subsection{波长、频率、周期、振幅和相位}
+
+沿 \(+x\) 方向传播的正弦电磁波可以写成：
+\[
+\boxed{
+E_y(x,t)=E_0\cos(kx-\omega t+\phi_0)
+}
+\]
+
+其中：
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+符号 & 意义 & SI 单位 \\
+\midrule
+\endfirsthead
+\toprule
+符号 & 意义 & SI 单位 \\
+\midrule
+\endhead
+\(E_y\) & 电场在 \(y\) 方向的瞬时分量 & \(\mathrm{V\,m^{-1}}\) \\
+\(E_0\) & 电场峰值振幅 & \(\mathrm{V\,m^{-1}}\) \\
+\(x\) & 空间位置 & \(\mathrm m\) \\
+\(t\) & 时间 & \(\mathrm s\) \\
+\(k\) & 角波数 & \(\mathrm{rad\,m^{-1}}\) \\
+\(\omega\) & 角频率 & \(\mathrm{rad\,s^{-1}}\) \\
+\(\phi_0\) & 初相位 & \(\mathrm{rad}\) \\
+\bottomrule
+\end{longtable}
+
+固定时刻看空间图像，相邻同相位位置的距离为\textbf{波长（wavelength）} \(\lambda\)：
+\[
+k\lambda=2\pi
+\quad\Rightarrow\quad
+k=\frac{2\pi}{\lambda}.
+\]
+
+固定位置看时间变化，状态重复一次所需时间为\textbf{周期（period）} \(T\)：
+\[
+\omega T=2\pi
+\quad\Rightarrow\quad
+\omega=\frac{2\pi}{T}.
+\]
+
+每秒重复的周期数为\textbf{频率（frequency）} \(f\)：
+\[
+\boxed{f=\frac1T},
+\qquad
+\omega=2\pi f.
+\]
+
+频率单位为赫兹：
+\[
+1\ \mathrm{Hz}=1\ \mathrm{s^{-1}}.
+\]
+
+\paragraph{从相位不变推导波速}
+
+跟随一个波峰，相位保持不变：
+\[
+kx-\omega t+\phi_0=\text{常数}.
+\]
+
+对时间求导：
+\[
+k\frac{dx}{dt}-\omega=0.
+\]
+
+于是相位传播速度为：
+\[
+v_{\mathrm p}=\frac{\omega}{k}
+=\frac{2\pi f}{2\pi/\lambda}.
+\]
+
+因此：
+\[
+\boxed{v_{\mathrm p}=f\lambda}.
+\]
+
+在真空中 \(v_{\mathrm p}=c\)，所以：
+\[
+\boxed{c=f\lambda_0}.
+\]
+
+这里 \(\lambda_0\) 专门表示真空波长。
+
+若表达式为 \(\cos(kx+\omega t+\phi_0)\)，固定相位的位置随时间向负 \(x\) 移动，因此波沿 \(-x\) 传播。
+
+\paragraph{相位差是什么？}
+
+对于同一时刻相距 \(\Delta x\) 的两点：
+\[
+\Delta\phi=k\Delta x
+=\frac{2\pi}{\lambda}\Delta x.
+\]
+
+对固定位置相隔 \(\Delta t\) 的两个时刻，按上述行波约定：
+\[
+\Delta\phi=-\omega\Delta t.
+\]
+
+相位差为 \(2\pi\) 表示相差一个完整周期；相位差为 \(\pi\) 表示一个处于正峰值时，另一个处于负峰值。
+
+相位不是物体的绝对距离。单频相位测量只能直接给出一个周期内的信息；相差整数个波长的路径可能具有相同相位。
+
+\subsection{电磁波中三个方向的关系}
+
+对于沿 \(+x\) 方向传播、在真空中的线偏振平面波：
+\[
+\mathbf E
+=\hat{\mathbf y}E_0\cos(kx-\omega t+\phi_0),
+\]
+\[
+\mathbf B
+=\hat{\mathbf z}B_0\cos(kx-\omega t+\phi_0),
+\]
+且
+\[
+\boxed{B_0=\frac{E_0}{c}}.
+\]
+
+因此：
+\begin{itemize}
+\item 电场垂直于传播方向；
+\item 磁场垂直于传播方向；
+\item 电场与磁场相互垂直；
+\item 电场与磁场同相；
+\item \(\mathbf E\times\mathbf B\) 指向传播方向。
+\end{itemize}
+
+当两个场同时反向时，叉积方向仍然不变，所以能量仍向同一方向传播。
+
+在这种波里，电场与磁场不是一个最大时另一个为零。那种四分之一周期的错位不适用于这里的真空行波。
+
+\subsection{叠加、相干与干涉}
+
+\subsubsection{为什么波可以叠加？}
+
+在真空和线性介质中，多个波同时存在时，总电场为各电场的矢量和：
+\[
+\mathbf E_{\mathrm{total}}
+=\mathbf E_1+\mathbf E_2+\cdots.
+\]
+
+这里的线性意味着介质响应与场强近似成正比。在强激光等非线性情形下，可能出现新的频率等现象，本章的简单叠加讨论不覆盖这些情况。
+
+\subsubsection{相位关系为何决定明暗？}
+
+考虑同频、同偏振、同振幅的两个场：
+\[
+E_1=E_0\cos\theta,
+\qquad
+E_2=E_0\cos(\theta+\Delta\phi).
+\]
+
+利用三角恒等式：
+\[
+E_1+E_2
+=
+2E_0\cos\left(\frac{\Delta\phi}{2}\right)
+\cos\left(\theta+\frac{\Delta\phi}{2}\right).
+\]
+
+合成振幅取决于相位差：
+\begin{itemize}
+\item \(\Delta\phi=0\)：振幅为 \(2E_0\)；
+\item \(\Delta\phi=\pi\)：局部电场可以完全抵消；
+\item 其他相位差：介于两者之间。
+\end{itemize}
+
+这种由叠加产生的稳定增强和减弱称为\textbf{干涉（interference）}。
+
+\subsubsection{相干不是“完全相同”}
+
+\textbf{相干性（coherence）}描述场之间相位关系的稳定性或相关程度。
+
+若相位差在测量平均时间内足够稳定，干涉项可以保留。若相位差快速随机变化，探测器积分后常看不到稳定条纹。
+\begin{itemize}
+\item 时间相干性与不同时间的场相关程度有关；
+\item 空间相干性与不同位置的场相关程度有关。
+\end{itemize}
+
+实际光源存在有限带宽。通常带宽越窄，能够维持相关的时间尺度越长。
+
+光学遥感中的太阳反射光并不是“不能干涉”；而是普通成像探测器通常不保留相对于一个稳定参考的光学载波相位。雷达则可以利用自身发射信号作为相位参考。
+
+
+\subsection{反射与折射：界面为什么改变传播？}
+
+光从空气进入水，传播方向可能改变；光照到玻璃上，一部分进入玻璃，一部分返回空气。
+
+介质中的电子和原子会响应入射电磁场。它们的响应形成新的电磁场，与入射场共同满足界面两侧的边界条件，最终表现为反射和透射。
+
+因此，反射并不是光碰到一堵“完全硬的墙”后机械反弹；折射也不是光子像小球一样在界面受到一次普通碰撞。
+
+在均匀、各向同性、透明介质中，定义\textbf{折射率（refractive index）}：
+\[
+n=\frac{c}{v_{\mathrm p}}.
+\]
+
+$n$ 无量纲，$v_{\mathrm p}$ 为该频率的相速度。
+
+对静止平面界面：
+\[
+\theta_{\mathrm r}=\theta_{\mathrm i},
+\]
+\[
+\boxed{n_1\sin\theta_{\mathrm i}=n_2\sin\theta_{\mathrm t}}
+\]
+
+分别为反射定律和 \textbf{Snell 定律（Snell's law）}。所有角度均从界面法线测量。
+
+其根本约束之一是：在界面上，各波的时间变化和沿界面的相位必须相互匹配。
+
+这也解释了为什么通过静止界面时通常：
+\[
+f_1=f_2,\qquad \lambda_2=\frac{v_{\mathrm p,2}}{f}.
+\]
+
+\textbf{变的是波速和波长，不是频率。}
+
+若 $n_2>n_1$，波在介质 2 中相速度较小、波长较短，折射方向更靠近法线。
+
+反射多少还取决于折射率、入射角和偏振，严格关系由 Fresnel 方程给出。对于粗糙地表，许多局部表面方向共同参与散射，简单镜面模型不再充分。
+
+遥感中的透镜成像、大气折射、水面耀斑和雷达镜面反射，都与这些规律相关。
+
+\subsection{衍射：为什么有限孔径不能形成无限清晰的像？}
+
+波通过狭缝后，会向几何直线传播区域之外扩展；绕过障碍物边缘时，也可能进入几何阴影区。这称为\textbf{衍射（diffraction）}。
+
+理解衍射可以从叠加出发：孔径不同位置的场传播到远处后具有不同路径长度，因此发生相长与相消，形成角度分布。
+
+不能把孔径中的每个数学“子波源”都当作独立的真实小灯泡；它们是求解波传播的有效表述。
+
+对于宽度为 $a$ 的均匀照明狭缝，在远场条件下，第一个暗纹满足：
+\[
+a\sin\theta=\lambda.
+\]
+
+当角度较小时：
+\[
+\theta\sim\frac{\lambda}{a}.
+\]
+
+对于理想、均匀照明的圆形孔径，衍射图样第一暗环的角半径约为：
+\[
+\boxed{\theta\approx1.22\frac{\lambda}{D}}
+\]
+
+其中：
+\begin{itemize}
+  \item $D$：孔径直径，单位 $\mathrm m$；
+  \item $\lambda$：波长，单位 $\mathrm m$；
+  \item $\theta$：小角度，单位 $\mathrm{rad}$。
+\end{itemize}
+
+因此：
+\begin{itemize}
+  \item 波长越长，同样孔径下衍射扩展越明显；
+  \item 孔径越大，同样波长下角分辨能力越好。
+\end{itemize}
+
+当障碍物或孔径尺寸远大于波长时，几何光学往往较好；尺寸与波长接近时，波动效应不可忽略。
+
+遥感系统的实际分辨率还受采样、运动、像差、大气和处理方法限制，不能只根据像元大小判断，也不能只根据衍射公式判断。
+
+微波波长比可见光长得多，因此雷达需要较大天线；合成孔径雷达进一步利用平台运动和相干处理形成有效的长孔径。
+
+\subsection{偏振：电场朝哪个方向振动？}
+
+对于沿 $+x$ 传播的横波，电场可以在垂直于 $x$ 的平面内有不同变化方式。
+
+\textbf{偏振（polarization）}描述固定位置处电场矢量随时间变化的方向和轨迹。
+
+\begin{itemize}
+  \item \textbf{线偏振（linear polarization）}：电场沿固定直线往复变化；
+  \item \textbf{圆偏振（circular polarization）}：电场矢量端点随时间描绘圆；
+  \item \textbf{椭圆偏振（elliptical polarization）}：一般情况下端点描绘椭圆。
+\end{itemize}
+
+圆偏振可以由两个相互垂直、等振幅、相位差为 $\pi/2$ 的线偏振分量叠加得到。
+
+\textbf{非偏振光（unpolarized light）}不是“没有电场方向”，而是电场方向的统计变化使其没有稳定的优选偏振方向。
+
+理想线偏振片透过入射电场沿透光轴的分量。若入射光为线偏振，夹角为 $\theta$：
+\[
+E_{\mathrm{out}}=E_{\mathrm{in}}\cos\theta.
+\]
+
+由于平均能量通量与振幅平方成正比：
+\[
+\boxed{\mathcal I_{\mathrm{out}}=\mathcal I_{\mathrm{in}}\cos^2\theta}
+\]
+
+这是 \textbf{Malus 定律（Malus's law）}。这里 $\mathcal I$ 表示平面波平均能量通量密度，单位为 $\mathrm{W\,m^{-2}}$。
+
+该式假设理想偏振片和完全线偏振入射波。非偏振光通过理想线偏振片，平均透过一半，而不能直接把某个固定夹角代入。
+
+在雷达中，常用 H、V 表示约定基底中的水平、垂直线偏振。按常用“先发射、后接收”的记法：
+\begin{itemize}
+  \item VV：垂直发射，垂直接收；
+  \item VH：垂直发射，水平接收；
+  \item HH、HV 同理。
+\end{itemize}
+
+不同结构会使返回信号的偏振分量发生不同变化，因此极化通道提供了单一亮度之外的信息。但“某种极化对应某一种地物”并不是普遍一一映射。
+
+\subsection{电磁波如何传递能量？}
+
+电磁场具有能量。在真空中，电磁能量密度为：
+\[
+u=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2.
+\]
+
+其中 $u$ 的单位为 $\mathrm{J\,m^{-3}}$，两项分别为电场和磁场的能量密度。
+
+对于真空平面行波，$B=E/c$，两项相等：
+\[
+u=\varepsilon_0E^2.
+\]
+
+电磁能流由 \textbf{Poynting 矢量（Poynting vector）}描述：
+\[
+\boxed{\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B}
+\]
+
+其方向表示瞬时能量流动方向，单位为：
+\[
+[\mathbf S]=\mathrm{W\,m^{-2}}.
+\]
+
+对于真空平面行波：
+\[
+S=\varepsilon_0cE^2=uc.
+\]
+
+若
+\[
+E=E_0\cos(kx-\omega t+\phi_0),
+\]
+
+则对一个或多个完整周期平均：
+\[
+\langle\cos^2\rangle=\frac12,
+\]
+
+因此：
+\[
+\boxed{\mathcal I=\langle S\rangle=\frac12\varepsilon_0cE_0^2}
+\]
+
+也可以用电场有效值 $E_{\mathrm{rms}}=E_0/\sqrt2$ 写成：
+\[
+\mathcal I=\varepsilon_0cE_{\mathrm{rms}}^2.
+\]
+
+所以振幅增加到两倍，平均能量通量增加到四倍。
+
+\textbf{适用条件必须记住：}这里讨论真空中的单向平面传播波，$E_0$ 是峰值振幅。对近场、驻波、多方向辐射或吸收介质，不能直接使用这个简单关系。
+
+例如两束相向传播的波可形成驻波，局部电场振幅很大，却没有相应的单向平均净能流。
+
+\subsubsection*{为什么相消干涉不违反能量守恒？}
+
+局部暗纹并不意味着能量凭空消失。完整干涉系统中，能量在空间重新分布，其他位置或输出方向会增强。必须把整个系统中的能量流一起计算。
+
+\subsection{振幅、频率与“能量”不是同一个概念}
+
+这里需要提前引入一个量子关系，以免以后把“高频”误解为“总辐射功率一定大”。
+
+单个\textbf{光子（photon）}的能量为：
+\[
+\boxed{E_\gamma=hf=\frac{hc}{\lambda_0}}
+\]
+
+其中：
+\begin{itemize}
+  \item $E_\gamma$：单个光子的能量，单位 $\mathrm J$；
+  \item $h=6.626\,070\,15\times10^{-34}\ \mathrm{J\,s}$：Planck 常数；
+  \item $f$：频率，单位 $\mathrm{Hz}$。
+\end{itemize}
+
+频率越高，单个光子的能量越大。
+
+但单位时间到达多少光子，是另一个问题。对单色辐射：
+\[
+P=\dot N\,hf,
+\]
+
+其中 $\dot N$ 为每秒到达的光子数，单位 $\mathrm{s^{-1}}$。
+
+因此：
+\begin{itemize}
+  \item 场振幅主要关联经典波的能量通量；
+  \item 频率关联时间振荡速度，也关联单个光子的能量；
+  \item 总功率还取决于光子到达速率。
+\end{itemize}
+
+一束很弱的紫外光，完全可能比一束很强的微波携带更少的总功率。
+
+本章以经典电磁波为主；光子的引入是为了区分概念，并不是用量子术语替代波动解释。
+
+\subsection{电磁波谱：连续变化的同一种物理现象}
+
+\textbf{电磁波谱（electromagnetic spectrum）}按频率或真空波长排列电磁辐射。
+
+可见光只是其中一小段。不同名称并不表示不同的基本传播定律，也没有天然的硬边界。
+
+下表给出入门学习用的近似范围；不同学科和仪器的划分可能不同。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+波段 & 英文 & 常见近似波长范围或代表区域 & 遥感中的初步联系 \\
+\midrule
+\endfirsthead
+\toprule
+波段 & 英文 & 常见近似波长范围或代表区域 & 遥感中的初步联系 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+伽马射线 & Gamma rays & 常小于约 $0.01\ \mathrm{nm}$，与 X 射线可重叠 & 核过程、空间高能观测；不是常规地表成像主力 \\
+X 射线 & X-rays & 约 $0.01$--$10\ \mathrm{nm}$ & 高能过程，常规大气下地表成像受限 \\
+紫外 & Ultraviolet, UV & 约 $10$--$400\ \mathrm{nm}$ & 臭氧及部分大气成分探测 \\
+可见光 & Visible light & 约 $400$--$700\ \mathrm{nm}$ & 地表颜色、植被色素、水色 \\
+近红外 & Near-infrared, NIR & 本章采用约 $0.7$--$1.3\ \mathrm{\mu m}$ & 植被结构、陆水差异 \\
+短波红外 & Shortwave infrared, SWIR & 地表遥感常关注约 $1.3$--$2.5\ \mathrm{\mu m}$ & 水分、矿物吸收特征 \\
+热红外 & Thermal infrared, TIR & 地球观测常用窗口约 $3$--$5$、$8$--$14\ \mathrm{\mu m}$ & 地表和大气热辐射 \\
+微波 & Microwave & 常约 $1\ \mathrm{mm}$--$1\ \mathrm m$ & 雷达、被动微波、降水与海洋观测 \\
+无线电波 & Radio waves & 广义范围包含微波，并延伸至更长波长 & 电离层、无线电探测与通信 \\
+\end{longtable}
+\endgroup
+
+几点需要特别说明：
+
+第一，伽马射线与 X 射线有时也按产生机制区分，因此不能仅靠一个波长边界严格分开。
+
+第二，“热红外”是与应用和辐射来源相关的术语，不意味着其他波长不可能由热过程产生。太阳也发出热辐射，其中有大量可见光和近红外。
+
+第三，上表列的是常用类别与窗口，没有列尽红外全部子区间。不存在因为表中没写而“缺失”的电磁波。
+
+第四，微波属于广义无线电波。把二者列在不同行只是为了突出遥感习惯。
+
+常用单位换算：
+\[
+1\ \mathrm{nm}=10^{-9}\ \mathrm m,
+\qquad
+1\ \mathrm{\mu m}=10^{-6}\ \mathrm m,
+\]
+\[
+1\ \mathrm{mm}=10^{-3}\ \mathrm m,
+\qquad
+1\ \mathrm{GHz}=10^9\ \mathrm{Hz},
+\]
+\[
+1\ \mathrm{THz}=10^{12}\ \mathrm{Hz}.
+\]
+
+在真空中：
+\[
+f=\frac c{\lambda_0}.
+\]
+
+波长越长，频率越低，但传播速度相同。
+
+\subsection{为什么电磁波能携带远处物体的信息？}
+
+物体中的电荷会响应入射电磁场。响应取决于材料组成、结构、温度、含水状况、几何形态和入射条件。
+
+这些响应改变离开物体的场：
+\begin{itemize}
+  \item \textbf{振幅}变化：能量被吸收、向其他方向散射，或增强到某个方向；
+  \item \textbf{相位}变化：路径长度与材料响应改变；
+  \item \textbf{频率或频谱}变化：不同频率受到不同吸收和散射；相对运动还可能产生 Doppler 频移；
+  \item \textbf{偏振}变化：不同方向的电场分量受到不同响应；
+  \item \textbf{传播方向}变化：反射、折射和散射重新分配能量方向。
+\end{itemize}
+
+辐射到达远处传感器时，仍保留其中一部分变化，因此可以作为物体性质的证据。
+
+但“携带信息”不等于“唯一指明原因”。同一个低亮度像元，可能对应吸收强的地物、阴影、弱照明、厚大气，或者不同的观测方向。遥感反演必须处理这种多解性。
+
+\clearpage
+\section[Mathematical and Physical Reasoning｜数学与物理推理]{Mathematical and Physical Reasoning\\[1pt]\large 数学与物理推理}
+
+\Needspace{16\baselineskip}
+\subsection*{例题 1：从 Sentinel-2 光学波长到 Sentinel-1 微波频率}
+
+\paragraph{问题}
+使用以下代表值：
+\begin{itemize}
+  \item Sentinel-2 MSI 蓝光波段 B2：标称中心波长 $490\ \mathrm{nm}$；
+  \item Sentinel-2 MSI 近红外波段 B8：标称中心波长 $842\ \mathrm{nm}$；
+  \item Sentinel-1 C-SAR：中心频率 $5.405\ \mathrm{GHz}$。
+\end{itemize}
+
+计算光学波段的代表频率及雷达波长，并比较传播速度。
+
+这些光学数值是标称值。真实波段有有限宽度，不同卫星仪器的实际光谱响应和中心值可能略有差异；科研计算应使用对应仪器的光谱响应函数。\href{https://l0.pages.eopf.copernicus.eu/l0/main/sum/notebooks/s2_l0_processor_tutorial.html}{Copernicus MSI 波段说明}、\href{https://sentiwiki.copernicus.eu/web/s1-mission}{Sentinel-1 仪器参数}。
+
+\paragraph{解}
+蓝光：
+\[
+\lambda_{\mathrm B2}=490\times10^{-9}\ \mathrm m.
+\]
+\[
+f_{\mathrm B2}
+=\frac{2.99792458\times10^8}{490\times10^{-9}}
+\approx6.12\times10^{14}\ \mathrm{Hz}
+=612\ \mathrm{THz}.
+\]
+
+近红外：
+\[
+f_{\mathrm B8}
+=\frac{2.99792458\times10^8}{842\times10^{-9}}
+\approx3.56\times10^{14}\ \mathrm{Hz}
+=356\ \mathrm{THz}.
+\]
+
+Sentinel-1：
+\[
+\lambda_{\mathrm{S1}}
+=\frac{2.99792458\times10^8}{5.405\times10^9}
+\approx0.05547\ \mathrm m
+=5.547\ \mathrm{cm}.
+\]
+
+蓝光频率与雷达频率之比约为：
+\[
+\frac{6.12\times10^{14}}{5.405\times10^9}
+\approx1.13\times10^5.
+\]
+
+蓝光每秒振荡次数约为该微波的 11 万倍，但它们在真空中的传播速度完全相同。
+
+\paragraph{物理解释}
+微波周期较长，每个周期内传播的距离也较长，因此波长更长。不能从“波峰间隔更远”推出“波峰跑得更快”。
+
+还应注意：B2 和 B8 并非单色激光。这里计算的是与代表波长对应的代表频率，实际探测器对一段频谱积分。
+
+\Needspace{16\baselineskip}
+\subsection*{例题 2：读懂一条正弦电磁波}
+
+\paragraph{问题}
+真空中的电场为：
+\[
+E_y(x,t)=
+6.0\cos\left[
+2\pi\left(
+\frac{x}{0.060\ \mathrm m}
+-\frac{t}{2.0\times10^{-10}\ \mathrm s}
+\right)
++\frac{\pi}{3}
+\right]\ \mathrm{V\,m^{-1}}.
+\]
+
+\Needspace{7\baselineskip}
+求：
+\begin{enumerate}
+  \item 振幅、波长、周期、频率和波速；
+  \item 传播方向；
+  \item 同时刻相隔 $1.5\ \mathrm{cm}$ 两点的相位差；
+  \item $x=0,t=0$ 处的电场；
+  \item 振幅加倍和频率加倍分别意味着什么。
+\end{enumerate}
+
+\paragraph{解}
+直接比较标准式：
+\[
+E_0=6.0\ \mathrm{V\,m^{-1}},\quad
+\lambda=0.060\ \mathrm m,\quad
+T=2.0\times10^{-10}\ \mathrm s.
+\]
+\[
+f=\frac1T=5.0\times10^9\ \mathrm{Hz}=5.0\ \mathrm{GHz}.
+\]
+\[
+v=f\lambda=(5.0\times10^9)(0.060)
+=3.0\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+空间项为正、时间项为负，因此沿 $+x$ 方向传播。
+
+相位差：
+\[
+\Delta\phi=\frac{2\pi}{0.060}(0.015)=\frac\pi2.
+\]
+
+这是四分之一周期的空间相位差。
+
+初始电场：
+\[
+E_y(0,0)=6.0\cos\frac\pi3=3.0\ \mathrm{V\,m^{-1}}.
+\]
+
+初始值不等于振幅，因为初相位不是零。
+
+若振幅变为 $12.0\ \mathrm{V\,m^{-1}}$，平均能量通量变为四倍，但频率、周期和波长不必改变。
+
+若频率加倍而仍在真空传播，则：
+\[
+\lambda'=\frac c{2f}=\frac\lambda2=0.030\ \mathrm m.
+\]
+
+不能在保持真空波速的同时，让频率加倍而波长不变。
+
+\Needspace{12\baselineskip}
+\paragraph{图像理解}
+在 $t=0$ 的空间快照中：
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+位置 & 相位 & 电场 \\
+\midrule
+\endfirsthead
+\toprule
+位置 & 相位 & 电场 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$x=0$ & $\pi/3$ & $3.0\ \mathrm{V\,m^{-1}}$ \\
+$x=0.015\ \mathrm m$ & $5\pi/6$ & 约 $-5.20\ \mathrm{V\,m^{-1}}$ \\
+$x=0.030\ \mathrm m$ & $4\pi/3$ & $-3.0\ \mathrm{V\,m^{-1}}$ \\
+$x=0.060\ \mathrm m$ & $7\pi/3$ & $3.0\ \mathrm{V\,m^{-1}}$ \\
+\end{longtable}
+\endgroup
+
+经过一个周期，固定位置的电场重复；沿空间移动一个波长，同一时刻的电场也重复。这是同一个波的两种切片。
+
+\Needspace{16\baselineskip}
+\subsection*{例题 3：场强如何变成接收功率？}
+
+\paragraph{问题}
+一束近似真空平面波的峰值电场为：
+\[
+E_0=10.0\ \mathrm{V\,m^{-1}}.
+\]
+
+计算平均能量通量。若一个理想吸收面垂直于传播方向、面积为 $1.0\ \mathrm{cm^2}$，收到的平均功率是多少？
+
+\paragraph{解}
+\[
+\mathcal I=\frac12\varepsilon_0cE_0^2.
+\]
+
+代入：
+\[
+\mathcal I\approx
+\frac12(8.854\times10^{-12})
+(2.998\times10^8)(10.0)^2
+\approx0.133\ \mathrm{W\,m^{-2}}.
+\]
+
+面积为：
+\[
+A=1.0\times10^{-4}\ \mathrm{m^2}.
+\]
+
+所以：
+\[
+P=\mathcal IA=0.133\times10^{-4}
+=1.33\times10^{-5}\ \mathrm W
+=13.3\ \mathrm{\mu W}.
+\]
+
+\paragraph{条件与解释}
+这是假设波在该面积上均匀、垂直入射且完全吸收的结果。真实探测器还涉及光学透过率、量子效率、有效接收面积和电子增益等。
+
+若吸收平面倾斜，且其他条件不变，应使用投影面积 $A\cos\theta$。对于真实天线，还应使用与方向、频率和极化有关的有效面积，不能直接拿几何面积替代。
+
+\Needspace{16\baselineskip}
+\subsection*{例题 4：偏振怎样帮助区分散射机制？}
+
+\paragraph{场景}
+雷达以 V 偏振照射两片区域：
+\begin{itemize}
+  \item 区域 A：理想化的水平、光滑、各向同性表面；
+  \item 区域 B：具有不同朝向叶片和枝条的植被冠层。
+\end{itemize}
+
+为什么同时测量 VV 和 VH，比只测 VV 更有信息？
+
+\paragraph{推理}
+对区域 A，在理想平面界面和相应线偏振基底下，反射主要保留共极化分量，不产生明显交叉极化。不过在侧视雷达几何下，镜面反射可能指向远离雷达的方向，因此 VV 回波也可能很弱。
+
+区域 B 中，许多不同朝向的散射体及多次散射会混合偏振分量，因此可能出现明显的 VH 回波。
+
+由此可以提出一个可检验判断：\textbf{在其他条件可比时，交叉极化相对于共极化的变化，可以提供散射结构变化的证据。}
+
+但不能直接得出“VH 强就是森林”。粗糙地表、复杂建筑结构、入射角、仪器串扰及噪声也会影响结果。极化信息帮助约束机制，而不是自动生成唯一类别。
+
+\Needspace{16\baselineskip}
+\subsection*{例题 5：相位如何帮助测量地表位移？}
+
+\paragraph{问题}
+雷达发射信号到地面，再接收返回信号。若雷达到一个稳定散射点的单程距离改变 $\Delta R$，传播路径总共改变多少？对应的相位变化是多少？
+
+\paragraph{推导}
+单程距离为 $R$，往返路程为 $2R$。
+
+忽略介质延迟时，往返时间为：
+\[
+\tau=\frac{2R}{c}.
+\]
+
+于是：
+\[
+\boxed{R=\frac{c\tau}{2}}.
+\]
+
+接收波相对于发射参考的传播相位，按一种常用约定可写为：
+\[
+\phi=-2kR+\phi_{\mathrm{scatter}}.
+\]
+
+如果散射相位保持不变：
+\[
+\Delta\phi=-2k\Delta R=-\frac{4\pi}{\lambda}\Delta R.
+\]
+
+因此幅值关系为：
+\[
+\boxed{|\Delta\phi|=\frac{4\pi}{\lambda}|\Delta R|}.
+\]
+
+正负号取决于复信号和干涉图的定义；使用具体软件时必须核对。
+
+对 Sentinel-1 的 $\lambda\approx0.05547\ \mathrm m$，若距离变化 $1.0\ \mathrm{cm}$：
+\[
+|\Delta\phi|=\frac{4\pi}{0.05547}(0.010)
+\approx2.27\ \mathrm{rad}.
+\]
+
+一个完整 $2\pi$ 相位周期对应：
+\[
+|\Delta R|=\frac\lambda2\approx2.77\ \mathrm{cm}.
+\]
+
+\paragraph{物理意义}
+厘米级位移虽然远小于一个常见雷达图像像元，却能明显改变波的相位。空间分辨率与位移测量灵敏度不是同一个概念。
+
+\paragraph{限制}
+真实观测相位还包含地形、轨道、大气传播、散射变化和噪声。只有在相干性足够好，并且这些贡献被建模或控制后，才能把剩余相位解释为沿雷达视线方向的位移。
+
+\clearpage
+\section[Connections to Remote Sensing｜与遥感的联系]{Connections to Remote Sensing\\[1pt]\large 与遥感的联系}
+
+\subsection{被动观测与主动观测}
+
+\textbf{被动遥感（passive remote sensing）}接收自然存在的辐射，例如：
+\begin{itemize}
+  \item 太阳光被地表反射后的辐射；
+  \item 地表和大气自身发出的热辐射。
+\end{itemize}
+
+\textbf{主动遥感（active remote sensing）}由仪器主动发射电磁信号，再接收回波，例如雷达和激光雷达。
+
+主动系统知道自己发射信号的时间、频率、波形和偏振，因此可以建立受控参考。被动系统则需要描述自然辐射源及其变化。
+
+“被动”不意味着不能测距；“主动”也不意味着结果不受环境影响。两者只是辐射源的区别。
+
+\subsection{光学影像为什么常侧重光谱辐射量？}
+
+可见光频率通常为 $10^{14}\ \mathrm{Hz}$ 量级。普通光学成像探测器不会逐次记录电场每一个正负振荡，而是把曝光时间内吸收的辐射转换为电子信号。
+
+滤光片和探测器响应把连续光谱分成有限波段。一个波段的测量一般是波段内辐射的加权积分。
+
+因此，普通多光谱影像主要保留：
+\begin{itemize}
+  \item 从哪个方向或地面区域接收；
+  \item 在哪个波段接收；
+  \item 接收了多少辐射。
+\end{itemize}
+
+这不意味着光学技术不能测相位或偏振。光学干涉仪、偏振成像仪和相干激光系统都可以保留更多信息，只是普通多光谱成像器并不以此为主要测量方式。
+
+\subsection{SAR 为什么需要相位？}
+
+\textbf{合成孔径雷达（Synthetic Aperture Radar, SAR）}利用平台运动，从多个位置观察同一目标。
+
+不同位置接收到的回波具有不同传播相位。处理器根据运动与几何模型对这些回波进行相干组合，使某个位置的目标得到聚焦。
+
+如果把相位全部丢弃，就无法执行同样的相干聚焦过程。相位不仅用于后来的形变测量，也是 SAR 成像本身的重要组成部分。
+
+聚焦后的\textbf{单视复数产品（Single Look Complex, SLC）}保留复信号，可表示为：
+\[
+z=a\,e^{i\phi}.
+\]
+
+其中 $a$ 表示与处理后回波幅度相关的量，$\phi$ 为相位；$z$ 的实际数值标度取决于产品与定标。
+
+\textbf{地距检测产品（Ground Range Detected, GRD）}已经经过检测等处理，不保留用于常规重复轨道干涉的复相位。因此不能把 GRD 当作 SLC 的等价替代品。\href{https://sentiwiki.copernicus.eu/web/s1-products}{Sentinel-1 产品说明}。
+
+\subsection{必须分清的辐射量}
+
+日常语言中的“光强”“亮度”非常含糊。科研时应使用明确定义。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+物理量 & 定义或含义 & 单位 \\
+\midrule
+\endfirsthead
+\toprule
+物理量 & 定义或含义 & 单位 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+辐射能量 $U$ & 一段时间内的辐射能量 & $\mathrm J$ \\
+辐射通量／辐射功率 $\Phi_{\mathrm e}$ & $dU/dt$ & $\mathrm W$ \\
+辐照度 $E_{\mathrm e}$ & 单位接收面积上的入射辐射功率 & $\mathrm{W\,m^{-2}}$ \\
+辐亮度 $L$ & 单位投影面积、单位立体角中的辐射功率 & $\mathrm{W\,m^{-2}\,sr^{-1}}$ \\
+光谱辐亮度 $L_\lambda$ & 单位波长间隔的辐亮度 & $\mathrm{W\,m^{-2}\,sr^{-1}}$ $\mathrm{\mu m^{-1}}$ 等 \\
+反射率 $\rho$ & 指定光谱与几何条件下反射相对于入射的比例 & 无量纲 \\
+发射率 $\epsilon$ & 与同温黑体相比的热辐射发射能力 & 无量纲 \\
+亮温 $T_{\mathrm b}$ & 将观测辐亮度等效为黑体辐射时对应的温度 & $\mathrm K$ \\
+热力学温度 $T$ & 描述物体热状态的温度 & $\mathrm K$ \\
+\end{longtable}
+\endgroup
+
+辐亮度的数学定义为：
+\[
+L=\frac{d^2\Phi_{\mathrm e}}{dA\cos\theta\,d\Omega}.
+\]
+
+这里 $dA\cos\theta$ 是沿传播方向的投影面积，$d\Omega$ 是立体角，单位为球面度 $\mathrm{sr}$。立体角衡量一个方向范围的大小。
+
+辐照度可以看作来自各入射方向的辐亮度按投影因子积分：
+\[
+E_{\mathrm e}=\int_{\text{入射半球}}L_{\mathrm{in}}\cos\theta\,d\Omega.
+\]
+
+本章的平面波能量通量 $\mathcal I$，对垂直于波束的接收面，可以对应其辐照度。但一般场景中的辐亮度还保留方向信息，二者不能互换。
+
+反射率还需要区分方向性定义。严格的总反射功率与入射功率之比，对无额外能量源的表面不超过 1；遥感常用的某些方向反射因子并不是这个总功率比，可以大于 1，不能据此直接判为违反能量守恒。
+
+亮温和真实温度通常不相等，因为真实地物未必是黑体，还可能受到大气吸收、发射及环境反射影响。热辐射的详细定量理论将在后续学习中建立。
+
+\subsection{从探测器记录到科研结论，需要经过几层？}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+层次 & 光学例子 & 雷达例子 \\
+\midrule
+\endfirsthead
+\toprule
+层次 & 光学例子 & 雷达例子 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+仪器直接记录 & 光电转换后的电荷、电压、数字计数 & 接收电信号及其数字化同相／正交分量 \\
+定标后的观测量 & 传感器处的波段辐亮度 & 定标回波强度、复信号 \\
+校正或标准化后的产品 & 地表反射率估计 & 后向散射系数、经校正的干涉量 \\
+模型反演变量 & 叶面积指数、叶绿素含量等 & 沿视线位移、土壤含水量等 \\
+代理指标与科研解释 & NDVI、“植被活力”等 & 散射变化指标、“洪水区”“受扰动区”等 \\
+\end{longtable}
+\endgroup
+
+这些层次之间并没有一道绝对不含模型的边界：定标和校正也依赖模型。区分它们的目的，是明确每一步额外引入了哪些假设。
+
+例如 Sentinel-2 L1C 提供大气顶反射率，L2A 提供经过大气校正的地表反射率；它们都不是未经处理的探测器原始计数。\href{https://sentiwiki.copernicus.eu/web/s2-products}{Sentinel-2 产品定义}。
+
+
+\clearpage
+\section[Real-World Remote Sensing Cases｜真实遥感案例]{Real-World Remote Sensing Cases\\[1pt]\large 真实遥感案例}
+
+\subsection{案例一：用 Sentinel-2 研究农田植被变化}
+
+\subsubsection*{研究问题}
+
+一片农田在两次观测之间，绿色植被覆盖或冠层状态是否改变？这种变化是否与作物生长、收割或水分胁迫有关？
+
+\subsubsection*{从真实光谱形态出发}
+
+绿色叶片的反射光谱通常表现为：
+\begin{itemize}
+  \item 蓝光和红光区域吸收较强；
+  \item 绿光相对更容易被反射；
+  \item 红光到近红外之间反射明显上升，形成\textbf{红边（red edge）}；
+  \item 近红外区域的散射与叶片内部结构密切相关。
+\end{itemize}
+
+红光中的强吸收主要与色素有关；近红外高反射则主要与内部结构造成的散射有关，不能简单说成“叶绿素把近红外反射出来”。
+
+NASA 提供了真实植被光谱及相关观测示例；USGS 光谱库则收录了植物、土壤和其他材料的实验室、野外与机载测量光谱。参见 \href{https://science.nasa.gov/ems/08_nearinfraredwaves/}{NASA：Reflected Near-Infrared Waves}、\href{https://pubs.usgs.gov/publication/ds1035}{USGS Spectral Library Version 7}。
+
+这些真实光谱支持“不同材料具有不同的波长依赖响应”，但不能把单片叶子的实验室光谱原样当作卫星像元的光谱。像元可能同时包含叶片、土壤、阴影和作物行间空隙。
+
+\subsubsection*{为什么选 Sentinel-2？}
+
+它同时具有可见光、近红外和短波红外波段，能够观察不同波段之间的响应差异。对于地表比较，通常优先考虑质量合格的地表反射率产品，并检查云、阴影和观测条件。
+
+一个常见指标是\textbf{归一化植被指数（Normalized Difference Vegetation Index, NDVI）}：
+\[
+\mathrm{NDVI}
+=
+\frac{\rho_{\mathrm{NIR}}-\rho_{\mathrm{red}}}
+{\rho_{\mathrm{NIR}}+\rho_{\mathrm{red}}}.
+\]
+
+两个反射率均无量纲，因此 NDVI 无量纲。分母不能为零；波段、处理方法和质量控制必须可比。
+
+下面是\textbf{教学设定值，不是某次卫星实测结果}：
+\[
+\rho_{\mathrm{red}}=0.05,
+\qquad
+\rho_{\mathrm{NIR}}=0.45.
+\]
+则：
+\[
+\mathrm{NDVI}
+=\frac{0.45-0.05}{0.45+0.05}
+=0.80.
+\]
+
+这个数值表示近红外与红光存在明显差异，并不等于“健康程度为 80\%”。
+
+\subsubsection*{电磁信息链}
+
+太阳提供入射辐射；叶片色素和结构改变不同波长的场响应；冠层把部分辐射散射到卫星方向；大气再次修改信号；MSI 测得不同波段的辐射响应；处理系统估计反射率；研究者再计算指标或反演生物物理变量。
+
+\subsubsection*{数据局限与科研判断}
+
+若 NDVI 下降，至少有几种可能：
+\begin{itemize}
+  \item 绿色叶面积减少；
+  \item 色素或叶片结构变化；
+  \item 裸土比例增大；
+  \item 阴影比例改变；
+  \item 云或大气校正残差；
+  \item 收割、倒伏或物候变化。
+\end{itemize}
+
+所以，“NDVI 下降”可作为进一步调查的证据，却不足以单独证明干旱，更不能直接证明某种病害。
+
+要判断原因，需要时间序列、作物历、气象或土壤资料、现场观测，以及其他波段或传感器证据。
+
+\subsection{案例二：用 Sentinel-1 干涉相位观测意大利地震形变}
+
+\subsubsection*{真实事件}
+
+ESA 发布过一幅针对 2016 年 8 月 24 日意大利中部地震的干涉图，由地震前后的 Sentinel-1 观测组合得到，观测日期为 2016 年 8 月 15 日和 8 月 27 日。参见 \href{https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_deformation}{ESA：Italy earthquake deformation}。
+
+\subsubsection*{研究问题}
+
+地震前后，地表相对于卫星的距离如何变化？形变在空间中如何分布？
+
+\subsubsection*{为什么相位有用？}
+
+前面已经推导，单程距离变化 \(\Delta R\) 会使往返相位改变：
+\[
+|\Delta\phi|=\frac{4\pi}{\lambda}|\Delta R|.
+\]
+
+把两次经过精确配准的复数图像进行比较，可以得到相位差。空间上连续变化的相位常以循环颜色显示，看起来像一圈圈条纹。
+
+这些颜色不是地面真实颜色，也不是直接拍摄到的裂缝，而是相位的可视化。
+
+\subsubsection*{为什么选 SAR？}
+
+雷达主动发射，不依赖太阳照明；C 波段传播通常比可见光更不易被普通云层阻断；相干复数数据允许比较相位。
+
+不过“不依赖太阳”和“通常能穿云”不等于完全不受大气影响。大气传播延迟仍会影响干涉相位。
+
+\subsubsection*{从相位到形变还缺哪些步骤？}
+
+观测相位差可以示意分解为：
+\[
+\begin{aligned}
+\Delta\phi_{\mathrm{obs}}
+={}&\Delta\phi_{\mathrm{deformation}}
++\Delta\phi_{\mathrm{topography}}
++\Delta\phi_{\mathrm{atmosphere}}\\
+&+\Delta\phi_{\mathrm{orbit}}
++\Delta\phi_{\mathrm{noise}}.
+\end{aligned}
+\]
+
+所有相位项的单位均为弧度。这是处理逻辑的示意分解，实际算法中的项可能相互耦合。
+
+要估计形变，需要处理地形、轨道与大气贡献，评估相干性，并在需要时进行\textbf{相位解缠（phase unwrapping）}，即判断相邻区域之间遗漏了多少个整数 \(2\pi\) 周期。
+
+\subsubsection*{数据局限}
+
+植被生长、耕作或强烈地表破坏可能使散射状态改变，造成\textbf{失相干（decorrelation）}。此时相位不再稳定代表同一散射体系的路径变化。
+
+单一观测方向主要约束\textbf{视线方向（line of sight, LOS）}的位移。它并不直接给出完整三维位移，也不能不加说明地称为垂直沉降。通常需要不同观测几何、GNSS 或其他约束。
+
+这个案例展示了遥感与普通摄影的根本差异：图像的科研价值可以来自肉眼看不到的载波相位，而不只是明暗或颜色。
+
+\clearpage
+\section[Common Misconceptions｜常见误解]{Common Misconceptions\\[1pt]\large 常见误解}
+
+\subsection*{误解 1：“电磁波需要空气才能传播。”}
+
+空气是声波等机械波的介质，但不是真空电磁波传播的必要条件。电磁场满足自身的动态方程，能够在没有物质介质时传播。
+
+\subsection*{误解 2：“波长越长，传播速度越快。”}
+
+在真空中所有电磁波速度均为 \(c\)。长波长对应低频率，使 \(f\lambda=c\) 保持不变。介质中的速度可能随频率变化，但必须由介质性质判断。
+
+\subsection*{误解 3：“振幅、频率和能量是同一个概念。”}
+
+振幅描述场变化的大小；频率描述每秒变化次数；平均能量通量与场振幅平方有关；单个光子的能量与频率有关。不同“能量”问题必须分别处理。
+
+\subsection*{误解 4：“电磁波就是可见光。”}
+
+可见光只是电磁波谱中的一小段。近红外、热红外和微波都属于电磁辐射，尽管人眼看不见。
+
+\subsection*{误解 5：“卫星直接识别出森林、土壤湿度或植被健康。”}
+
+探测器记录电磁信号引起的仪器响应。地物类别、土壤含水量和健康状态来自处理、模型与解释，不是未经推断的直接读数。
+
+\subsection*{误解 6：“Maxwell 方程组只是数学，与遥感无关。”}
+
+它们决定天线如何发射与接收、光如何传播、界面如何反射，以及场的方向和能量如何联系。雷达极化、光学衍射和相干成像都以这些规律为基础。
+
+\subsection*{误解 7：“电场线就是电子运动轨迹。”}
+
+场线只表示场方向。电子受力方向与电场相反，而它的运动还受到惯性和初速度影响。
+
+\subsection*{误解 8：“波进入玻璃后速度降低，所以频率也降低。”}
+
+对静止、线性界面，频率通常保持不变。速度降低时，波长随之缩短。
+
+\subsection*{误解 9：“暗纹说明光的能量消失了。”}
+
+干涉改变能量分布。局部减弱需与其他位置或方向的增强一起考察。
+
+\subsection*{误解 10：“近红外影像就是温度影像。”}
+
+对普通地表和白天近红外观测，信号通常主要来自反射太阳辐射。近红外与用于地表温度测量的热红外不能混同。
+
+\subsection*{误解 11：“SAR 相位变化就是地面位移。”}
+
+相位变化还可能来自地形、轨道、大气和散射状态变化。需要校正和相干性条件，且最终首先对应视线方向。
+
+\subsection*{误解 12：“像元是 10 米，就不可能测出厘米位移。”}
+
+像元尺寸、空间分辨率与参数测量精度是不同概念。相位对路径长度的灵敏度由波长决定；但这种灵敏度只有在合适条件下才能转化为可靠精度。
+
+\clearpage
+\section[Key Concepts and Equations｜关键概念与公式]{Key Concepts and Equations\\[1pt]\large 关键概念与公式}
+
+\subsection{双语术语表}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+\textbf{中文} & \textbf{English} & \textbf{本章中的核心含义}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{中文} & \textbf{English} & \textbf{本章中的核心含义}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+电荷 & Electric charge & 决定电磁相互作用的物质属性\\
+电荷守恒 & Conservation of charge & 孤立系统总净电荷不变\\
+电场 & Electric field & 通过 \(q\mathbf E\) 对电荷施力的矢量场\\
+磁场 & Magnetic field & 通过 \(q\mathbf v\times\mathbf B\) 影响运动电荷的矢量场\\
+电磁感应 & Electromagnetic induction & 变化磁通量与感应电场的联系\\
+位移电流 & Displacement current & 变化电通量在磁场定律中的贡献\\
+电磁辐射 & Electromagnetic radiation & 向外传播并携带能量的电磁场\\
+波长 & Wavelength & 同时刻相邻同相位点的空间间隔\\
+频率 & Frequency & 固定位置每秒经历的周期数\\
+振幅 & Amplitude & 振动物理量的最大偏离幅度\\
+相位 & Phase & 波在一个周期中的状态\\
+相干性 & Coherence & 场之间相位关系的稳定性或相关程度\\
+干涉 & Interference & 波叠加导致的增强与减弱\\
+衍射 & Diffraction & 有限孔径、边缘等引起的波动传播效应\\
+偏振／极化 & Polarization & 电场方向随时间变化的方式\\
+折射率 & Refractive index & 真空光速与介质相速度之比\\
+辐照度 & Irradiance & 单位面积接收的辐射功率\\
+辐亮度 & Radiance & 保留面积投影和传播方向信息的辐射量\\
+反射率 & Reflectance & 指定条件下反射相对于入射的比例\\
+后向散射 & Backscatter & 返回辐射源附近方向的散射\\
+合成孔径雷达 & Synthetic Aperture Radar & 利用运动与相干处理进行成像的雷达\\
+干涉合成孔径雷达 & Interferometric SAR, InSAR & 利用 SAR 相位差约束地形或位移等变量\\
+反演 & Retrieval / Inversion & 从观测量和模型推断目标物理变量\\
+代理指标 & Proxy indicator & 与目标性质有关、但不等于目标本身的量\\
+\end{longtable}
+\endgroup
+
+\Needspace{12\baselineskip}
+\subsection{公式总结}
+
+下表中的符号沿用正文定义。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
+\toprule
+\textbf{公式} & \textbf{输出量与单位} & \textbf{主要适用条件}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{公式} & \textbf{输出量与单位} & \textbf{主要适用条件}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{续下页}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\(\displaystyle\mathbf F=\frac{q_1q_2}{4\pi\varepsilon_0r^2}\hat{\mathbf r}\) & 力，\(\mathrm N\) & 真空静止点电荷\\[5pt]
+\(\mathbf E=\mathbf F_{\mathrm{electric}}/q\) & 电场，\(\mathrm{N\,C^{-1}}\) & 小试探电荷，不显著扰动原场\\
+\(\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)\) & 力，\(\mathrm N\) & 经典点电荷运动描述\\
+\(f=1/T\) & 频率，\(\mathrm{Hz}\) & 周期信号\\
+\(v_{\mathrm p}=f\lambda\) & 相速度，\(\mathrm{m\,s^{-1}}\) & 同一频率分量的波长与相速度\\
+\(E_y=E_0\cos(kx-\omega t+\phi_0)\) & 电场，\(\mathrm{V\,m^{-1}}\) & 理想单频、恒振幅、沿 \(+x\) 行波\\
+\(k=2\pi/\lambda,\quad\omega=2\pi f\) & \(\mathrm{rad\,m^{-1}}\)、\(\mathrm{rad\,s^{-1}}\) & 正弦波参数\\
+\(\Delta\phi=2\pi\Delta x/\lambda\) & 相位差，\(\mathrm{rad}\) & 同一时刻沿传播方向比较\\
+\(c=(\mu_0\varepsilon_0)^{-1/2}\) & 速度，\(\mathrm{m\,s^{-1}}\) & 真空\\
+\(B_0=E_0/c\) & 磁场，\(\mathrm T\) & 真空平面行波\\
+\(\mathbf S=\mathbf E\times\mathbf B/\mu_0\) & 能流密度，\(\mathrm{W\,m^{-2}}\) & 本章采用真空形式\\
+\(\mathcal I=\tfrac12\varepsilon_0cE_0^2\) & 平均能流密度，\(\mathrm{W\,m^{-2}}\) & 真空正弦平面行波，峰值振幅\\
+\(n=c/v_{\mathrm p}\) & 无量纲 & 给定频率的相折射率\\
+\(n_1\sin\theta_i=n_2\sin\theta_t\) & 角度关系 & 静止、均匀、各向同性介质界面\\
+\(\theta\approx1.22\lambda/D\) & 角半径，\(\mathrm{rad}\) & 理想圆孔、远场、小角度\\
+\(\mathcal I_{\mathrm{out}}=\mathcal I_{\mathrm{in}}\cos^2\theta\) & \(\mathrm{W\,m^{-2}}\) & 线偏振光与理想偏振片\\
+\(E_\gamma=hf\) & 光子能量，\(\mathrm J\) & 单个频率为 \(f\) 的光子\\
+\(R=c\tau/2\) & 单程距离，\(\mathrm m\) & 往返测距，忽略或校正介质延迟\\
+\(|\Delta\phi|=4\pi|\Delta R|/\lambda\) & 相位差，\(\mathrm{rad}\) & 稳定散射点、往返传播、其他项已控制\\
+\end{longtable}
+\endgroup
+
+Maxwell 四式的单位对应为：
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.67\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+\textbf{方程} & \textbf{左端与右端的单位}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{方程} & \textbf{左端与右端的单位}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(\displaystyle\oint\mathbf E\cdot d\mathbf A=Q/\varepsilon_0\) & \(\mathrm{V\,m}\)\\[5pt]
+\(\displaystyle\oint\mathbf B\cdot d\mathbf A=0\) & \(\mathrm{T\,m^2}\)\\[5pt]
+\(\displaystyle\oint\mathbf E\cdot d\boldsymbol\ell=-d\Phi_B/dt\) & \(\mathrm V\)\\[5pt]
+\(\displaystyle\oint\mathbf B\cdot d\boldsymbol\ell=\mu_0I+\mu_0\varepsilon_0d\Phi_E/dt\) & \(\mathrm{T\,m}\)\\[5pt]
+\end{longtable}
+\endgroup
+
+\clearpage
+\section[Exercises｜思考题]{Exercises\\[1pt]\large 思考题}
+
+题解集中放在下一节。
+
+\subsection{基础概念解释题}
+
+\subsubsection*{第 1 题：场与力}
+
+一个带正电的小球在某处受到向东的电力。移走小球后，那里的电场是否消失？如果换成带等量负电的小球，电场方向和受力方向分别如何变化？说明前提。
+
+\subsubsection*{第 2 题：真空中的传播}
+
+有人说：“真空没有电子，所以不能有电流；没有电流就不能有变化磁场，因此电磁波不能在真空传播。”
+
+指出推理中遗漏的物理项，并解释它与电荷守恒有什么联系。
+
+\subsubsection*{第 3 题：三种波参数}
+
+用一个电磁波的例子分别解释振幅、频率和相位。若两束波频率相同而振幅不同，单个光子的能量是否一定不同？总功率是否一定相同？
+
+\subsection{物理推理题}
+
+\subsubsection*{第 4 题：进入介质}
+
+频率稳定的单色光从真空进入折射率为 \(1.50\) 的静止透明介质。判断频率、相速度、波长分别怎样变化。为什么不能把“振荡变慢”作为光速降低的解释？
+
+\subsubsection*{第 5 题：孔径与波长}
+
+两台理想成像系统具有相同的圆形孔径直径，一台使用 \(0.50\ \mathrm{\mu m}\) 波长，另一台使用 \(5.0\ \mathrm{cm}\) 波长。
+
+在相同衍射模型下，后一台的衍射角尺度是前一台的多少倍？这一结果为什么不能直接用来断言 SAR 图像一定非常模糊？
+
+\subsection{定量与公式理解题}
+
+\subsubsection*{第 6 题：读波形}
+
+给定：
+\[
+E_y(x,t)
+=
+4.0\cos\left[
+2\pi\left(
+\frac{x}{0.030\ \mathrm m}
+-\frac{t}{1.0\times10^{-10}\ \mathrm s}
+\right)
+\right]\ \mathrm{V\,m^{-1}}.
+\]
+
+\Needspace{7\baselineskip}
+求：
+\begin{enumerate}
+  \item \(f,\lambda,v\)；
+  \item 传播方向；
+  \item 同时刻相距 \(7.5\ \mathrm{mm}\) 两点的相位差；
+  \item 平均能量通量；
+  \item 振幅变为 \(2.0\ \mathrm{V\,m^{-1}}\) 后，能量通量如何变化。
+\end{enumerate}
+
+\subsubsection*{第 7 题：雷达相位}
+
+某雷达波长为 \(5.6\ \mathrm{cm}\)。在其他相位贡献均已去除、散射状态稳定的理想条件下，观测到沿视线距离增加导致的相位变化幅值为 \(\pi/2\)。
+
+求最小正距离变化。若不进行相位解缠，还可能有哪些更大的正距离变化产生相同的模 \(2\pi\) 相位？
+
+\subsection{遥感应用与科研判断题}
+
+\subsubsection*{第 8 题：农田变化}
+
+两期 Sentinel-2 地表反射率数据显示某农田 NDVI 下降。研究者写道：“卫星直接测得作物健康下降，证明发生了干旱。”
+
+指出至少三处需要修正的地方，并提出一个更可靠的研究设计。
+
+\subsubsection*{第 9 题：选择产品}
+
+研究者希望测量一座城市的缓慢地面沉降。他下载了 Sentinel-1 GRD，将相邻两期亮度图相减，并把差值换算为毫米沉降。
+
+解释为什么这一方法缺乏物理依据，并说明应考虑的数据、观测信息和主要限制。
+
+\clearpage
+\section[Solutions｜题解]{Solutions\\[1pt]\large 题解}
+
+\subsection{第 1 题解析}
+
+移走试探小球后，原来的源电荷及其分布若没有改变，该处电场仍然存在。
+
+原正电荷受力向东，因此电场向东：
+\[
+\mathbf E=\mathbf F/q,\qquad q>0.
+\]
+
+换成负电荷后，电场仍向东，但：
+\[
+\mathbf F=q\mathbf E
+\]
+中的 \(q<0\)，所以受力向西。
+
+\textbf{前提：}试探小球足够小，不显著改变源电荷分布；如果放入的电荷使附近导体电荷重新分布，原电场就可能被扰动。
+
+\textbf{易错点：}把“无法用该小球测量”误认为“场不存在”；把电场方向随试探电荷正负改变。
+
+\subsection{第 2 题解析}
+
+遗漏的是 Maxwell–Ampère 定律中的位移电流项：
+\[
+\mu_0\varepsilon_0\frac{d\Phi_E}{dt}.
+\]
+
+真空中可以没有传导电流，但只要电场随时间变化，这一项就可能不为零。它与 Faraday 定律共同允许电磁传播解存在。
+
+电容器充电时，导线中的电荷流使极板电荷增加，板间电场增强。位移电流项使穿过导线和穿过板间间隙的积分面得到一致结果：
+\[
+I_{\mathrm d}
+=\varepsilon_0\frac{d\Phi_E}{dt}
+=\frac{dQ}{dt}
+=I_{\mathrm{el}}.
+\]
+
+\textbf{易错点：}说真空中有“看不见的电子电流”；认为位移电流必须伴随真实电荷穿过间隙。
+
+\subsection{第 3 题解析}
+
+以
+\[
+E=E_0\cos(kx-\omega t+\phi_0)
+\]
+为例：
+\begin{itemize}
+  \item 振幅 \(E_0\)：电场最大大小；
+  \item 频率 \(f=\omega/(2\pi)\)：固定地点每秒振荡多少次；
+  \item 相位：决定某个时空点处于正峰值、过零还是负峰值等状态。
+\end{itemize}
+
+两束波频率相同，则单个光子的能量均为 \(hf\)，不因振幅不同而改变。
+
+在同样传播介质、有效接收面积等条件下，振幅不同通常对应不同平均能量通量：
+\[
+\mathcal I\propto E_0^2,
+\]
+因此总功率并不一定相同。
+
+\textbf{易错点：}把振幅大的波说成频率更高；把光子画得“更高”来解释强度增加。
+
+\subsection{第 4 题解析}
+
+静止界面不改变稳态单色波的频率：
+\[
+f_2=f_1.
+\]
+
+相速度变为：
+\[
+v_2=\frac c{1.50}=\frac23c.
+\]
+
+波长为：
+\[
+\lambda_2=\frac{v_2}{f}
+=\frac{\lambda_0}{1.50}
+=\frac23\lambda_0.
+\]
+
+如果说“振荡变慢”，就意味着频率降低，这与界面上的时间相位匹配不符。介质响应改变的是相位在空间中推进的关系。
+
+\textbf{易错点：}同时把频率和速度除以折射率，从而错误地保持波长不变。
+
+\subsection{第 5 题解析}
+
+同孔径下：
+\[
+\theta\propto\lambda.
+\]
+
+波长比：
+\[
+\frac{5.0\times10^{-2}}{0.50\times10^{-6}}
+=1.0\times10^5.
+\]
+
+所以在给定理想圆孔衍射模型下，微波系统的角尺度大 \(10^5\) 倍。
+
+但 SAR 不是仅依靠单次观测的物理天线角分辨率成像。它利用平台移动产生的多位置相干观测形成合成孔径；距离方向的分辨能力还与信号带宽有关。
+
+因此不能把相同物理圆孔的简单比较，直接当作 SAR 最终图像分辨率的预测。
+
+\textbf{易错点：}认为合成孔径让微波“变短了”；实际上波长没有因此改变。
+
+\subsection{第 6 题解析}
+
+直接读取：
+\[
+\lambda=0.030\ \mathrm m,
+\qquad
+T=1.0\times10^{-10}\ \mathrm s.
+\]
+
+\[
+f=\frac1T=1.0\times10^{10}\ \mathrm{Hz}=10\ \mathrm{GHz}.
+\]
+
+\[
+v=f\lambda=3.0\times10^8\ \mathrm{m\,s^{-1}}.
+\]
+
+传播方向为 \(+x\)。
+
+相位差：
+\[
+\Delta\phi
+=
+\frac{2\pi}{0.030}(7.5\times10^{-3})
+=\frac{\pi}{2}.
+\]
+
+平均能量通量：
+\[
+\mathcal I
+=\frac12\varepsilon_0c(4.0)^2
+\approx2.12\times10^{-2}\ \mathrm{W\,m^{-2}}.
+\]
+
+振幅减半后：
+\[
+\mathcal I'
+=\left(\frac24\right)^2\mathcal I
+=\frac14\mathcal I
+\approx5.31\times10^{-3}\ \mathrm{W\,m^{-2}}.
+\]
+
+\textbf{易错点：}忘记平均公式中的 \(1/2\)；把峰值振幅当作有效值；将振幅减半误写成能量通量减半。
+
+\subsection{第 7 题解析}
+
+根据往返相位关系：
+\[
+|\Delta R|
+=
+\frac{\lambda|\Delta\phi|}{4\pi}.
+\]
+
+代入：
+\[
+\Delta R_{\min}
+=
+\frac{0.056(\pi/2)}{4\pi}
+=0.0070\ \mathrm m
+=7.0\ \mathrm{mm}.
+\]
+
+每增加一个 \(2\pi\) 相位周期，距离增加：
+\[
+\frac{\lambda}{2}=0.028\ \mathrm m=28\ \mathrm{mm}.
+\]
+
+在同一相位符号约定、同一模相位支路下，更大的正距离变化包括：
+\[
+\Delta R=7.0\ \mathrm{mm}
++n(28\ \mathrm{mm}),
+\qquad n=0,1,2,\ldots
+\]
+即 \(7,35,63\ \mathrm{mm}\) 等。
+
+如果只保留相位幅值而丢失正负号，还会增加方向或支路歧义；题目给出的“距离增加”帮助限定了解释。
+
+\textbf{易错点：}忘记雷达往返路径，使结果大一倍；把相位差直接等同于垂直位移。
+
+\subsection{第 8 题解析}
+
+原结论至少有三层问题。
+
+第一，NDVI 是根据反射率计算的指标，不是探测器直接测得的健康量。
+
+第二，NDVI 下降存在多种物理原因，包括绿叶面积、土壤暴露、物候、收割、阴影或残余大气影响。
+
+第三，即使确认植被状态恶化，也不能仅凭该指标区分干旱、病虫害、养分限制等原因。
+
+更可靠的设计可以包括：
+\begin{itemize}
+  \item 检查云、阴影、无效像元和处理一致性；
+  \item 使用多期时间序列，而不是仅两张影像；
+  \item 对照作物生育期与管理记录；
+  \item 联合降水、土壤水分、现场植被状态；
+  \item 比较其他光谱信息或热红外、雷达观测；
+  \item 对模型进行独立验证并报告不确定性。
+\end{itemize}
+
+\textbf{易错点：}仅提出“再加一个植被指数”，却没有引入能区分原因的独立证据。
+
+\subsection{第 9 题解析}
+
+GRD 亮度变化主要反映检测后的回波幅度或功率变化，还受散射结构、含水状况、入射几何和斑点等影响。
+
+亮度差与毫米沉降之间不存在题设中所假定的通用换算关系。
+
+基于干涉相位研究缓慢沉降，通常应考虑：
+\begin{itemize}
+  \item 合适观测模式和几何的 SLC 复数数据；
+  \item 精确配准与干涉处理；
+  \item 轨道、地形和大气等贡献；
+  \item 多期观测以提高约束并检查时间一致性；
+  \item 相干性良好、相对稳定的散射点；
+  \item 参考点、相位解缠和误差评估；
+  \item 必要的 GNSS、水准测量或多轨道验证。
+\end{itemize}
+
+结果首先是相对于参考的视线方向位移。若要称为垂直沉降，需有几何与运动方向假设，或额外观测约束。
+
+\textbf{易错点：}认为只要软件能输出毫米单位，结果就具有物理意义；单位标签不能替代正确的测量模型。
+
+\clearpage
+\section[Further Reading｜延伸阅读]{Further Reading\\[1pt]\large 延伸阅读}
+\begingroup\small\linespread{1.08}\selectfont
+
+
+\subsection*{1. 核心参考：OpenStax, \textit{University Physics, Volume 2}, Chapter 16}
+
+阅读重点：Maxwell 方程组、平面电磁波、电磁能量。
+
+建议先读 16.1，再读 16.2 和后续能量部分。目标是能把每条方程翻译成物理陈述，并理解平面波条件下的方向关系。
+
+\href{https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves}{Maxwell's Equations and Electromagnetic Waves}；\href{https://openstax.org/books/university-physics-volume-2/pages/16-2-plane-electromagnetic-waves}{Plane Electromagnetic Waves}。
+
+\subsection*{2. 核心参考：Copernicus SentiWiki — Sentinel-1 Mission 与 Products}
+
+阅读重点：C-SAR 的中心频率、极化方式，以及 SLC 和 GRD 的区别。
+
+阅读时回答：如果研究需要回波相位，为什么产品类型是方法的一部分，而不是下载时的随意选项？
+
+\href{https://sentiwiki.copernicus.eu/web/s1-mission}{Sentinel-1 Mission}；\href{https://sentiwiki.copernicus.eu/web/s1-products}{Sentinel-1 Products}。
+
+\subsection*{3. 核心参考：Copernicus SentiWiki — Sentinel-2 Products 与光谱响应资料}
+
+阅读重点：L1C 与 L2A 的物理含义，以及实际波段响应。
+
+要特别区分标称中心波长、实际中心波长和完整光谱响应函数。精细定量研究不能把真实波段视为理想单色线。
+
+\href{https://sentiwiki.copernicus.eu/web/s2-products}{Sentinel-2 Products}；\href{https://sentinels.copernicus.eu/-/sentinel-2-spectral-response-functions-update}{Sentinel-2 Spectral Response Functions Update}。
+
+\subsection*{4. 补充参考：Kokaly et al. (2017), \textit{USGS Spectral Library Version 7}}
+
+USGS Data Series 1035，DOI：10.3133/ds1035。
+
+阅读重点：真实材料的光谱差异、测量条件和样品元数据。建议选择一种绿色植被、一种土壤和一种矿物，比较其光谱形态，并记录每条曲线的测量条件。
+
+\href{https://pubs.usgs.gov/publication/ds1035}{报告与数据入口}。
+
+\subsection*{5. 补充参考：ESA — \textit{Italy earthquake deformation}}
+
+阅读重点：把真实干涉图与往返相位关系联系起来。
+
+观察图中的循环颜色，练习解释“一个相位周期”“视线位移”和“真实地表颜色”之间的区别，不必在第一天就掌握完整干涉处理流程。
+
+\href{https://www.esa.int/ESA_Multimedia/Images/2016/08/Italy_earthquake_deformation}{ESA 案例页面}。
+
+\Needspace{9\baselineskip}
+\bigskip
+\noindent\rule{\textwidth}{0.4pt}
+\medskip
+
+本章主线可以压缩成一条链：
+
+\textbf{源中的电荷运动如何建立变化的电磁场；场如何在真空中传播；物体如何改变场的幅度、相位、频谱和偏振；传感器如何把这些变化转换为数据；研究者又如何在假设与不确定性约束下，从数据推断地表性质。}
+
+这条链是后面辐射度量、热辐射、光谱相互作用与遥感反演的第一层物理基础。
+
+\endgroup
+\end{document}

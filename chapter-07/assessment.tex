@@ -1,0 +1,277 @@
+\section{Common Misconceptions｜常见误解}
+\begin{enumerate}
+\item \textbf{“卫星可以直接测量植被健康、热暴露或干旱。”}传感器只测量电磁辐射强度、回波时间和相位。健康、暴露和干旱是综合概念，需要从物理观测出发，经过反演和代理关系推断，并用独立证据支持。
+\item \textbf{“LST高的地方，人就更热。”}LST是表面辐射温度，人体热负荷取决于空气温度、湿度、风和辐射环境。屋顶LST很高但人不在屋顶；树荫下LST低但若通风差体感仍可能炎热。LST与热暴露的空间格局可以不一致。
+\item \textbf{“分辨率越高的传感器越好。”}高空间分辨率常伴随窄幅宽、低重访、短档案或高成本；高光谱分辨率常伴随较低信噪比。最优传感器由研究对象的尺度、过程速度和信号机制决定，而不是单一指标。
+\item \textbf{“产品网格是30 m，就有30 m的信息。”}Landsat热红外原始采样100 m，重采样到30 m并不增加独立信息。必须区分原始采样、点扩散与输出网格。
+\item \textbf{“SAR中暗的地方都是水。”}光滑道路、沙地和雷达阴影也很暗；淹没的森林和城市因二面角散射反而很亮；风浪使水面变亮。“暗=水”只在开阔、平静水面成立。
+\item \textbf{“LiDAR测量了森林生物量。”}LiDAR测量高度与垂直结构。生物量需要异速生长方程和样地标定，受木材密度和林分结构影响，不确定度通常远大于高度。
+\item \textbf{“NDVI可以跨传感器、跨年代直接比较。”}不同传感器的波段响应、定标、过境时间和处理层次不同，NDVI存在系统差异，需要协调后才能比较趋势。
+\item \textbf{“机器学习精度高，说明模型学到了物理机制。”}高拟合度可能来自与目标相关的替代特征或空间自相关造成的泄漏。特征重要性不等于因果机制；外推到新区域时性能可能显著下降。
+\item \textbf{“重访周期5天，就能每5天获得一次观测。”}云、阴影、雪、观测几何和任务规划都会减少有效观测；缺失常集中在雨季，正是许多研究最关心的时段。
+\item \textbf{“批判一篇论文就是找出它的缺点。”}有价值的评价要判断哪些结论有强证据、哪些依赖未检验的假设、误差源的大小和方向是否足以改变结论，并提出可行的改进；没有依据的否定和泛泛的质疑都不是批判性阅读。
+\end{enumerate}
+
+\section{Key Concepts and Equations｜关键概念与公式}
+\subsection{本章双语术语表}
+\begin{longtable}{p{.22\textwidth}p{.33\textwidth}p{.37\textwidth}}
+\toprule 中文 & English & 要点 \\\midrule\endhead
+科学问题 / 测量问题 & scientific question / measurement question & 关心过程与解释 / 关心变量、尺度与精度。\\
+目标变量 & target variable & 有定义、单位与时空支持的待估计量。\\
+代理变量 & proxy & 用可观测量间接代表不可直接观测的概念，需证据支持。\\
+物理可观测性 & physical observability & 敏感、可分辨、可辨识、可采样四个条件。\\
+空间支持 / 时间支持 & spatial / temporal support & 一个数值代表的空间范围 / 时间范围。\\
+土地覆盖 / 土地利用 & land cover / land use & 物理覆盖物 / 人类使用方式。\\
+地上生物量 & aboveground biomass (AGB) & 单位面积活体植物干物质质量，$\mathrm{Mg\,ha^{-1}}$。\\
+异速生长方程 & allometric equation & 联系树木尺寸与生物量的经验关系。\\
+红边 & red edge & 约0.68--0.75 $\mu$m反射陡升区，随叶绿素移动。\\
+归一化燃烧比 & normalized burn ratio (NBR) & NIR与SWIR2的归一化差，用于火烧。\\
+多光谱 / 高光谱 & multispectral / hyperspectral & 少数宽波段 / 上百个连续窄波段。\\
+连续统去除 & continuum removal & 用包络线归一化以量化吸收深度。\\
+表面城市热岛 & surface urban heat island (SUHI) & 城市与郊区LST之差，不等于气温热岛。\\
+平均辐射温度 & mean radiant temperature & 综合人体所受短波与长波辐射的等效温度。\\
+蒸散发 & evapotranspiration (ET) & 蒸发与植物蒸腾之和，与潜热通量对应。\\
+二面角散射 / 体散射 & double-bounce / volume scattering & 两垂直面间两次反射 / 冠层内多次散射。\\
+干涉SAR / 相干性 & InSAR / coherence & 利用相位差测距离变化 / 两次观测散射稳定程度。\\
+视线向 & line of sight (LOS) & 雷达与目标连线方向，InSAR只测该方向分量。\\
+透视收缩 / 叠掩 / 雷达阴影 & foreshortening / layover / radar shadow & 斜距成像造成的三种几何畸变。\\
+全波形 / 离散回波 / 光子计数 & full waveform / discrete return / photon counting & LiDAR三种回波记录方式。\\
+数字地形模型 / 冠层高度模型 & DTM / CHM & 裸地高程 / 地表高度减地面高程。\\
+有效观测 & valid observation & 无云、质量合格、可用于分析的观测。\\
+物候 & phenology & 生物周期性事件的时间。\\
+变化检测 & change detection & 区分真实地表变化与季节、条件和噪声变化。\\
+协调 & harmonization & 使不同传感器数据在辐射与几何上可比。\\
+过境时间 & overpass time & 卫星经过某地的地方时，决定观测的日内时刻。\\\bottomrule
+\end{longtable}
+
+\subsection{本章公式摘要}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}}
+\toprule 公式 & 变量与单位 & 适用条件 \\\midrule\endhead
+$\mathrm{NDVI}=\dfrac{\rho_{\rm NIR}-\rho_{\rm Red}}{\rho_{\rm NIR}+\rho_{\rm Red}}$ & 反射率无量纲 & 同一处理层次；高LAI饱和；土壤背景影响 \\
+$\mathrm{NDMI}=\dfrac{\rho_{\rm NIR}-\rho_{\rm SWIR1}}{\rho_{\rm NIR}+\rho_{\rm SWIR1}}$，$\mathrm{NBR}$同理用SWIR2 & 无量纲 & 对叶片水/火烧敏感；需查看定义 \\
+$\mathrm{MNDWI}=\dfrac{\rho_{\rm G}-\rho_{\rm SWIR}}{\rho_{\rm G}+\rho_{\rm SWIR}}$ & 无量纲 & 开阔水体；阴影与暗表面会混淆 \\
+$L_{\rm sensor}=\tau[\varepsilon B(T_s)+(1-\varepsilon)L^\downarrow]+L^\uparrow$ & 辐亮度；$\tau,\varepsilon$无量纲；$T_s$ K & 无云；像元近似等温；大气参数已知 \\
+$H=\rho_ac_p(T_s-T_a)/r_a$ & $H$ W m$^{-2}$；$\rho_ac_p$ J m$^{-3}$ K$^{-1}$；$r_a$ s m$^{-1}$ & 近地层湍流交换的整体参数化 \\
+$\Gamma=\left|\dfrac{1-\sqrt{\epsilon_r}}{1+\sqrt{\epsilon_r}}\right|^2$ & 无量纲 & 法向入射、光滑平面 \\
+$\delta_p\approx\lambda\sqrt{\epsilon'}/(2\pi\epsilon'')$ & m & $\epsilon''\ll\epsilon'$的低损耗近似 \\
+$h<\lambda/(8\cos\theta)$ & m & Rayleigh光滑判据，粗略划分 \\
+$\Delta R=\lambda\Delta\phi/(4\pi)$ & m；rad & 已解缠，已去除地形、大气、轨道相位；符号约定需核对 \\
+$d_v=\Delta R/\cos\theta$ & m & 仅当运动纯垂直 \\
+$\delta_g=\delta_r/\sin\theta_{\rm loc}$ & m & 斜距到地距换算；$\theta_{\rm loc}>0$ \\
+$R=ct/2$；$h=c\Delta t/2$ & m；s & 大气延迟已校正；回波可识别 \\
+$\Delta z\approx D\tan s$ & m & 足迹内平面斜坡近似 \\
+$\mathrm{AGB}=aH^b$，$u_{\rm AGB}/\mathrm{AGB}=b\,u_H/H$ & Mg ha$^{-1}$ & 小误差、仅高度误差；经验系数需标定 \\
+$P(\ge1\ \text{晴空})=1-p^N$ & 无量纲 & 各次观测云遮挡独立 \\
+$D=1-R/R_c$ & 无量纲 & 连续统定义合理；SNR足够 \\
+$\sigma^0_{\rm mix}=\sum f_i\sigma^0_i$（线性域） & 无量纲 & 非相干功率相加；不可对dB直接平均 \\
+$u_\Delta=\sqrt{u_1^2+u_2^2}$ & 同被测量 & 两时相误差独立 \\\bottomrule
+\end{longtable}
+
+\clearpage
+\subsection{全书核心概念知识图谱}
+% FIG_MAP
+知识图谱的阅读方式：左侧三层（第1--3章）回答“信号从何而来”；中间（第4--5章）回答“信号如何到达并被记录”；右侧（第6--7章）回答“信号如何变成知识”。任何遥感研究结论都可以沿箭头逆向追溯：结论$\to$估计方法$\to$产品与处理$\to$传感器采样$\to$辐射传输$\to$物质相互作用$\to$电磁辐射。若某一环无法解释，结论就缺少物理基础。
+
+\subsection{全书综合公式表}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.07\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}}
+\toprule 章 & 公式 & 单位 & 条件与含义 \\\midrule\endhead
+1 & $c=\lambda\nu$ & m s$^{-1}$；m；Hz & 真空中；介质中速度为$c/n$ \\
+1 & $E_{\rm ph}=h\nu=hc/\lambda$ & J & 单个光子能量 \\
+1 & $I\propto|\mathbf E|^2$ & W m$^{-2}$ & 强度与电场振幅平方成正比 \\
+2 & $n_1\sin\theta_1=n_2\sin\theta_2$ & 无量纲 & 光滑界面折射（Snell定律） \\
+2 & $R=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2$ & 无量纲 & 法向入射、无吸收介质的Fresnel反射 \\
+2 & $\mathcal T=e^{-\tau}$，$\tau=\int k\,ds$ & 无量纲 & Beer--Lambert；单次通过、无多次散射回补 \\
+2 & $\rho+\alpha+\mathcal T=1$ & 无量纲 & 能量守恒，同一波长与几何 \\
+3 & $B_\lambda(T)=\dfrac{2hc^2}{\lambda^5}\dfrac{1}{e^{hc/(\lambda k_BT)}-1}$ & W m$^{-2}$ sr$^{-1}$ m$^{-1}$ & 黑体光谱辐亮度 \\
+3 & $\lambda_{\max}T\approx2898\ \mu$m K & $\mu$m；K & Wien位移定律 \\
+3 & $M=\varepsilon\sigma T^4$ & W m$^{-2}$ & 灰体全波段出射度 \\
+3 & $\varepsilon_\lambda=\alpha_\lambda$ & 无量纲 & Kirchhoff定律，热平衡 \\
+3 & $E=E_u-E_l=h\nu$ & J & 能级跃迁对应谱线位置 \\
+4 & $E=\int L\cos\theta\,d\Omega$；朗伯面$M=\pi L$ & W m$^{-2}$ & 辐亮度对立体角积分 \\
+4 & $\rho_{\rm TOA}=\dfrac{\pi Ld^2}{E_{\rm sun}\cos\theta_s}$ & 无量纲 & $d$为日地距离（AU） \\
+4 & $L=\mathcal T_v\rho E_g/\pi+L_p$ & W m$^{-2}$ sr$^{-1}$ $\mu$m$^{-1}$ & 朗伯地表、简化太阳反射辐射传输 \\
+4 & $L=\tau[\varepsilon B(T)+(1-\varepsilon)L^\downarrow]+L^\uparrow$ & 同上 & 热红外辐射传输 \\
+5 & $\mathrm{GSD}\approx H\beta$ & m & 天底、小角度；$\beta$为IFOV（rad） \\
+5 & $\theta_{\rm diff}\approx1.22\lambda/D$ & rad & 圆孔衍射极限 \\
+5 & $R=ct/2$；$\Delta R=c/(2B)$ & m；Hz & 主动测距与距离分辨率 \\
+5 & SAR方位分辨率$\approx L_a/2$ & m & 条带模式理想情形 \\
+5 & $\sigma^0_{\rm dB}=10\log_{10}\sigma^0$ & dB & 功率比对数 \\
+6 & $L_b=g_bD_b+b_b$ & 辐亮度单位 & 线性定标、未饱和 \\
+6 & $\rho=\sum f_i\rho_i$ & 无量纲 & 线性混合，忽略多次散射 \\
+6 & $u_y^2\simeq\sum(\partial f/\partial x_j)^2u_{x_j}^2$ & 同$y$ & 独立小误差一阶传播 \\
+6 & $\mathrm{RMSE}=\sqrt{\tfrac1n\sum(\hat y_i-y_i)^2}$ & 同$y$ & 独立参考，匹配尺度 \\
+7 & $\Delta R=\lambda\Delta\phi/(4\pi)$ & m & InSAR视线向距离变化 \\
+7 & $H=\rho_ac_p(T_s-T_a)/r_a$ & W m$^{-2}$ & LST与气温差异的物理来源 \\
+7 & $1-p^N$ & 无量纲 & 独立云遮挡下的晴空概率 \\\bottomrule
+\end{longtable}
+表中第1--6章公式为前六章内容的摘要，符号约定可能与各章略有差异，使用时请回到对应章节核对完整条件。
+
+\Needspace{12\baselineskip}
+\subsection{全书中英文术语索引}
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\centering\arraybackslash}p{.04\textwidth}|>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\centering\arraybackslash}p{.04\textwidth}}
+\toprule 中文 & English & 章 & 中文 & English & 章 \\\midrule\endhead
+电磁波 & electromagnetic wave & 1 & 波长 / 频率 & wavelength / frequency & 1 \\
+光子 & photon & 1 & 偏振 / 极化 & polarization & 1,5 \\
+电磁波谱 & electromagnetic spectrum & 1 & 相位 & phase & 1,5 \\
+干涉 / 衍射 & interference / diffraction & 1 & 折射率 & refractive index & 2 \\
+反射 / 透射 / 吸收 & reflection / transmission / absorption & 2 & 散射 & scattering & 2 \\
+镜面 / 漫反射 & specular / diffuse reflection & 2 & 介电常数 & permittivity & 2,5 \\
+Rayleigh / Mie散射 & Rayleigh / Mie scattering & 2,4 & 光谱特征 & spectral signature & 2 \\
+吸收带 & absorption band & 2,3 & 黑体 & blackbody & 3 \\
+Planck定律 & Planck's law & 3 & Wien位移定律 & Wien's displacement law & 3 \\
+Stefan--Boltzmann定律 & Stefan--Boltzmann law & 3 & 发射率 & emissivity & 3 \\
+Kirchhoff定律 & Kirchhoff's law & 3 & 亮温 & brightness temperature & 3 \\
+能级跃迁 & energy-level transition & 3 & 振动 / 转动光谱 & vibrational / rotational spectrum & 3 \\
+辐射通量 & radiant flux & 4 & 辐照度 & irradiance & 4 \\
+辐亮度 & radiance & 4 & 立体角 & solid angle & 4 \\
+朗伯面 & Lambertian surface & 4 & 双向反射分布函数 & BRDF & 4 \\
+大气窗口 & atmospheric window & 4 & 路径辐射 & path radiance & 4 \\
+光学厚度 & optical depth & 4 & 辐射传输方程 & radiative transfer equation & 4 \\
+大气校正 & atmospheric correction & 4,6 & TOA反射率 & top-of-atmosphere reflectance & 4 \\
+被动 / 主动遥感 & passive / active sensing & 5 & 瞬时视场 & IFOV & 5 \\
+地面采样距离 & ground sampling distance & 5 & 点扩散函数 & point spread function & 5 \\
+光谱响应函数 & spectral response function & 5 & 信噪比 & signal-to-noise ratio & 5 \\
+噪声等效温差 & NE$\Delta$T & 5 & 推扫 / 摆扫 & pushbroom / whiskbroom & 5 \\
+合成孔径雷达 & synthetic aperture radar & 5 & 后向散射系数 & backscatter coefficient & 5 \\
+斑点噪声 & speckle & 5,7 & 激光雷达 & LiDAR & 5 \\
+数字量 & digital number & 6 & 辐射定标 & radiometric calibration & 6 \\
+产品等级 & processing level & 6 & 正射校正 & orthorectification & 6 \\
+混合像元 / 端元 & mixed pixel / endmember & 6 & 正向模型 / 反演 & forward model / inversion & 6 \\
+雅可比矩阵 & Jacobian matrix & 6 & 正则化 / 先验 & regularization / prior & 6 \\
+可辨识性 & identifiability & 6 & 数据同化 & data assimilation & 6 \\
+验证 & validation & 6,7 & 空间泄漏 & spatial leakage & 6 \\
+偏差 / 均方根误差 & bias / RMSE & 6 & 不确定度 & uncertainty & 6 \\
+科学问题 & scientific question & 7 & 测量问题 & measurement question & 7 \\
+代理变量 & proxy & 6,7 & 物理可观测性 & physical observability & 7 \\
+空间支持 & spatial support & 6,7 & 土地覆盖 / 利用 & land cover / land use & 7 \\
+红边 & red edge & 7 & 植被指数 & vegetation index & 6,7 \\
+地表温度 & land surface temperature & 3,7 & 表面城市热岛 & surface urban heat island & 7 \\
+蒸散发 & evapotranspiration & 7 & 热暴露 & heat exposure & 7 \\
+干涉SAR & InSAR & 7 & 相干性 & coherence & 7 \\
+视线向 & line of sight & 7 & 叠掩 / 阴影 & layover / shadow & 7 \\
+全波形 & full waveform & 5,7 & 冠层高度模型 & canopy height model & 7 \\
+地上生物量 & aboveground biomass & 7 & 异速生长方程 & allometric equation & 7 \\
+物候 & phenology & 7 & 变化检测 & change detection & 7 \\
+重访周期 & revisit period & 5,7 & 有效观测 & valid observation & 7 \\
+协调 & harmonization & 7 & 过境时间 & overpass time & 7 \\
+高光谱 / 成像光谱 & hyperspectral / imaging spectroscopy & 5,7 & 连续统去除 & continuum removal & 7 \\\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Exercises｜思考题}
+本节包括9道练习题和一组综合练习，题解见下一节。基础概念题（第1--3题）、物理推理题（第4--5题）、定量题（第6--7题）、遥感应用与科研判断题（第8--9题）。
+
+\subsection{第1题：观测、反演还是代理}
+判断下列每一项属于定标后的直接观测量、物理反演量还是代理变量，并各用一两句话说明理由：(a)Sentinel-1 VH后向散射系数；(b)Landsat Collection 2地表温度；(c)用NDVI表示的“植被健康”；(d)GEDI L2A的RH98；(e)由夜间灯光亮度表示的“经济活动强度”；(f)由土地覆盖图推断的“耕地撂荒”。
+
+\subsection{第2题：LST与气温何时接近、何时差异大}
+用表面能量平衡解释：为什么晴天无风的正午，干燥沥青路面LST可以比气温高十几K以上，而茂密灌溉草坪的LST接近气温？在什么天气与时间条件下，LST与气温最接近？这对用LST代替气温研究热暴露意味着什么？
+
+\subsection{第3题：森林生物量为什么难测}
+解释：(a)为什么C波段SAR难以测量茂密热带森林的生物量？(b)为什么L波段较好？(c)为什么即使有了LiDAR，生物量仍是模型估计？
+
+\subsection{第4题：预测洪水在不同数据中的样子}
+某河流洪水淹没了四类地表：刚插秧的水田、成熟的玉米地、河岸森林和低层居民区。分别预测它们在Sentinel-1 VV后向散射和Sentinel-2 NIR反射率中，相对洪水前会如何变化，并说明物理机制。哪一类最容易被漏判？
+
+\subsection{第5题：火烧后的多传感器响应}
+一片针叶林被高强度火烧，林冠大部分焚毁，地表留下炭灰。预测火后数日（晴天白天）以下观测相对火前的变化方向并解释：(a)红光反射；(b)NIR反射；(c)SWIR2反射；(d)白天LST；(e)C波段VH后向散射；(f)GEDI测得的冠层高度。
+
+\subsection{第6题：InSAR条纹的物理含义}
+(a)Sentinel-1（$\lambda\approx5.55$ cm）干涉图上某区域相对参考点有3个完整条纹，对应的视线向距离变化是多少？(b)若用波长约24 cm的L波段SAR观测同样的形变，会出现几个条纹？(c)根据这两个结果，讨论C波段与L波段在植被覆盖区和小形变检测上的取舍。
+
+\subsection{第7题：混合像元与有效观测}
+(a)某100 m热红外像元一半为公园草地（305 K，发射率0.98），一半为沥青停车场（325 K，发射率0.95）。用宽波段$\varepsilon\sigma T^4$近似，求面积平均温度、以像元平均发射率反演的辐射温度和假设发射率为1时的亮温。(b)某地夏季云概率0.6，某热红外传感器在热浪5天内有3次过境，在独立假设下至少获得一次晴空观测的概率是多少？为什么真实概率可能更低？
+
+\subsection{第8题：传感器设计——林下淹没动态}
+研究目标：监测一处热带大河泛滥平原（大部分为季节性淹没森林）在一个水文年内的淹没范围变化，时间分辨率约两周。比较至少三种数据源，说明物理依据、尺度、主要限制，给出推荐方案和验证方法。
+
+\subsection{第9题：评价一段研究结论}
+某论文写道：“利用30 m的Landsat地表温度，我们发现A区居民的热暴露比B区高8$^\circ$C。A区NDVI较低，说明绿地缺乏导致了热暴露。因此，在A区增加10\%的绿地将使居民热暴露降低2$^\circ$C。”请指出至少四个问题，说明每个问题涉及的物理或方法环节，并提出改进建议。
+
+\subsection{综合练习}
+下面四个练习把前七章的内容串起来，适合读完全书后找时间做一做。
+\paragraph{Part A — Physical Reasoning。}解释以下三个现象的物理机制，并说明每个解释成立的条件：(1)在Sentinel-2影像中，健康森林在B8（NIR）明亮而在B4（红光）很暗；(2)夏季夜间MODIS LST显示城市中心比郊区高，但白天城市与干燥郊区之间的差异很小；(3)同一片农田在雨后的Sentinel-1 VV影像中变亮。
+\paragraph{Part B — Sensor Selection。}研究问题：“一处热带海岸红树林在过去十年中发生了大面积枯死，其后部分恢复。请设计研究方案，量化枯死与恢复的空间范围、时间过程与结构变化，并探讨可能的驱动因素（如海平面、降水、风暴）。”要求独立比较至少三种传感器或数据类型，按十步流程写出方案（约1500字）。
+\paragraph{Part C — Paper Analysis。}选择一篇本章未讨论过的、近五年发表的遥感应用论文（按第6节检索策略），按A--H框架写一份约1500字的分析报告：数据、物理机制、处理、模型、验证、结论边界与局限，并提出两条有依据的改进建议。
+\paragraph{Part D — Scientific Communication。}用英文进行8--10分钟的研究介绍（可基于Part B方案或Part C论文），包括研究问题、传感器选择理由、方法链、验证与局限。随后回答至少三个问题，分别涉及物理原理、数据选择与解释有效性。可以录音自评或请同学提问。
+
+\section{Solutions｜题解}
+\subsection{第1题解析：先问传感器测了什么}
+(a)\textbf{直接观测量}（定标后）。VH后向散射系数由回波功率经辐射定标得到，不依赖地表状态模型；但地形归一化等步骤会加入几何模型，需说明处理层次。
+(b)\textbf{物理反演量}。由热辐亮度、发射率（ASTER GED等）和大气参数通过辐射传输反演得到，依赖辅助数据与算法。
+(c)\textbf{代理变量}。NDVI可直接由反射率计算，但“健康”是综合概念，NDVI与它的关系需要证据，并在衰老、收割、土壤背景等情况下失效。
+(d)\textbf{物理反演量}。RH98是波形中累积能量达98\%处相对地面的高度，由回波时间与地面识别算法得到；其物理含义清楚但依赖波形解释。
+(e)\textbf{代理变量}。灯光亮度是观测（经定标的辐亮度），但用于代表经济活动需要经验关系，在不同国家、照明技术和产业结构下差异很大。
+(f)\textbf{代理/解释结果}。土地覆盖可由光谱区分，“撂荒”是土地利用状态，需要时间序列（多年未耕作）和管理信息支持。
+\textbf{易错点：}把“产品名里有温度”误认为直接测量；把RH98当作“真实树高”。
+
+\subsection{第2题解析：温差来自能量分配}
+由$R_n=H+\lambda_vE+G$与$H=\rho_ac_p(T_s-T_a)/r_a$：沥青无蒸散，$\lambda_vE\approx0$，大部分净辐射以感热和传导散失；无风时$r_a$大，要散失同样的$H$需要大温差，因此$T_s-T_a$可达十几K以上。灌溉草坪蒸腾强，$\lambda_vE$消耗大部分能量，$H$小，$T_s$接近$T_a$。阴天（$R_n$小）、大风（$r_a$小）、夜间（能量小且方向反转）和湿润植被条件下，LST与气温最接近。
+\textbf{含义：}LST与气温的差异随地表类型系统性变化，用LST代替气温会夸大不透水面与植被之间的差异；热暴露研究需要气温观测或模型，并在多个时刻检验。
+\textbf{易错点：}只说“LST比气温高”，未说明原因与可变性。
+
+\subsection{第3题解析：穿透、饱和与异速关系}
+(a)C波段$\lambda\approx5.6$ cm与叶片、小枝尺寸相近，主要在冠层上部发生体散射，穿透有限；生物量增大后回波趋于饱和，后向散射对生物量的变化不再敏感。
+(b)L波段$\lambda\approx24$ cm，叶片对其近似“透明”，信号主要来自较大枝干与树干—地面相互作用，穿透更深，饱和点较高；但在极高生物量热带雨林中仍会饱和。
+(c)LiDAR测高度和垂直结构；生物量取决于木材密度、林分密度和树形，需要异速方程与样地标定，误差会在幂律中放大（例题6）。
+
+
+\subsection{第4题解析：散射机制决定亮暗}
+\textbf{刚插秧的水田：}水面占主导，镜面反射使VV降低（可能本已较低，变化不大）；NIR因水的吸收保持很低。\textbf{成熟玉米地：}茎秆与水面形成二面角，VV可能\emph{增强}；光学上冠层仍可见，NIR仍较高，洪水在光学中难以识别。\textbf{河岸森林：}树干与水面二面角使后向散射增强，C波段穿透冠层有限、增强可能不明显；光学只看到冠层，几乎无法识别林下淹没。\textbf{低层居民区：}墙面与水面二面角增强，VV可能显著增亮；光学中积水在街道可见但被建筑阴影混淆。
+\textbf{最易漏判：}淹没森林和成熟作物地，因为两种数据都不呈现“水的暗信号”。
+
+
+\subsection{第5题解析：结构、色素与温度同时改变}
+(a)红光\textbf{上升}或基本不变：叶绿素吸收消失，但炭灰很暗，净效应取决于炭灰与裸土比例。(b)NIR\textbf{显著下降}：叶肉多次散射结构消失，炭灰强吸收。(c)SWIR2\textbf{上升}：失去叶片水吸收，裸露土壤与灰分较亮。(d)白天LST\textbf{升高}：蒸腾冷却消失，炭灰反照率低、吸收多。(e)VH\textbf{下降}：冠层体散射体减少，交叉极化减弱（若残留站立枯树，变化可能较小）。(f)冠层高度\textbf{可能下降}：若林冠焚毁倒伏则下降明显；站立枯木仍产生顶部回波，高度可能变化不大，但冠层覆盖与波形能量分布改变。
+\textbf{易错点：}认为火后所有波段都变暗；忽略站立枯木对LiDAR与SAR的影响。
+
+\subsection{第6题解析：波长决定一个条纹的长度}
+(a)一个条纹对应$\lambda/2=2.775$ cm，3个条纹为$8.3$ cm视线向距离变化。
+(b)L波段一个条纹约$24/2=12$ cm，8.3 cm形变约为0.69个条纹，不足一个完整条纹。
+(c)C波段对小形变更敏感（同样形变产生更多相位），但在植被区因叶片与小枝随时间变化而迅速失相干；L波段穿透植被、相干性较好，适合植被覆盖区与大形变，但对毫米至厘米级小形变的相位灵敏度较低。选择需在相干性与灵敏度之间权衡。
+
+
+\subsection{第7题解析：辐射加权与云的相关性}
+(a)面积平均$\bar T=315.0$ K。$\sum f_i\varepsilon_iT_i^4=0.5\times0.98\times305^4+0.5\times0.95\times325^4\approx9.540\times10^9\ \mathrm{K^4}$，$\bar\varepsilon=0.965$。辐射温度$T_{\rm rad}=(9.540\times10^9/0.965)^{1/4}\approx315.3$ K，略高于面积平均；亮温$T_b=(9.540\times10^9)^{1/4}\approx312.5$ K，比辐射温度低约2.8 K。
+(b)$1-0.6^3=0.784$。热浪常与持续的天气形势有关，云量在相邻日期间相关；但正相关意味着“全部阴天”的概率高于独立假设，故真实概率可能更低。此外过境时刻不一定在午后高温时段。
+
+
+\subsection{第8题解析：林下淹没需要穿透冠层的信号}
+\textbf{候选比较：}(1)\emph{光学多光谱}（Sentinel-2/Landsat）：只能看到冠层，林下水体不可见；热带雨季云多，有效观测少。只适合开阔水面与湖泊。(2)\emph{C波段SAR}（Sentinel-1）：不受云影响、约6--12天观测，开阔水面清晰；但C波段在茂密森林冠层中衰减大，树干—水面二面角信号较弱且不稳定。(3)\emph{L波段SAR}（如ALOS-2，或NISAR等新任务，可得性需核实）：穿透冠层，树干—水面二面角使淹没森林HH后向散射显著增强，是林下淹没制图的物理首选；限制是重访与数据获取政策。(4)\emph{被动微波}：日尺度但分辨率数十公里，只能给出区域淹没比例。(5)\emph{星载LiDAR/测高}（ICESat-2）：可测水面高程，但覆盖稀疏。
+\textbf{推荐：}以L波段SAR为主（若可得），用HH增强检测林下淹没；以Sentinel-1补充开阔水面并提高频次；以ICESat-2或水位站获得水面高程；以光学晴空影像辅助分类森林与开阔区域。
+\textbf{验证：}水位站时间序列与DEM结合的淹没模拟；野外或航空调查；不同季节的分层抽样。注意验证数据的时间与SAR过境一致。
+\textbf{易错点：}推荐Sentinel-2为主；认为任何SAR都能看到林下水。
+
+\subsection{第9题解析：变量、尺度、因果与外推}
+(1)\textbf{变量混淆：}Landsat测的是LST，不是热暴露；8$^\circ$C是地表温度差，不能写成居民热暴露差。改进：使用气温、湿度、辐射等计算热暴露指标，或明确只讨论地表温度。(2)\textbf{尺度：}热红外原始约100 m，“30 m”只是网格；像元混合屋顶与道路，不代表居民所在位置。改进：说明原始分辨率，以社区或街区为分析单元。(3)\textbf{时间：}Landsat上午约10:30过境，不代表午后最高温或夜间状况。改进：结合ECOSTRESS午后/夜间观测或气象站逐时数据。(4)\textbf{因果：}NDVI与LST的负相关不证明绿地缺乏“导致”热暴露；建筑密度、材料、人为热等混杂因素同时变化。改进：控制混杂变量，或用模拟、准实验设计。(5)\textbf{外推：}“增加10\%绿地降低2$^\circ$C”是基于横截面统计的外推，未考虑绿地类型、空间配置、灌溉与非线性。改进：给出不确定区间，限定适用范围，或用城市气候模型情景分析。
+\textbf{易错点：}只说“精度不够”，未指出具体环节。
+
+\subsection{综合练习参考思路}
+\paragraph{Part A参考要点。}(1)森林B4暗：叶绿素电子跃迁吸收红光；B8亮：叶肉内细胞壁与空气间隙的折射率差导致多次散射，冠层多层叶片增强NIR反射。条件：使用地表反射率，晴空，冠层覆盖足够、土壤贡献小；LAI很高时红光饱和。(2)夜间城市热岛：建筑与不透水面白天储热、夜间释放，天空视角因子小减少长波辐射冷却，人为热排放；白天干燥郊区（裸地、干草）同样缺乏蒸散冷却，LST也高，故城乡差小。条件：晴朗少风夜间、“郊区”参考类型决定白天热岛强度、MODIS过境时刻。(3)雨后变亮：土壤含水量升高使介电常数增大，表面反射与后向散射增强。条件：裸土或稀疏植被，粗糙度不变，无地表积水（积水会使表面变光滑而变暗），入射角相同。
+
+\paragraph{Part B参考框架。}
+\textbf{目标变量：}红树林冠层覆盖与绿色叶面积、冠层高度与结构、枯死与恢复的发生时间；驱动因素需另行的气象、海平面与风暴数据。
+\textbf{候选比较：}(1)\emph{Landsat时间序列}：30 m、自1980年代起的档案，可重建十年以上NDVI/NDMI/红边缺失的轨迹，检测枯死年份与恢复速率；限制为云多、潮汐影响水陆边界、8--16天重访。(2)\emph{Sentinel-2}：10--20 m、红边波段对叶绿素敏感，可识别早期胁迫，2015年起；与Landsat协调形成更密时间序列。(3)\emph{SAR}（Sentinel-1或L波段）：不受云影响；L波段对红树林结构与生物量更敏感，树干与水面二面角可指示潮汐淹没；限制为C波段饱和、潮位改变后向散射。(4)\emph{GEDI/ICESat-2}：红树林多在51.6$^\circ$以内，GEDI可提供枯死前后的冠层高度样本（2019年起），但足迹稀疏、2023--2024年有间断；机载LiDAR可提供精细结构但覆盖有限。(5)\emph{高光谱}（EnMAP/EMIT）可识别色素胁迫，但观测稀少，适合个案。
+\textbf{方案：}Landsat＋Sentinel-2协调时间序列为主体（变化检测与恢复轨迹）；SAR补充云期与结构；GEDI或机载LiDAR量化结构变化；潮位数据用于选取相近潮位的影像；驱动分析结合降水、海平面与风暴记录，并说明相关不等于因果。
+\textbf{验证：}高分辨率影像目视解译、野外样方（存活率、冠层高度）、按枯死/健康/恢复分层抽样；时间上匹配。
+\textbf{限制：}潮汐与水体混合、枯立木在光学与LiDAR中的不同表现、历史无LiDAR、驱动因素的混杂。
+
+
+\paragraph{Part C思路。}按A--H八个环节逐项记录；重点判断传感器信号与研究变量之间的物理联系是否充分，区分观测、估计与结论，至少找出一处结论边界，再给出具体可行的改进建议。容易出现的问题是复述摘要，或只看统计结果而不追溯数据与物理。
+
+\paragraph{Part D思路。}讲清研究问题、传感器选择的物理与尺度理由、方法链和验证；术语上区分measure、retrieve与proxy；回答问题时可以坦然承认不确定性，并说明依据。
+
+\section{Further Reading｜延伸阅读}
+\begin{enumerate}
+\item \textbf{核心参考：Jensen, J. R. (2007). \emph{Remote Sensing of the Environment: An Earth Resource Perspective} (2nd ed.). Pearson Prentice Hall.}
+系统覆盖植被、水、土壤、城市的遥感原理与应用，对应本章第3.3--3.6节及案例1--4。建议阅读植被、水体、城市与LiDAR相关章节，重点关注每种应用的物理依据与局限。
+\item \textbf{核心参考：Flores-Anderson, A. I., Herndon, K. E., Thapa, R. B., Cherrington, E. (Eds.) (2019). \emph{The SAR Handbook: Comprehensive Methodologies for Forest Monitoring and Biomass Estimation}. NASA SERVIR.}
+\href{https://earthdata.nasa.gov/learn/earth-observation-data-basics/sar-handbook}{NASA Earthdata提供全文与配套材料}。对应第3.5节、案例3和4：SAR散射机制、预处理、森林监测与生物量、InSAR基础。先读第2章基础原理，再选读森林与洪水应用章节。
+\item \textbf{核心参考：本章传感器参考指南中的官方文档。}
+包括USGS Landsat Collection 2、Copernicus SentiWiki、GEDI与ICESat-2任务网站及各数据中心用户指南。可以带着这个问题读：任选两个传感器，找出其原始空间采样、过境时刻、主要产品层次与质量标志的使用方法，验证并更新本章表中的信息。
+\item \textbf{补充参考：Lillesand, T. M., Kiefer, R. W., Chipman, J. W. (2015). \emph{Remote Sensing and Image Interpretation} (7th ed.). Wiley.}
+对应影像解译、多光谱、热红外与雷达应用的入门讲解，可作为Jensen教材的补充，尤其适合复习传感器系统与解译方法。
+\item \textbf{补充参考：NASA Applied Remote Sensing Training（ARSET）。}
+\href{https://appliedsciences.nasa.gov/what-we-do/capacity-building/arset}{ARSET培训主页}提供从入门到进阶的在线培训（洪水、热岛、农业、森林、SAR等），附有数据获取与处理练习。对应本章所有应用小节，适合在完成理论学习后动手实践。
+\end{enumerate}
