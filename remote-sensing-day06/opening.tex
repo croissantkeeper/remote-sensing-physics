@@ -1,0 +1,57 @@
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont DAY 6\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{26}{34}\selectfont Remote Sensing Data,\par Calibration and Inversion\par}
+\vspace{12mm}{\heiti\fontsize{23}{32}\selectfont 遥感数据、定标与反演\par}
+\vspace{18mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 如何从物理测量获得环境信息？\par 在什么条件下，这些信息值得信任？\par}
+\vfill\end{titlepage}
+\frontmatter\begingroup\small\linespread{1.0}\selectfont\tableofcontents\endgroup\mainmatter\setcounter{chapter}{5}
+\chapter{遥感数据、定标与反演}
+\begin{center}\large\sffamily\color{CourseBlue}Remote Sensing Data, Calibration and Inversion\end{center}
+\noindent\textbf{核心问题：How are physical measurements transformed into environmental information, and under what conditions can that information be trusted?}
+
+假设卫星已经给出一个波段的辐亮度。我们能否立即知道那里是水还是土壤、温度是多少、植物长得怎样、土壤有多湿？不能。相同的辐亮度可能由不同材料、照明、大气、温度或地物比例共同产生。即使测量完全准确，观测到的能量也没有附带唯一的环境解释。
+
+前几章已经回答信号如何产生和传播。本章研究另一半问题：怎样把这些物理规律用于数据解释，又怎样知道解释是否可靠。\textbf{正向问题（forward problem）}从已知地表、大气和几何条件出发预测信号；\textbf{逆问题（inverse problem）}从有限信号出发估计未知状态。二者的方向不同，难度也不同。能准确算出某片叶子的反射谱，不保证只凭几条波段就能唯一找回它的全部性质。
+
+请追踪数值从探测器、产品到模型和结论的每一步。5--6小时可用于数据链约1小时、反演约1.5小时、例题约1小时、案例约1小时、自测约1小时。遇到推导，先用单位和极限情形判断，再计算。
+
+\section{Learning Objectives｜学习目标}
+完成学习后，你应能够：
+\begin{enumerate}
+\item 解释探测器、电信号、数字量与定标系数的联系，计算线性定标结果并追踪单位。
+\item 阅读产品说明，区分原始记录、TOA观测、地表反射率、亮温、地表温度、后向散射量与高程产品。
+\item 说明大气、几何、地形与重采样处理改变了哪些量，并评价混合像元与尺度不一致的影响。
+\item 写出低维正向模型并求逆，用雅可比矩阵解释敏感性、非唯一性、参数混淆和噪声放大。
+\item 比较物理反演、经验回归、指数、机器学习和数据同化对机制、先验和样本的不同依赖。
+\item 计算误差传播、RMSE、MAE、bias及分类精度，解释指标与参考数据、抽样设计的关系。
+\item 设计独立验证、识别空间泄漏，并评价论文对预测、代理指标和因果解释的区分及其适用范围。
+\end{enumerate}
+
+\section{Prerequisite Review｜前置知识回顾}
+\subsection{辐射量与观测链的简短回顾}
+辐射功率是每秒传递的能量，单位$\mathrm W$。\textbf{光谱辐亮度（spectral radiance）}$L_\lambda$还保留单位投影面积、方向立体角和波长区间的信息，常用$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。它与辐照度$E$（单位$\mathrm{W\,m^{-2}}$，已对入射方向积分）不同。一个波段的辐亮度需要注明波段响应；谱密度的每微米与每米数值相差$10^6$倍。
+
+太阳反射波段中，地表吸收与散射、大气透过与路径辐射共同决定到达传感器的辐亮度。热红外中，地表发射、环境反射及大气发射共同参与。反射率、透过率和发射率无量纲，但定义所含波段、方向和空间范围必须保留。\textbf{亮温（brightness temperature）}是用黑体关系重表达辐亮度的温度；\textbf{地表温度（land surface temperature, LST）}是利用发射率和大气信息估计的地表热状态，两者均用K，却并非同一个量。
+
+\subsection{向量、导数与不确定性的必要数学}
+向量$\mathbf y=(y_1,\ldots,y_m)^{\mathsf T}$可表示$m$个波段。它们可以是同类单位，也可以是经过说明的不同观测量。参数向量$\boldsymbol\theta$可能包含温度、含水量和叶面积指数；各分量单位可以不同，因此不能直接比较未标准化的向量长度。
+
+导数$dy/dx$表示局部变化率，其单位为$y$的单位除以$x$的单位。偏导数$\partial y/\partial x_j$表示固定其他变量时的变化率；它并不保证自然环境中其他变量真的保持不变。泰勒一阶近似$\Delta y\simeq f'(x)\Delta x$只适合局部、足够小的扰动。
+
+矩阵是按行列排成的数表。$m\times p$矩阵乘$p$维向量时，第$i$个输出是该行各元素与向量对应分量相乘后求和。上标$\mathsf T$表示转置，即交换行列；方阵的逆记作$\mathbf A^{-1}$，在其存在时可撤销$\mathbf A$的线性变换。列满秩表示所有列所代表的变化方向相互独立，没有一列可由其他列线性组合得到。本章用这些记号压缩多波段关系，实际计算只要求低维例子。
+
+\textbf{方差（variance）}$u^2$刻画离散程度，标准不确定度$u$是其平方根，与原量同单位。\textbf{协方差（covariance）}描述两个误差共同变化的程度，单位是二者单位的乘积。不确定度是对可能误差范围的定量描述；一次观测的真实误差通常未知。不能把软件输出的小数位数当成准确度。
+
+\Needspace{19\baselineskip}
+\subsection{四层概念：本章始终保留的区分}
+\begin{center}\begin{tabular}{p{.19\textwidth}p{.34\textwidth}p{.39\textwidth}}
+\toprule 层次 & 例子 & 如何理解 \\\midrule
+仪器记录 & 电荷、电压、ADC计数；SAR复数采样 & 最接近探测器读出的记录，仍受响应、噪声和工程处理影响。\\
+校正后的观测量 & 波段辐亮度、TOA反射量、地表反射量、定标后向散射量 & 经过标尺转换或传播校正；后两者也包含模型与辅助数据，不能等同于原始记录。\\
+反演物理变量 & LST、叶面积指数、土壤体积含水量 & 在指定模型、先验、尺度和约束下的估计。\\
+代理或解释结果 & NDVI表征的绿度、旱情等级、分类标签 & 指数可直接计算；它代表研究概念的程度需要额外证据。\\\bottomrule
+\end{tabular}\end{center}
+其中\textbf{叶面积指数（leaf area index, LAI）}常指单位水平地面面积上的单面绿色叶面积，单位$\mathrm{m^2\,m^{-2}}$，数值无量纲。针叶等情况下有不同面积约定；使用数据前应核对定义。\textbf{土壤体积含水量（volumetric soil moisture）}是水体积与土壤总体积之比，单位$\mathrm{m^3\,m^{-3}}$。它不是单纯的“雷达亮度”。

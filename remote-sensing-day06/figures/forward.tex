@@ -1,0 +1,19 @@
+\begin{figure}[htbp]%
+\centering\begingroup\setlength{\unitlength}{1mm}%
+\begin{picture}(150,75)%
+\put(4,46){\framebox(40,20){\scriptsize\shortstack{状态 $\boldsymbol\theta$\\叶片、冠层、背景}}}%
+\put(57,46){\framebox(37,20){\scriptsize\shortstack{正向模型 $F$\\辐射传输}}}%
+\put(107,46){\framebox(39,20){\scriptsize\shortstack{预测观测 $F(\theta)$\\匹配波段和几何}}}%
+{\color{CourseBlue}\put(45,56){\vector(1,0){11}}}%
+{\color{CourseBlue}\put(95,56){\vector(1,0){11}}}%
+\put(57,12){\framebox(37,16){\scriptsize\shortstack{残差与约束\\比较预测和实测}}}%
+\put(107,12){\framebox(39,16){\scriptsize\shortstack{实际观测 $\mathbf y$\\噪声与模型误差}}}%
+{\color{CourseBlue}\put(126,44){\vector(0,-1){14}}}%
+{\color{CourseBlue}\put(106,20){\vector(-1,0){11}}}%
+{\color{CourseOrange}\linethickness{.6pt}\qbezier(57.000,20.000)(40.500,20.000)(24.000,20.000)}%
+{\color{CourseOrange}\put(24,20){\vector(0,1){24}}}%
+\put(24,8){\makebox(0,0)[c]{\scriptsize 更新参数；可能有多个相容解}}%
+\end{picture}\endgroup%
+\caption{正向计算与反演搜索的关系。模型容易计算不意味着参数容易唯一找回；比较前应使预测和观测处于相同物理层次。图为求解逻辑，不指定某种优化算法。}%
+\label{fig:forward}%
+\end{figure}

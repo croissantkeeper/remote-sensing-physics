@@ -1,0 +1,49 @@
+\begin{titlepage}
+\thispagestyle{empty}\setlength{\parindent}{0pt}\vspace*{28mm}
+{\sffamily\bfseries\fontsize{17}{23}\selectfont DAY 5\par}
+\vspace{12mm}{\color{CourseBlue}\rule{\textwidth}{1.1pt}\par}
+\vspace{14mm}{\sffamily\bfseries\fontsize{26}{34}\selectfont Sensor Physics\par and Imaging Systems\par}
+\vspace{12mm}{\heiti\fontsize{23}{32}\selectfont 传感器物理与成像系统\par}
+\vspace{18mm}{\large\bfseries 核心问题\par}
+\vspace{5mm}{\large 仪器如何把电磁信号转成测量？\par 什么决定它们的能力与限制？\par}
+\vfill\end{titlepage}
+\frontmatter\begingroup\small\linespread{1.0}\selectfont\tableofcontents\endgroup\mainmatter\setcounter{chapter}{4}
+\chapter{传感器物理与成像系统}
+\begin{center}\large\sffamily\color{CourseBlue}Sensor Physics and Imaging Systems\end{center}
+\noindent\textbf{核心问题：How do remote sensing instruments convert electromagnetic signals into measurements, and what determines their capabilities and limitations?}
+
+假如要从数百公里外判断地表性质，应先问：哪一种电磁信号会随目标性质变化？怎样收集、区分并记录它？光学系统接收反射太阳辐射，热红外仪器接收长波辐射，雷达记录自己发出的微波回波，激光雷达记录激光返回的时间或波形。它们不是同一种相机换了卫星名称，而是选择了不同的物理证据。
+
+前四章已经讨论电磁波、物质响应、热辐射和大气传输。本章把视线移到仪器内部：有限口径收集有限能量；光学和电子系统把不同位置、方向、波长或时延的信号分开；噪声和采样限制可恢复的信息。\textbf{传感器能力来自信号物理、仪器机制与系统设计的共同作用。}
+
+建议用5--6小时完成：测量与光学约1.5小时，光谱和热传感器约1小时，SAR与LiDAR约1.5小时，例题与案例约1小时，自测和核对约1小时。每个公式先明确方向、距离、单位与近似条件。
+
+\section{Learning Objectives｜学习目标}
+学习后，你应当能够：
+\begin{enumerate}
+\item 解释电磁信号经光学/天线、探测器、读出与数字化变成记录值的过程，计算SNR与量化间隔。
+\item 比较被动与主动观测的能量来源、测量变量、优势及限制。
+\item 从焦距、像元间距、口径和平台高度推算采样尺度及衍射尺度，区分GSD与分辨能力。
+\item 解释多光谱、高光谱和热红外仪器如何分离波段，以及带宽、响应和噪声怎样影响信息。
+\item 用传播时间、相干叠加与极化解释雷达和SAR，并计算简化测距及InSAR视线位移。
+\item 解释LiDAR多回波、全波形与光子计数的测量逻辑，比较GEDI和ICESat-2的采样。
+\item 评价平台、轨道及四种分辨率对研究任务的限制，并按物理机制选择仪器和产品。
+\end{enumerate}
+
+\section{Prerequisite Review｜前置知识回顾}
+\subsection{电磁波、光子与相位}
+第一章中，电磁波是真实电场与磁场的传播扰动，不需物质介质。真空中$c=299\,792\,458\ \mathrm{m\,s^{-1}}$，波长$\lambda$（m）与频率$f$（Hz）满足$c=f\lambda$。在稳定界面传播时频率由源和时间边界条件约束；进入介质后波速和波长可变，不能把真空$c$用于任意介质。
+
+正弦波可写$E(s,t)=E_0\cos(2\pi ft-2\pi s/\lambda+\phi_0)$。振幅$E_0$决定场强尺度，\textbf{相位（phase）}说明振荡在周期中的位置，\textbf{偏振（polarization）}描述横向电场随时间的取向。线性相干叠加时场先相加再求功率，因此相位影响强度。普通光学成像多对大量快速振荡平均；相干雷达可相对参考保存复振幅。
+
+光与物质交换能量时，单光子能量$E_\gamma=hc/\lambda$，单位J，$h=6.62607015\times10^{-34}\ \mathrm{J\,s}$。光子数增多和单光子能量增大是不同事情；同一波长下提高辐射功率主要意味着单位时间更多光子。
+
+\subsection{辐亮度与传播：仪器入口处有什么}
+光谱辐亮度$L_\lambda$描述单位投影面积、单位立体角、单位波长区间的辐射功率，常用$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。辐照度是对来向积分后的单位面积入射功率。仪器只能收集有限面积、方向与波段内的部分辐射。波段积分必须匹配单位：$L_\lambda$按每微米，$d\lambda$也按微米。
+
+大气会吸收、散射并发射。反射太阳辐射与地表热发射的来源不同，且传感器收到的还可能含大气和环境贡献。第三章的\textbf{亮温（brightness temperature）}是辐亮度对应的黑体温度，不自动是地表真实温度。第四章的方向性反射提醒我们：改变观察角度也会改变信号，并非都来自材料变化。
+
+\subsection{几何与统计的最小准备}
+小角度$\alpha$用弧度时，$\tan\alpha\simeq\alpha$；弧度在SI中无量纲，几何式仍应说明角度含义。距离等于速度乘时间；波往返同一路径时，测得总路程是单程距离的两倍。
+
+均值描述多次记录的中心，标准差描述随机波动尺度。\textbf{精密度（precision）}着重重复测量的离散程度，\textbf{准确度（accuracy）}涉及接近真实或参考值的程度；稳定偏差可使记录很精密而不准确。光子计数在独立到达的Poisson近似下，计数均值为$N$时方差为$N$、标准差为$\sqrt N$。这一关系将在光子预算中使用，不是对所有噪声的统一模型。

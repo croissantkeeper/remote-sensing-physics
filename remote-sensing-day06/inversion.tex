@@ -1,0 +1,106 @@
+\subsection{正向模型：把物理假设写成可检验的预测}
+\subsubsection{统一的观测方程}
+设观测向量有$m$个分量，需要估计的状态有$p$个分量。常写
+\begin{equation}\label{eq:forward}
+\mathbf y=F(\boldsymbol\theta;\mathbf a)+\boldsymbol\epsilon.
+\end{equation}
+$\mathbf y$是选定层次的观测，如TOA辐亮度、地表反射量或线性后向散射量；$\boldsymbol\theta$是目标未知参数；$\mathbf a$是被固定或另行给定的辅助量，如太阳角、土壤背景或大气廓线；$F$是从状态预测\emph{相同观测量}的\textbf{正向模型（forward model）}。$F$的每个输出必须与对应$y_i$同单位、同波段和同空间/时间支持。将预测地表反射率直接与未经大气校正的TOA值拟合，会把传播差异错归到地表参数。
+
+误差项不能只理解成仪器的白噪声。更细地写
+\begin{equation}
+\boldsymbol\epsilon=\boldsymbol\epsilon_{\rm obs}
++\boldsymbol\delta_{\rm model}+\boldsymbol\epsilon_{\rm rep}.
+\end{equation}
+三项依次表示观测误差、模型结构或参数化不足、以及空间时间支持不匹配的代表性误差，均与$\mathbf y$同单位；实际中可能相关且有系统偏差。若$\mathbf a$也不确定，其影响还要传播，或把其中一部分并入待估参数。把全部残差称为“传感器噪声”，会低估不确定性并掩盖机制错误。
+
+\subsubsection{从叶片到冠层：PROSPECT与SAIL}
+叶绿素对可见光的选择性吸收、叶片内部界面散射和液态水在近/短波红外的吸收，使叶片光学性质可由组成和结构共同决定。\textbf{PROSPECT}是叶片光学模型，将叶片的有效结构和色素、水、干物质等含量参数联系到光谱反射与透射。不同版本参数集不同，不能把一种版本的输入列表当成所有版本的固定定义。
+
+叶片光谱不是整个冠层光谱。\textbf{SAIL}（scattering by arbitrarily inclined leaves）用叶面积、叶倾角分布、背景反射和照明/观测几何描述冠层辐射传输。经典SAIL把冠层视为水平统计均匀的浑浊介质，叶片在层内按统计方式分布，因而不能逐株再现稀疏树冠、行作物和复杂阴影。不同扩展会引入更多结构处理。\textbf{PROSAIL}耦合PROSPECT与SAIL：先算单叶反射/透射，再算冠层和背景形成的方向反射。模型联系与原始综述见\href{https://doi.org/10.1016/j.rse.2008.01.026}{Jacquemoud等，2009}及\href{https://rami-benchmark.jrc.ec.europa.eu/_www/phase/phase_modpart.php?strNext=participant&strPhase=RAMI1&strTag=model&strTagValue=ProSAIL&strValue=RAMI1}{欧盟JRC RAMI模型说明}。
+
+模型预测高光谱后，必须经目标仪器的光谱响应积分，并匹配实际几何，才能与该仪器波段比较。给定无量纲响应$R_b$与入射光谱辐照度$E_\lambda$，一个简化的波段反射量为
+\begin{equation}
+\rho_b\simeq\frac{\int R_b(\lambda)E_\lambda\rho(\lambda)\,d\lambda}
+{\int R_b(\lambda)E_\lambda\,d\lambda}.
+\end{equation}
+分子分母都包含相容的谱积分，比例无量纲；若照明谱平坦可简化为响应加权平均。真实产品归一化定义可能更具体，应遵循其算法。只取中心波长值，会漏掉宽波段中的吸收特征与权重差异。
+
+\subsubsection{热模型与雷达散射模型}
+热红外正向模型即式\eqref{eq:thermal}：温度通过Planck函数改变辐亮度，发射率和环境项又调制输出。复杂城市或稀疏冠层可含多个温度组分；单一温度模型只能给出依波段和几何而定的有效结果。
+
+雷达散射模型则把波长、极化、入射角、介电性质、表面均方根高度及相关长度、植被结构等联系到后向散射。土壤含水会改变介电响应，但粗糙度与植被衰减也会改变信号。表面模型与植被体散射模型具有不同适用尺度；把粗糙度固定错了，模型可能用错误的含水量补偿。小扰动或近似物理光学等模型各有粗糙度/波长范围，不存在覆盖所有地表的单一无条件关系。
+
+\textbf{参数化（parameterization）}是用少数可计算变量代表复杂结构，不等于宣称地表真的只有这些自由度。模型在实验室或均匀地块拟合良好，仍需检验山地、混合植被和不同湿度背景下是否适用。
+
+% FIG_FORWARD
+
+\subsection{逆问题：为什么“倒过来算”经常更困难}
+\subsubsection{存在性、唯一性与稳定性}
+以$y=a\theta+b$为起点，若$a\ne0$且已知$a,b$，可解$\widehat\theta=(y-b)/a$。$a$的单位是观测单位/参数单位，$b$同$y$单位；求逆后单位正确回到$\theta$。但$a$很小时，$\Delta\theta=\Delta y/a$很大：数学上有唯一答案，也可能在实验上无法可靠估计。
+
+\textbf{不适定问题（ill-posed problem）}不满足解存在、唯一、连续依赖数据三项中的至少一项。观测落在模型不可能产生的范围时可能没有精确解；不同状态给出同一观测时不唯一；很小的数据扰动导致解大变时不稳定。最小残差的数值解可以存在，却不自动解决后两项。
+
+例如$y=\theta_1+\theta_2$只有一个观测，$(1,3)$与$(2,2)$都预测4。再加$y_2=2\theta_1+2\theta_2$只是重复同一信息，不能确定两参数。增加独立关系$y_2=\theta_1-\theta_2$才可分开。\textbf{波段数多于参数数是某些局部求解的有利条件，绝不是可辨识性的充分保证。}高度相关的波段、低信噪比和相似吸收响应仍可能使信息不足。
+
+\subsubsection{雅可比矩阵与局部敏感性}
+在参考状态$\boldsymbol\theta_0$附近做一阶展开：
+\begin{equation}\label{eq:jac}
+\Delta\mathbf y\simeq\mathbf J\,\Delta\boldsymbol\theta,
+\qquad J_{ij}=\left.\frac{\partial F_i}{\partial\theta_j}\right|_{\boldsymbol\theta_0}.
+\end{equation}
+\textbf{雅可比矩阵（Jacobian matrix）}$\mathbf J$有$m$行$p$列，第$j$列是参数$j$微增时整条观测谱怎样改变。每个元素的单位是$y_i/\theta_j$；比较不同参数时，应考虑参数的典型变化尺度与各波段噪声，不能只按原始偏导绝对值排序。
+
+如果两个列向量平行，两个参数引起的谱变化可相互补偿，局部不能区分；近似平行会导致强相关和噪声放大。若一列接近零，观测对该参数不敏感，例如指数在高LAI饱和区对新增叶面积变化很小。线性局部辨识通常要求适当缩放后的$\mathbf J$列满秩，但局部满秩不保证非线性模型在更大范围没有第二组解。可辨识性还要说明是给定模型的结构可辨识，还是考虑真实噪声后的实际可辨识。
+
+在\emph{线性近似有效、参数局部可辨识、误差零均值且模型充分}时，加权最小二乘的局部协方差可近似
+\begin{equation}
+\mathbf C_{\theta}\simeq(\mathbf J^{\mathsf T}\mathbf C_y^{-1}\mathbf J)^{-1}.
+\end{equation}
+$\mathbf C_y$是观测误差协方差，各元素单位为对应观测单位的乘积；$\mathbf C_\theta$给出参数单位乘积。读这个式子只需理解：噪声大、敏感性小或参数响应接近平行时，估计会更不确定。矩阵不可逆时不能照抄此式；先验、边界、多峰后验及结构误差也不包含在这一个近似中。
+
+% FIG_DEGENERACY
+
+\subsubsection{先验与正则化：增加约束，也引入依赖}
+\textbf{先验信息（prior information）}可以是物理范围、已有地面资料、物候规律或时间连续性。\textbf{正则化（regularization）}通过惩罚不合理或不稳定的解，使求解更稳定。一个无量纲的示意目标函数是
+\begin{equation}\label{eq:reg}
+\widehat{\boldsymbol\theta}=\arg\min_{\boldsymbol\theta}
+\left\{[\mathbf y-F(\boldsymbol\theta)]^{\mathsf T}\mathbf C_e^{-1}
+[\mathbf y-F(\boldsymbol\theta)]
++\lambda_r\sum_j\left(\frac{\theta_j-\theta_{a,j}}{s_j}\right)^2\right\}.
+\end{equation}
+$\arg\min$表示寻找使花括号内代价最小的参数，而不是只报告最小代价值。$\mathbf C_e$为所采用的总有效观测误差协方差，$\theta_{a,j}$为先验中心，$s_j$是同参数单位的先验尺度，$\lambda_r\ge0$为无量纲权重；每个平方项无量纲。对特定高斯误差和高斯先验，恰当权重可与最大后验估计联系；一般惩罚函数不必都是概率模型。
+
+增大$\lambda_r$可减少噪声引起的波动，却让解更靠近先验；若先验错误，结果可稳定而有偏。空间平滑能减少斑点，也可能抹平真实湿度边界。约束$0\le f_k\le1$有物理意义，但不能让本来相似的端元突然变得可区分。可信反演应报告哪些信息来自观测、哪些来自先验，以及更换合理先验后结论是否改变。
+
+\subsection{从模型到环境估计：几种方法的依据不同}
+\subsubsection{物理反演与经验回归}
+\textbf{物理模型反演（physical model inversion）}在正向规律下寻找与观测相容的状态，可用解析解、查找表或数值拟合。其优势是变量意义明确、能结合多种观测；限制是模型简化、输入不确定和非唯一性。拟合精度高不能证明状态唯一，更不能保证模型结构完全正确。
+
+\textbf{经验回归（empirical regression）}用配对样本拟合$z=f(\mathbf x)+e$，例如用波段和指数预测实测LAI。$z$与输出同单位，输入可以混合多种单位，系数需相应解释。回归估计的是训练条件下的统计关系；土壤、品种、物候、气溶胶和取样方式改变后，关系也可能变化。即使响应变量是物理参数，该回归也不会因此自动成为物理反演。
+
+\textbf{光谱指数（spectral index）}压缩多波段信息。第二章的
+\begin{equation}
+\mathrm{NDVI}=\frac{\rho_{\rm NIR}-\rho_{\rm red}}{\rho_{\rm NIR}+\rho_{\rm red}}
+\end{equation}
+无量纲，要求分母非零，并明确反射量层次与波段。红光吸收和近红外冠层散射提供物理依据，但土壤、阴影、LAI和结构共同影响结果。对非负反射值，指数在$[-1,1]$；带偏移的整数码或负校正值可能破坏这个简单范围。NDVI不是叶绿素、LAI或“健康”的唯一测量。
+
+\subsubsection{机器学习、融合与同化}
+\textbf{机器学习估计（machine learning estimation）}从样本学习复杂映射，可利用光谱、纹理、地形和时序。它需要足够代表性的标签，也受输入物理量、传感器变化与训练分布限制。随机森林或神经网络得到的特征重要性可能反映相关变量的替代关系、空间位置线索或数据偏差，不能直接当作辐射机制和因果贡献。
+
+物理模型与机器学习可以结合：用辐射传输模拟建训练库，或以物理约束限制输出。此时模型会继承模拟器与先验分布的假设，而不是摆脱假设。训练库覆盖范围广，也不保证真实传感器误差和冠层结构已被模拟。
+
+\textbf{多源融合（multi-source fusion）}联合不同传感器或尺度以利用互补信息，例如光学反射与雷达后向散射。互补来自不同物理敏感性；若只是复制相关信息，则提升有限。\textbf{数据同化（data assimilation）}进一步用动力学模型传播状态，再以观测及各自不确定性更新。一个标量、无偏、独立误差的高斯线性例子为
+\begin{equation}
+x_a=x_b+K(y-x_b),\qquad
+K=\frac{u_b^2}{u_b^2+u_o^2}.
+\end{equation}
+背景$x_b$与观测$y$必须对应同一状态量和支持范围，$u_b,u_o$同$x$单位，$K$无量纲。观测不确定度小则权重大；二者有相关误差或系统偏差时不能直接用此式。真实同化还需要把状态映射到观测空间的观测算子$H$，以及时间演化和误差协方差；它不是把两张图平均。
+
+\subsection{分类与制图：从连续信号到研究者定义的类别}
+\textbf{土地覆盖分类（land-cover classification）}把观测特征映射为森林、水体、耕地等标签。类别体系是关于地表的定义：多高、多密才算森林，休耕地归哪类，混合像元采用主导覆盖还是比例，都必须先说明。卫星不会直接探测“森林”这一标签；它探测辐射、时间、距离等物理信号。
+
+\textbf{监督分类（supervised classification）}利用已标注样本学习映射；\textbf{非监督分类（unsupervised classification）}先按特征相似性分组，再解释组的意义。聚类得到的组可能只是照明和湿度梯度，不自动等于土地覆盖类型。光谱相似的屋顶和干土可借空间上下文或时序区分，但纹理也依赖分辨率和处理，迁移到另一城市可能改变。
+
+\textbf{训练标签（training label）}来自调查或影像解释；\textbf{参考标签（reference label）}用于评价结果。二者都有误差和时间滞后，不能把地图标签无条件称为“真值”。用另一张分类图训练，再用其相邻像元验证，可能只是复制原图的一致性。要验证地表类别，参考来源应独立、时空对应、定义相容且质量更高，并报告模糊样本如何处理。
+
+分类结果是推断对象。连续反射谱可能支持多个类别的概率，但分类概率是否校准、是否包含分布外情况，需要另行验证。最大类别概率0.95不必然意味着现实错误率只有5\%。

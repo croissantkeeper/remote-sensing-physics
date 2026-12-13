@@ -1,0 +1,106 @@
+\section{Core Physical Principles｜核心物理原理}
+\subsection{从电磁信号到数字量：数字并不自带物理标尺}
+\subsubsection{探测器如何响应能量}
+光学探测器吸收光子后，可产生载流子，也可把吸收能转成温升并改变电阻。前者可积累电荷，再通过读出电路形成电压；后者依靠热响应读出。接收雷达常把回波与本地参考信号混频，得到保留幅度和相位的同相、正交分量。不同仪器的原始电信号不同，不能把所有遥感记录都描述成“光子个数”。
+
+成像系统对有限面积、方向、波长和积分时间收集能量。一个适当简化的光学模型为
+\begin{equation}
+Q_{\rm opt}=\Delta t\int R_b(\lambda)L_\lambda\,\mathcal G\,d\lambda,
+\end{equation}
+其中$Q_{\rm opt}$为进入响应通道的有效光能（J），$\Delta t$为积分时间（s），$\mathcal G$为近似恒定的光学展度（$\mathrm{m^2\,sr}$），包含投影面积和接收方向范围；$R_b$为无量纲的光学透过/响应权重。若$L_\lambda$按每微米给出，$d\lambda$就按微米积分。电荷读出还要乘上随波长变化的光电转换关系；本式未把光学功率直接等同于电荷。其假设是通道内的空间辐亮度近似均匀、几何已由$\mathcal G$表示。
+
+\textbf{模数转换器（analog-to-digital converter, ADC）}把连续电压映射到有限整数。\textbf{数字量（digital number, DN）}是编码后的数值，通常视为无量纲计数。$n$位ADC最多有$2^n$个码值；若有效输入电压跨度为$V_{\rm span}$，理想量化间隔约为$\Delta V=V_{\rm span}/2^n$。均匀量化误差在理想独立条件下的标准差约为$\Delta V/\sqrt{12}$；这不是整台仪器的总噪声。暗电流、读出噪声、光子统计涨落、电子温漂和杂散光还会影响信号。超出量程的\textbf{饱和（saturation）}会截断信息，不能靠乘一个定标系数恢复。
+
+\subsubsection{增益、偏置与辐射定标}
+\textbf{辐射定标（radiometric calibration）}建立仪器输出与可追溯辐射标尺之间的关系。在响应近似线性、未饱和、适用的探测器与时段内，可写
+\begin{equation}\label{eq:cal}
+L_b=g_bD_b+b_b.
+\end{equation}
+$D_b$为波段$b$的有效DN，$L_b$为标定的波段等效光谱辐亮度，单位例如$\mathrm{W\,m^{-2}\,sr^{-1}\,\mu m^{-1}}$。$g_b$是每计数的转换系数，$b_b$是同辐亮度单位的加性偏置。式中的$g_b$是\emph{从DN转到辐亮度}的系数，不一定等于电子学中定义为电压输出/输入的增益；不同文档也可能写$D=aL+c$，应按方向求逆。
+
+校准光源、实验室黑体、积分球、在轨太阳漫反射板、深空观测或经过测量的大面积地面目标，可以用于建立或检查这种关系。它们提供已知输入或对照，使“多少计数对应多少辐射”可被测试。系数可能随波段、探测器、温度和时间变化；条带可来自相邻探测器相对响应差异。若响应明显非线性，则要采用非线性响应函数，不能坚持用直线。
+
+\textbf{定标（calibration）}确定或调整测量/模型与参考标尺的关系；\textbf{验证（validation）}用合适的独立参考评价结果能否满足用途。统计学中的“模型校准”还可指用样本拟合参数，与仪器辐射定标应区分。拿参与拟合的样本报告误差，说明的是拟合程度，不能作为独立验证。
+
+即使图像纹理仍然清晰，增益偏差也会改变跨时相趋势。两波段具有相同纯乘性因子时，NDVI中的因子可约去；不同增益或加性偏置通常不会约去。因此“指数会消除定标误差”不是普遍结论。误差还会传入反演中的大气项、温度和时间变化估计。
+
+\subsection{产品等级与物理量：先看说明再看影像}
+\textbf{原始数据（raw data）}通常接近遥测或探测器记录，仍可能经过打包、纠错等工程处理；\textbf{已定标数据（calibrated data）}已建立物理标尺，却不一定去除了大气或几何影响。产品中的整数也可能仅是已经处理后的物理量的压缩编码。\textbf{解码缩放系数与偏移量，不等于重新做一次物理定标或大气校正。}
+
+Level-1常保留接近传感器观测的量并完成某些定标和定位；Level-2常估计更接近地表或大气的变量。但这只是理解入口，\textbf{等级名称是任务约定，绝不是跨任务统一的物理成熟度标尺}。例如Sentinel-2 Level-1C主要是正射的TOA反射量，Level-2A提供地表反射量及质量信息；Sentinel-1 Level-1包括SLC与GRD，不能据此推断它们是“未处理图片”。对应文档见\href{https://sentiwiki.copernicus.eu/web/s2-products}{S2 Products}及\href{https://sentiwiki.copernicus.eu/web/s1-products}{S1 Products}。
+
+\begin{longtable}{p{.22\textwidth}p{.32\textwidth}p{.38\textwidth}}
+\toprule 产品量 & 物理含义与单位 & 不能直接解释成什么 \\\midrule\endhead
+TOA radiance，大气层顶辐亮度 & 传感器视线上的波段辐亮度；谱密度常按每微米表示 & 不是地表单独发出或反射的辐射。\\
+TOA reflectance，大气层顶反射量 & 用太阳辐照度、距离与几何归一化的无量纲量 & 仍有大气影响；不是目标的半球能量反射比例。\\
+Surface reflectance，地表反射量 & 按算法与观测几何估计的地表光谱反射量，无量纲 & 不保证完全去除方向性、阴影或邻近效应；先核对定义。\\
+Brightness temperature，亮温 & 用指定黑体响应转换辐亮度；K & 不自动是地表温度，更不是2 m空气温度。\\
+LST，地表温度 & 对发射率和大气作处理后的热状态估计；K & 不等于像元中每片叶、屋顶和土壤都处于同一温度。\\
+SAR backscatter，后向散射产品 & 如$\sigma^0,\beta^0,\gamma^0$，按不同参考面积归一化；线性值无量纲，也用dB & 不是体积含水量或地物类别；依赖极化、频率、几何和散射结构。\\
+DEM、DSM & 高程或表面高程；m，必须说明水平、垂直基准 & DEM一词可能泛称高程栅格；裸地模型通常称DTM，不能默认每个DEM都已去树去楼。\\
+LiDAR point cloud，激光雷达点云 & 地理坐标、回波属性等离散样本；坐标依基准用m等 & 点强度不是无需校正的反射率；树下无回波不等于地面不存在。\\\bottomrule
+\end{longtable}
+
+\textbf{数字表面模型（digital surface model, DSM）}通常保留建筑和冠层顶部；\textbf{数字地形模型（digital terrain model, DTM）}旨在表示裸地。激光雷达根据回波时间与光速测距，并结合轨道/姿态和坐标转换定位；多回波或波形解释再区分地面与植被。坡度、遮挡、地面分类和定位误差都会传入高程与高度。GEDI的L2A是由波形解释得到的高程及相对高度指标，不是连续覆盖地面的传统离散回波点云；见\href{https://gedi.umd.edu/data/products/}{GEDI官方产品概览}。这一例子也说明“同为Level-2”可能对应完全不同的估计对象。
+
+后向散射线性值$x>0$转为分贝为$x_{\rm dB}=10\log_{10}x$，分贝表示功率比的对数，不能把dB值直接当线性功率相加。若产品储存的是幅度，应先依据说明转成功率。SLC即\textbf{单视复数（single look complex）}，保留相位；GRD即\textbf{地距检测（ground range detected）}，不保留可用于干涉的复相位。斑点（speckle）来自相干叠加，多视与滤波会改变统计和空间细节。用产品定标查找表还原指定后向散射系数后，还需区分几何地形校正与辐射地形归一化，见\href{https://sentiwiki.copernicus.eu/web/s1-processing}{S1 Processing}。
+
+% FIG_PRODUCTS
+
+\subsection{大气校正：从传感器视线推回地表}
+\subsubsection{光学波段中的加性与乘性作用}
+回顾第四章，在单一波段、均匀Lambert表面、忽略邻近效应等近似下，可用
+\begin{equation}\label{eq:optical}
+L_{\rm TOA}=L_p+\mathcal T_v\frac{\rho E_g}{\pi}
+\quad\Longrightarrow\quad
+\widehat\rho=\frac{\pi(L_{\rm TOA}-L_p)}{\mathcal T_v E_g}
+\end{equation}
+说明校正逻辑。$L_p$是路径辐亮度，$\mathcal T_v$是上行透过率（无量纲），$E_g$是地表接收的该波段辐照度，$\rho$为Lambert反射率；$\pi$来自半球方向积分。若$L$是每微米谱密度，$E_g$也应是每微米辐照度；若采用波段积分量，两者都按同一波段积分。这里以及后文辐射式中，立体角sr按SI无量纲处理，但保留其方向密度含义。
+
+模型的物理意义是：大气先改变照明，再衰减地表上行辐射，同时增加路径项。气溶胶与分子散射既移走直接光，也可加入天空漫射和传感器路径信号；气体吸收依波长和光程变化。实际算法需处理太阳几何、气体含量、气溶胶性质、多次散射及方向性，$E_g$也不一定是独立已知常数。因此不是“把影像除以透过率”即可得到地表真值。
+
+路径项的绝对误差对暗目标尤其严重：真实地表项很小，同样$\Delta L_p$可能占其很大比例。路径辐射估高会把地表反射估低；透过率估低，在其他量不变时会把反射估高。这种符号推理比盲目套公式更能检验结果。负反射量有时反映噪声或校正不足；方向性反射因子也可能大于1。不能仅凭范围删掉一切异常而不检查质量标志和定义。
+
+\subsubsection{热红外中的发射率与环境项}
+地表不透明、近似Lambert、波段窄且大气散射可忽略时，常用
+\begin{equation}\label{eq:thermal}
+L_{\rm TOA}=\mathcal T_v\big[\varepsilon B_\lambda(T_s)
+ +(1-\varepsilon)L_\downarrow\big]+L_\uparrow.
+\end{equation}
+$T_s$为地表温度（K），$\varepsilon$为同波长有效发射率，$B_\lambda$是Planck黑体辐亮度；$L_\uparrow$为大气上行项，$L_\downarrow=E_\downarrow/\pi$为半球下行辐照度对应的等效辐亮度。各$L$与$B$同单位。反射项$1-\varepsilon$还要求同一波长、相容方向/半球定义及Kirchhoff关系可用。非Lambert表面需要对环境辐射与反射方向分布积分。
+
+求温度前先移去上行项，再除透过率，减环境反射，最后除发射率。任何一步的误差都会改变反推出的黑体辐亮度。未知$T_s$与$\varepsilon$可相互补偿：单波段通常不足以同时唯一确定两者。宽波段应积分光谱响应并求解带内模型，不能任意用中心波长代替全部谱形。
+
+\subsection{几何校正：让数值对应正确的位置与面积}
+\textbf{地理定位（geolocation）}把观测方向、时间和轨道/姿态联系到地面坐标；\textbf{几何校正（geometric correction）}将观测放到约定的地图几何中。镜头畸变、扫描几何、地球曲率与旋转、轨道姿态误差均可能影响位置。物理信号测得准，不代表它被放在了正确地块里。
+
+\textbf{正射校正（orthorectification）}利用传感器几何和地形高程消除地形起伏等引起的位置位移。倾斜观测时，高地相对于参考平面的位移随高差与观测倾角增加；局部平面近似下，量级可写$\Delta x\sim\Delta h\tan\theta_v$，单位m。它说明DEM高度误差为何影响山地定位，不能用作全部成像系统的精确校正公式。正射校正改善坐标，不会自动去除坡向引起的照明差异、SAR叠掩或背坡阴影。不可见区域的信息不能通过几何变换凭空恢复。
+
+\textbf{重采样（resampling）}在新网格上估计数值。最近邻选取一个原值，常用于类别码和质量位；双线性由邻近四点按距离加权，适用于连续场插值，却会改变极值并使误差相关；三次卷积使用更大邻域，可能过冲。面积聚合按有效覆盖权重求均值时适合许多连续平均量，但仍要正确处理无效像元、单位与空间支持。对分类码做双线性插值会产生不存在的“中间类别”；对bit位求均值会破坏标志语义。
+
+\textbf{云与阴影掩膜（cloud and shadow masking）}是识别和排除受污染观测，并未把被云遮住的地表重新测出来。薄云、云边、烟霾、积雪混淆和山影可残留；阴影使太阳照明谱与信噪比变化。时间合成或缺口填补给出其他时刻信息或模型估计，应保留来源、日期和不确定度。只用晴空样本研究气候或温度，还可能产生选择偏差：晴空并不代表全部天气。
+
+% FIG_CHAIN
+
+\subsection{栅格、像元与空间尺度：一个数代表多大范围}
+\textbf{栅格（raster）}按行列组织规则单元；\textbf{像元（pixel）}是其中的一个数据单元；\textbf{波段（band）}是指定光谱响应下的通道。多个波段可写为行$\times$列$\times$波段的\textbf{光谱数据立方体（spectral cube）}；时间序列再加时间维。这样的数组结构并不保证所有波段具有相同空间分辨率或有效测量时刻。
+
+采样间隔是网格点距，\textbf{空间分辨率（spatial resolution）}描述区分空间变化的能力，还取决于光学\textbf{点扩散函数（point spread function, PSF）}、运动、处理和信噪比。用权函数表示一个连续场的有效测量，可写
+\begin{equation}
+y_p=\int_A w_p(\mathbf r)x(\mathbf r)\,dA+e_p,
+\qquad \int_Aw_p\,dA=1.
+\end{equation}
+$x$是同一时刻同一观测类型的连续场，$w_p$是像元$p$的空间响应权（$\mathrm{m^{-2}}$），$y_p$与$x$同单位，$e_p$为误差。权重未必为正方形内均匀、外部为零；模糊与配准误差可以让像元边界不是严格物理边界。
+
+\textbf{混合像元（mixed pixel）}包含水、土、植被等多种贡献。对同一照明/几何下、组分并排且光学相互作用可忽略的场景，可近似
+\begin{equation}\label{eq:mix}
+\mathbf y=\sum_{k=1}^{K}f_k\mathbf s_k+\mathbf e,
+\qquad f_k\geq0,\quad\sum_kf_k=1.
+\end{equation}
+$f_k$是面积比例（无量纲），$\mathbf s_k$是\textbf{端元（endmember）}的波段谱，$\mathbf y$与$\mathbf s_k$同单位。该式是\textbf{线性混合模型（linear mixing model）}；冠层多次散射、树影、紧密矿物混合和多次反射可能使其非线性。混合热辐亮度可相加，但反演出的温度通常不等于各组分温度的面积平均。
+
+把10 m网格插值为1 m，并未获得原来没有的1 m空间信息。相反，聚合到大网格会平滑小目标。只有在适当采样条件下才能避免把亚像元变化混成错误大尺度纹理；小而窄的河流可能完全没有纯水像元。先判断目标尺度和PSF，再谈分类或参数反演。
+
+\textbf{可变空间单元问题（modifiable areal unit problem, MAUP）}指统计结果会随汇总单元的尺度与边界改变。县域绿度与收入的相关性，不一定等于街区或家庭层面的相关性。传感器像元、空间聚合和行政分区都涉及支持范围，但MAUP不只是“像元分辨率变了”的别名。存在异质性时，通常$F(\overline\theta)\ne\overline{F(\theta)}$：先平均状态再算辐射，与先算辐射再平均的结果不同。
+
+多传感器融合还需核对波段响应、观测时间、视角、PSF和配准。将Sentinel-2某些较粗波段插值到10 m，不能改变其原始有效空间细节；将Landsat TIRS产品存成30 m网格，也不能据此认定它原生观测到30 m热结构。USGS说明Landsat 8/9热波段原始空间采样尺度为100 m并重采样为30 m，见\href{https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites}{官方波段说明}。不同尺度的地面点测量与卫星像元平均必须通过代表性采样相匹配。
