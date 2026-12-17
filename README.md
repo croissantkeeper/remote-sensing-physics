@@ -1,5 +1,7 @@
 # 遥感物理笔记 · Physical Principles of Remote Sensing
 
+**中文** | [English](README.en.md)
+
 遥感物理原理的中文笔记，共七章，从电磁波讲到传感器、数据反演和科研应用。每章提供排好版的 PDF 和完整的 LaTeX 源文件。
 
 ## 七章内容
