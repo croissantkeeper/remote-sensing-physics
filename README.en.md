@@ -38,3 +38,7 @@ Chapter 7 ends with a concept map of all seven chapters, a combined formula shee
 - **Edit the content:** `main.tex` in each chapter folder is the complete source; the other `.tex` fragments and scripts are for maintenance.
 
 Sensor status and parameters were checked as of December 2026; for actual data use, refer to the latest official documentation. Issues and pull requests are welcome.
+
+## License
+
+The notes in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them for any purpose, including commercially, as long as you give appropriate credit (the author and a link to this repository) and indicate if changes were made.
